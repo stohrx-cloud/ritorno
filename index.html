@@ -2,799 +2,960 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Ritorno | Italian restaurant at Trafalgar and Dundas, Oakville</title>
+<title>Ritorno | Italian at Trafalgar and Dundas, Oakville</title>
 <meta name="description" content="Julia Hanna's family Italian restaurant in Oakville since 2008. Nonna's gnocchi, pasta and pizza made from scratch, the Nonna Wall, and a nut-free kitchen. 261 Oak Walk Drive, Unit 8. 905-257-5881.">
-<meta name="theme-color" content="#f1e6d2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1e1510" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3ead9">
 <meta property="og:title" content="Ritorno, Oakville">
-<meta property="og:description" content="Family is whoever sits around the table. Homemade Italian at Trafalgar and Dundas since 2008.">
-<meta property="og:image" content="assets/julia-and-mother.jpg">
+<meta property="og:description" content="family is whoever sits around the table. Homemade Italian at Trafalgar and Dundas since 2008.">
+<meta property="og:image" content="assets/og.jpg">
 <link rel="icon" href="assets/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500..800;1,500..700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
-<link rel="preload" as="image" href="assets/frame-gilt.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="preload" as="image" href="assets/hero-people.webp">
+<link rel="preload" as="image" href="assets/hero-wall.webp">
 <style>
-/* ---------- tokens ----------
-   Colours are taken from the room: plaster walls, the red tile and red script of the Nonna Wall,
-   walnut tables, the espresso of the logo.
-   Textures are photographs, not drawings: two 16th-century Veneto cassetta frames from the Met's
-   open-access collection (CC0), Barcelona Pavilion travertine and a trowelled plaster wall (both CC0).
-   Shape rule: frames, photos, panels and the menu index are square. Buttons are full pills. */
+/* =========================================================
+   RITORNO. An evening, in the order it happens.
+   Colours are sampled from their own photographs: trowelled plaster, the espresso
+   of the logo, the red of the hand-painted "Nonna Wall" script, walnut tables.
+   Display: Bodoni Moda, set heavy. Bodoni printed in Parma; fat-face Bodoni is the
+   type of Italian pantry labels. Text: Hanken Grotesk.
+   Sizes are rem and vw so the page keeps its proportions at any browser zoom.
+   ========================================================= */
 :root{
-  --wall:#f1e6d2;
-  --wall-2:#e7d8bd;
-  --paper:#fbf6ec;
-  --ink:#2b1d16;
-  --ink-2:#5f4a39;
-  --line:rgba(43,29,22,.16);
-  --accent:#a8301f;          /* the red of "Nonna Wall" on the wall itself */
-  --accent-hi:#8f2618;
-  --on-accent:#fbf6ec;
-  --walnut:#3a2418;
-  --rail:#4a2e1c;
-  --stone:#cdb58f;
-  --shadow:43,29,22;
-  --display:"Alegreya",Georgia,serif;
-  --body:"Alegreya Sans",system-ui,sans-serif;
-  --plaster:url("assets/plaster.jpg");
-  --ease:cubic-bezier(.16,1,.3,1);
-  --ease-hang:cubic-bezier(.34,1.32,.5,1);
-  --nav-h:64px;
-  --gut:max(16px,calc((100vw - 1360px)/2));
+  --plaster:#f3ead9; --paper:#fbf6ec; --ink:#2a1a12; --ink-2:#6b5242;
+  --red:#a32d1c; --red-hi:#87230f; --on-red:#fbf6ec;
+  --line:rgba(42,26,18,.16);
+  --night:#1c120c; --night-2:#2a1b13; --cream:#f3e6d0; --cream-2:#cdb79c; --red-n:#ef7d62;
+  --display:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;
+  --text:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --swing:cubic-bezier(.34,1.4,.5,1);
+  --gut:max(1rem,4.2vw);
+  --nav-h:4.4rem;
+  --sec:clamp(5rem,10vw,14rem);
+  --shadow:42,26,18;
 }
-@media (prefers-color-scheme:dark){
-  /* evening: the room after the lights go down */
-  :root{
-    --wall:#1e1510;
-    --wall-2:#2a1d15;
-    --paper:#36271d;
-    --ink:#f1e6d2;
-    --ink-2:#c4b29b;
-    --line:rgba(241,230,210,.16);
-    --accent:#e8735c;
-    --accent-hi:#f08a74;
-    --on-accent:#1e1510;
-    --rail:#120c09;
-    --stone:#5a4632;
-    --shadow:0,0,0;
-    --plaster:url("assets/plaster-soft.jpg");
-  }
-}
+@media (min-width:1392px){html{font-size:1.15vw}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + 24px)}
-body{background:var(--wall) var(--plaster) 0 0/900px auto;background-blend-mode:soft-light;color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55;overflow-x:hidden;text-rendering:optimizeLegibility}
-b,dd,.hours,.btn,.contact,.facts,.status,.now,.fbot,.lines,.dish small{font-variant-numeric:lining-nums tabular-nums}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + 1rem);overflow-x:clip}
+body{background:var(--plaster);color:var(--ink);font:400 1.0625rem/1.6 var(--text);overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:var(--on-red)}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;letter-spacing:-.012em;text-wrap:balance}
-h2{font-size:clamp(42px,5.6vw,80px)}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--display);font-optical-sizing:auto;font-weight:800;line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(2.4rem,4.6vw,7rem)}
 p{text-wrap:pretty}
-.wrap{width:min(1360px,100% - 32px);margin-inline:auto}
-section{padding-block:clamp(88px,11vw,152px)}
-.lede{color:var(--ink-2);font-size:clamp(18px,1.5vw,21px);max-width:52ch;margin-top:22px}
-.skip{position:absolute;left:12px;top:-60px;z-index:80;background:var(--ink);color:var(--wall);padding:10px 16px;border-radius:999px}
-.skip:focus{top:12px}
+em{font-style:italic}
+.num,.hours,.price,.facts b,.status{font-variant-numeric:lining-nums tabular-nums}
+.wrap{width:calc(100% - 2 * var(--gut));margin-inline:auto}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:90;background:var(--ink);color:var(--plaster);padding:.6rem 1rem;border-radius:999px}
+.skip:focus{top:1rem}
+.night{--ink:var(--cream);--ink-2:var(--cream-2);--red:var(--red-n);--red-hi:#f69a83;--on-red:#1c120c;--line:rgba(243,230,208,.16);--shadow:0,0,0;background:var(--night);color:var(--ink)}
+.night ::selection{background:var(--red-n);color:var(--night)}
 
+/* ---------- buttons: one pill shape across the page ---------- */
+.btn{display:inline-flex;align-items:center;gap:.75rem;min-height:3rem;padding:.35rem .4rem .35rem 1.35rem;border-radius:999px;background:var(--red);color:var(--on-red);font-weight:600;font-size:1rem;white-space:nowrap;transition:background-color .16s var(--ease),transform .14s var(--ease)}
+.btn .ic{width:2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;background:rgba(251,246,236,.16);font-size:1.15rem;transition:transform .25s var(--ease)}
+.night .btn .ic{background:rgba(28,18,12,.14)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.ghost .ic{background:var(--ink);color:var(--plaster)}
+.night .btn.ghost .ic{color:var(--night)}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{background:var(--red-hi)}
+  .btn:hover .ic{transform:translateX(2px) rotate(-8deg)}
+  .btn.ghost:hover{background:var(--ink);color:var(--plaster)}
+  .night .btn.ghost:hover{color:var(--night)}
+  .btn.ghost:hover .ic{background:var(--plaster);color:var(--ink)}
+  .night .btn.ghost:hover .ic{background:var(--night);color:var(--ink)}
+}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.link{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.3em;transition:color .16s var(--ease)}
+.link i{font-size:1.1rem;transition:transform .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){.link:hover{color:var(--red)}.link:hover i{transform:translateX(3px)}}
 
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 24px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:17px;white-space:nowrap;transition:background .3s var(--ease),transform .3s var(--ease)}
-.btn .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(251,246,236,.16);font-size:21px;transition:transform .4s var(--ease)}
-.btn:hover{background:var(--accent-hi)}
-.btn:hover .ic{transform:translateX(2px) rotate(-8deg) scale(1.05)}
-.btn:active{transform:scale(.98)}
-.btn.sm{padding:5px 5px 5px 18px;font-size:16px;gap:10px}
-.btn.sm .ic{width:34px;height:34px;font-size:19px}
-.btn.quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn.quiet .ic{background:var(--ink);color:var(--wall)}
-.btn.quiet:hover{background:var(--ink);color:var(--wall)}
-.btn.quiet:hover .ic{background:var(--wall);color:var(--ink)}
-.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;border-bottom:1.5px solid currentColor;padding-bottom:2px;transition:color .25s var(--ease)}
-.link i{font-size:19px;transition:transform .35s var(--ease)}
-.link:hover{color:var(--accent)}
-.link:hover i{transform:translateX(4px)}
-
-/* ---------- picture frames ----------
-   border-image cuts a photo of a real frame into nine pieces: corners stay as photographed,
-   the sides repeat to fit whatever photo sits inside. */
-.frame{--r:0deg;--bw:clamp(14px,1.9vw,26px);position:relative;display:block;margin:0;transform:rotate(var(--r));background:#2b1d16;
-  border:var(--bw) solid #8a6a35;border-image:url("assets/frame-gilt.jpg") 146 150 151 150 / var(--bw) round;
-  box-shadow:0 28px 36px -24px rgba(var(--shadow),.55),0 6px 10px -6px rgba(var(--shadow),.35)}
-.frame img{width:100%;height:auto;aspect-ratio:var(--ar,4/3);object-fit:cover;background:#d9c9ad}
-.f-walnut{--bw:clamp(18px,2.4vw,32px);border-color:#3a2b1c;border-image-source:url("assets/frame-walnut.jpg");border-image-slice:189 188 193 192}
-figcaption{font-style:italic;color:var(--ink-2);font-size:16px;margin-top:14px;line-height:1.4}
-@media (max-width:760px){.frame{--bw:12px}.f-walnut{--bw:15px}}
-
-/* ---------- nav: a plaque hung just below the top edge ---------- */
-.nav{position:fixed;z-index:50;top:10px;left:10px;right:10px;height:var(--nav-h);border-radius:999px;display:flex;align-items:center;gap:28px;padding:0 10px 0 22px;transition:background .4s var(--ease),box-shadow .4s var(--ease)}
-.nav.solid{background:color-mix(in srgb,var(--wall) 88%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 0 0 1px var(--line),0 14px 30px -18px rgba(var(--shadow),.5)}
-.brand{flex:none;display:block}
-.brand img{height:32px;width:auto}
+/* ---------- header ---------- */
+.nav{position:fixed;z-index:60;top:0;left:0;right:0;height:var(--nav-h);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--gut);color:var(--ink);transition:background-color .3s var(--ease),box-shadow .3s var(--ease),color .3s var(--ease)}
+.nav.solid{background:rgba(243,234,217,.96);box-shadow:0 1px 0 var(--line)}
+.nav.dark{--ink:var(--cream);--line:rgba(243,230,208,.14);--red:var(--red-n);--on-red:#1c120c;--plaster:#1c120c;color:var(--cream)}
+.nav.dark.solid{background:rgba(28,18,12,.94)}
+.nav .links{display:flex;gap:.25rem}
+.nav .links a{padding:.45rem .8rem;border-radius:999px;font-weight:500;font-size:.95rem;transition:background-color .16s var(--ease)}
+@media (hover:hover) and (pointer:fine){.nav .links a:hover{background:color-mix(in srgb,currentColor 9%,transparent)}}
+.brand{display:block;justify-self:center}
+.brand img{height:2.1rem;width:auto}
 .logo-cream{display:none}
-@media (prefers-color-scheme:dark){.logo-ink{display:none}.logo-cream{display:block}}
-.menu{display:flex;gap:4px}
-.menu a{padding:8px 14px;border-radius:999px;font-weight:500;font-size:16px;transition:background .25s var(--ease)}
-.menu a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
-.tools{margin-left:auto;display:flex;align-items:center;gap:14px}
-.status{font-size:15px;color:var(--ink-2);white-space:nowrap}
-.status b{color:var(--ink);font-weight:600}
-.icon-btn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;transition:background .25s var(--ease)}
-.icon-btn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
-.icon-btn.call{background:var(--accent);color:var(--on-accent)}
-.burger,.icon-btn.call{display:none}
+.nav.dark .logo-ink{display:none}.nav.dark .logo-cream{display:block}
+.tools{justify-self:end;display:flex;align-items:center;gap:1rem}
+.status{display:inline-flex;align-items:center;gap:.5rem;font-size:.92rem;white-space:nowrap}
+.lamp{width:.55rem;height:.55rem;border-radius:50%;background:#9b8a78;flex:none}
+.is-open .lamp{background:#e2a23b;box-shadow:0 0 0 .22rem rgba(226,162,59,.22)}
+.nav .btn{min-height:2.6rem;font-size:.95rem;padding:.25rem .3rem .25rem 1.1rem}
+.nav .btn .ic{width:2rem;height:2rem;font-size:1rem}
+.icon-btn{width:2.9rem;height:2.9rem;border-radius:50%;display:none;place-items:center;font-size:1.35rem}
+.icon-btn.call{background:var(--red);color:var(--on-red)}
 @media (max-width:1180px){.nav .status{display:none}}
-@media (max-width:980px){.menu,.tools .btn{display:none}.burger,.icon-btn.call{display:grid}.nav{gap:8px;padding:0 8px 0 18px}.tools{gap:6px}}
-@media (max-width:420px){.brand img{height:28px}}
-
-.drawer{position:fixed;inset:0;z-index:60;background:var(--wall);display:grid;grid-template-rows:auto 1fr auto;visibility:hidden;opacity:0;transition:opacity .35s var(--ease),visibility 0s .35s}
-.drawer.open{visibility:visible;opacity:1;transition:opacity .35s var(--ease)}
-.drawer header{height:calc(var(--nav-h) + 20px);display:flex;align-items:center;justify-content:space-between;padding:10px 18px 0 28px}
-.drawer nav{display:flex;flex-direction:column;padding:12px 28px}
-.drawer nav a{font-family:var(--display);font-weight:800;font-size:52px;line-height:1.05;padding:8px 0;opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+@media (max-width:980px){
+  .nav{grid-template-columns:auto 1fr auto}
+  .nav .links,.nav .tools .btn{display:none}
+  .brand{justify-self:start}
+  .icon-btn{display:grid}
+  .tools{gap:.4rem;grid-column:3}
+}
+.drawer{position:fixed;inset:0;z-index:80;background:var(--plaster);display:grid;grid-template-rows:auto 1fr auto;visibility:hidden;opacity:0;transition:opacity .25s var(--ease),visibility 0s .25s}
+.drawer.open{visibility:visible;opacity:1;transition:opacity .25s var(--ease)}
+.drawer header{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut)}
+.drawer header .icon-btn{display:grid}
+.drawer nav{display:flex;flex-direction:column;padding:1rem var(--gut)}
+.drawer nav a{font-family:var(--display);font-weight:800;font-size:2.7rem;line-height:1.1;padding:.35rem 0;opacity:0;transform:translateY(1rem);transition:opacity .35s var(--ease),transform .45s var(--ease)}
 .drawer.open nav a{opacity:1;transform:none}
 .drawer.open nav a:nth-child(2){transition-delay:.04s}.drawer.open nav a:nth-child(3){transition-delay:.08s}.drawer.open nav a:nth-child(4){transition-delay:.12s}.drawer.open nav a:nth-child(5){transition-delay:.16s}
-.drawer footer{padding:22px 28px 30px;display:grid;gap:14px;color:var(--ink-2)}
+.drawer footer{padding:1.25rem var(--gut) 2rem;display:grid;gap:.9rem;color:var(--ink-2)}
 .drawer footer .btn{justify-content:space-between}
 
-/* ---------- hero ---------- */
-.hero{position:relative;height:max(100svh,620px);padding:calc(var(--nav-h) + clamp(18px,5vh,52px)) 0 0;display:flex;flex-direction:column;overflow:hidden}
-.hero h1{font-size:clamp(40px,min(5.9vw,9.6vh),90px);max-width:22ch;line-height:1}
-.hero-body{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);grid-template-rows:minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:clamp(18px,3.5vh,40px);padding-bottom:clamp(18px,3.5vh,40px);flex:1;min-height:0}
-.hero-copy p{font-size:clamp(18px,1.45vw,21px);color:var(--ink-2);max-width:30ch}
-.hero-copy .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:30px}
-/* The cluster is a size container. Each frame takes the smaller of a share of its width or a
-   share of its height, so on a short laptop screen the photos shrink instead of dropping below the fold. */
-.cluster{position:relative;z-index:2;container-type:size;min-height:0;--wm:min(64cqw,118cqh)}
-.cluster .frame{position:absolute}
-.c-main{left:9cqw;top:0;width:var(--wm);--r:-1.2deg}
-.c-left{left:0;bottom:2cqh;width:min(31cqw,44cqh);--r:2.4deg}
-.c-right{left:min(calc(9cqw + var(--wm) + 2cqw),calc(100cqw - min(22cqw,42cqh)));top:12cqh;width:min(22cqw,42cqh);--r:3deg}
-/* chair rail over a band of real travertine (photo), like the stone under the Nonna Wall */
-.wainscot{position:relative;z-index:1;flex:none;height:clamp(52px,min(6vw,9vh),84px);border-top:7px solid var(--rail);
-  background:url("assets/travertine.jpg") 0 0/auto 220% repeat-x;box-shadow:inset 0 8px 6px -5px rgba(0,0,0,.3)}
-@media (prefers-color-scheme:dark){.wainscot{filter:brightness(.55) saturate(.8)}}
-@media (max-width:960px){
-  .hero{height:max(100svh,680px);padding-top:calc(var(--nav-h) + 32px)}
-  .hero-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:28px}
-  .cluster{max-width:640px;--wm:min(84cqw,112cqh)}
-  .c-main{left:0}
-  .c-left{width:min(44cqw,48cqh);left:calc(var(--wm) - min(44cqw,48cqh) * .7);bottom:0}
-  .c-right{display:none}
+/* =========================================================
+   1. ARRIVAL. A framed photograph on a plaster wall. Scrolling walks you into it.
+   Planes, far to near: plaster wall; the Nonna Wall plate (inside the picture);
+   Julia and her mother (cutout); the gilt frame. The headline hangs on the plaster
+   and is passed by the frame.
+   ========================================================= */
+.arrive{position:relative;height:230vh;height:230svh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.arrive .stage{background:var(--plaster) url("assets/plaster.jpg") 0 0/60rem auto;background-blend-mode:soft-light;
+  --fw:min(47vw,calc((100svh - var(--nav-h) - 14svh) * 1.25));
+  --fh:calc(var(--fw) * .8);
+  --fx:calc(100% - var(--gut) - var(--fw) - 1vw);
+  --fy:calc(var(--nav-h) + (100svh - var(--nav-h) - var(--fh)) / 2);
+  --bw:calc(var(--fw) * .042)}
+.glow{position:absolute;left:var(--fx);top:calc(var(--fy) - var(--fh) * .32);width:var(--fw);height:calc(var(--fh) * .9);
+  background:radial-gradient(50% 55% at 50% 30%,rgba(255,226,170,.55),rgba(255,226,170,0) 70%);pointer-events:none}
+.pic{position:absolute;inset:0;z-index:2;
+  clip-path:inset(calc(var(--fy) + var(--bw)) calc(100% - var(--fx) - var(--fw) + var(--bw)) calc(100svh - var(--fy) - var(--fh) + var(--bw)) calc(var(--fx) + var(--bw)))}
+.pic-wall,.pic-people{max-width:none}
+.pic-wall{position:absolute;left:var(--fx);top:var(--fy);width:var(--fw);height:var(--fh);object-fit:cover;will-change:transform;background:#d9c7a8}
+.pic-people{position:absolute;left:calc(var(--fx) + var(--fw) * .21);top:calc(var(--fy) + var(--fh) - var(--bw) - var(--fw) * .58 * 1.2175);width:calc(var(--fw) * .58);height:auto;will-change:transform;
+  filter:drop-shadow(0 1.4rem 1.6rem rgba(40,24,14,.28))}
+.gilt{position:absolute;z-index:3;left:var(--fx);top:var(--fy);width:var(--fw);height:var(--fh);pointer-events:none;
+  border:var(--bw) solid #8a6a35;border-image:url("assets/frame-gilt.jpg") 146 150 151 150 / var(--bw) round;
+  box-shadow:0 2.4rem 3rem -1.8rem rgba(var(--shadow),.6),0 .6rem 1.2rem -.6rem rgba(var(--shadow),.4);will-change:transform;transform-origin:50% 50%}
+.arrive-copy{position:absolute;z-index:1;left:var(--gut);top:calc(var(--nav-h) + 4svh);bottom:6svh;width:calc(100% - var(--fw) - 2 * var(--gut) - 4vw);display:flex;flex-direction:column;justify-content:center;will-change:transform,opacity}
+.arrive h1{font-size:clamp(2.6rem,5vw,9rem);font-weight:800;max-width:9.5ch}
+.arrive h1 em{font-weight:600}
+.arrive-copy p{margin-top:1.6rem;font-size:clamp(1.05rem,1.25vw,1.5rem);color:var(--ink-2);max-width:31ch}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.6rem;margin-top:2rem}
+.welcome{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.4rem!important;font-family:var(--display);font-style:italic;font-weight:600;color:var(--red)!important;max-width:30ch!important}
+.welcome i{font-size:1.2rem;font-style:normal}
+.beat2{position:absolute;z-index:4;left:var(--gut);bottom:7svh;max-width:min(34rem,86vw);color:#fbf3e4;opacity:0;will-change:opacity,transform}
+.beat2 p{font-size:clamp(1.1rem,1.45vw,1.75rem);line-height:1.4}
+.beat2 .cap{font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(1.5rem,2.3vw,3rem);line-height:1.08;margin-bottom:.8rem}
+.scrim-corner{position:absolute;z-index:3;left:0;bottom:0;width:min(64rem,100%);height:70%;opacity:0;pointer-events:none;
+  background:radial-gradient(120% 100% at 0% 100%,rgba(28,16,9,.86) 0%,rgba(28,16,9,.6) 38%,rgba(28,16,9,0) 72%)}
+@media (max-width:760px){
+  .arrive .stage{--fw:min(86vw,calc((100svh - var(--nav-h) - 19.5rem) * .8));--fh:calc(var(--fw) * 1.25);--fx:calc((100% - var(--fw)) / 2);--fy:calc(100svh - var(--fh) - 4svh);--bw:calc(var(--fw) * .05)}
+  .arrive-copy{left:var(--gut);right:var(--gut);width:auto;top:calc(var(--nav-h) + .6rem);bottom:auto;justify-content:flex-start}
+  .arrive h1{font-size:clamp(2.1rem,10.2vw,3.2rem);max-width:12ch}
+  .arrive-copy p{margin-top:.8rem;font-size:1rem;max-width:34ch}
+  .cta{margin-top:1rem;gap:.6rem 1.2rem}
+  .welcome{margin-top:.6rem!important}
+  .pic-people{left:calc(var(--fx) + var(--fw) * .06);width:calc(var(--fw) * .88);top:calc(var(--fy) + var(--fh) - var(--bw) - var(--fw) * .88 * 1.2175)}
+  .beat2{bottom:5svh;right:var(--gut)}
+  .scrim-corner{height:62%;background:linear-gradient(0deg,rgba(28,16,9,.9) 0%,rgba(28,16,9,.66) 42%,rgba(28,16,9,0) 100%)}
+}
+@media (max-width:360px),(max-height:640px) and (max-width:760px){.arrive-copy p{display:none}}
+
+/* =========================================================
+   2. NONNA'S HANDS. A photo held beside you; each step wipes in the next one,
+   black and white turning to colour.
+   ========================================================= */
+.hands{padding-block:var(--sec)}
+.hands-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 5vw;align-items:start}
+.hands-stage{position:sticky;top:calc(var(--nav-h) + 4svh);height:calc(100svh - var(--nav-h) - 8svh);overflow:hidden;background:#120b07;box-shadow:0 2.4rem 3.2rem -2rem rgba(0,0,0,.7)}
+.hands-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);will-change:clip-path,transform}
+.hands-stage img:first-child{clip-path:none}
+.hands-stage img:nth-child(3){object-position:50% 40%}
+.hands-copy{padding-top:12svh}
+.hands-copy h2{max-width:10ch}
+.hands-copy > p{margin-top:1.4rem;color:var(--ink-2);font-size:1.15rem;max-width:30ch}
+.step{min-height:62svh;display:flex;flex-direction:column;justify-content:center;padding-block:4svh}
+.step:last-child{min-height:72svh}
+.step h3{font-size:clamp(1.9rem,2.8vw,4rem);font-weight:700}
+.step p{margin-top:.9rem;color:var(--ink-2);font-size:1.1rem;max-width:30ch}
+.sauces{list-style:none;margin-top:1.4rem;display:grid;gap:.15rem;max-width:22rem}
+.sauces li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:600;font-size:1.25rem}
+.sauces b{font-weight:700}
+.step .link{margin-top:1.6rem;align-self:flex-start}
+@media (max-width:860px){
+  .hands{padding-top:0}
+  .hands-grid{grid-template-columns:minmax(0,1fr)}
+  .hands-stage{top:var(--nav-h);height:46svh;margin-inline:calc(-1 * var(--gut));z-index:2}
+  .hands-copy{padding-top:3rem}
+  .step{min-height:56svh;justify-content:flex-start;padding-top:2.5rem}
+  .step:last-child{min-height:auto;padding-bottom:2rem}
 }
 
-
-/* ---------- menu: a printed card laid on the table ---------- */
-.menu-sec{background:var(--wall-2) var(--plaster) 0 0/900px auto;background-blend-mode:soft-light}
-.card{background:var(--paper);max-width:1160px;margin-inline:auto;padding:clamp(28px,5vw,72px);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 40px 60px -40px rgba(var(--shadow),.55),0 2px 4px rgba(var(--shadow),.08)}
-.card-head p{color:var(--ink-2);max-width:52ch;margin-top:18px;font-size:18px}
-/* The selector reads like the index of a printed menu: square cells, hairline rules,
-   and one ink block (tomato edge on top) that slides to the section you pick. */
-.tabs{--rule:color-mix(in srgb,var(--ink) 26%,transparent);position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin:clamp(32px,4vw,48px) 0 clamp(30px,3.4vw,44px);border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
-.tabs::before{content:"";position:absolute;z-index:0;left:0;top:0;width:var(--tw,0);height:var(--th,0);transform:translate(var(--tx,0),var(--ty,0));background:var(--ink);box-shadow:inset 0 3px 0 var(--accent)}
-.tabs.ready::before{transition:transform .55s var(--ease),width .55s var(--ease),height .55s var(--ease)}
-.tabs button{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:92px;padding:16px 16px 14px;text-align:left;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);color:var(--ink-2);transition:color .45s var(--ease),background-color .25s var(--ease)}
-.tabs .tn{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.08}
-.tabs .tc{font-size:12px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;opacity:.8;font-variant-numeric:lining-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tabs button:hover:not([aria-selected=true]){color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
-.tabs button[aria-selected=true]{color:var(--paper)}
-.tabs:not(.ready) button[aria-selected=true]{background:var(--ink)}
-.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-5px;border-radius:0}
-@media (max-width:860px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{min-height:78px;padding:13px 12px 11px;gap:8px}.tabs .tn{font-size:17px}.tabs .tc{font-size:11px;letter-spacing:.06em}}
-@media (max-width:420px){.tabs button{min-height:72px;padding:11px 9px 10px}.tabs .tn{font-size:15px}.tabs .tc{font-size:10px;letter-spacing:.02em}}
-.panel:not([hidden]){animation:rise .5s var(--ease) both}
+/* =========================================================
+   3. THE MENU. Read flat, like the printed card. Nothing here is driven by scroll.
+   ========================================================= */
+.menu{background:var(--paper);padding-bottom:var(--sec)}
+.spread{position:relative;height:clamp(16rem,44vw,46rem);overflow:hidden}
+.spread img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
+.menu-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem 5vw;align-items:end;position:relative}
+.menu-head h2{font-size:clamp(3rem,9vw,13rem);line-height:.86;color:var(--ink);background:var(--paper);padding:1.2rem 2.2rem 0 0;width:fit-content;margin-top:-6.5rem}
+.menu-head p{color:var(--ink-2);font-size:1.15rem;max-width:34ch}
+.house{display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;margin-top:2.2rem;padding:1rem 0;border-block:1px solid var(--line);font-size:.98rem;color:var(--ink-2)}
+.house span{display:inline-flex;align-items:center;gap:.5rem}
+.house i{color:var(--red);font-size:1.2rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:2.6rem 0 2.2rem}
+.tabs button{padding:.6rem 1.15rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:.98rem;color:var(--ink-2);transition:background-color .16s var(--ease),color .16s var(--ease)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper);box-shadow:none}
+@media (hover:hover) and (pointer:fine){.tabs button:hover:not([aria-selected=true]){color:var(--ink);background:rgba(42,26,18,.05)}}
 .panel[hidden]{display:none}
-.panel > p.note{color:var(--ink-2);font-style:italic;margin:-6px 0 22px}
-/* The large photo on the left follows the dish you point at; each row keeps its own thumbnail
-   so the photos still lead on a phone, where the large photo steps aside. */
-.menu-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4.5vw,64px);align-items:start}
-.menu-body.wide{grid-template-columns:minmax(0,1fr)}
-.menu-body.wide .show{display:none}
-.show{position:sticky;top:calc(var(--nav-h) + 34px);margin:0}
-.show-ph{aspect-ratio:1;overflow:hidden;background:var(--wall-2);box-shadow:0 30px 40px -30px rgba(var(--shadow),.6)}
-.show-ph img{width:100%;height:100%;object-fit:cover;display:block}
-.show-ph img.swap{animation:showIn .6s var(--ease) both}
-@keyframes showIn{from{opacity:.25;transform:scale(1.035)}}
-.show figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px;font-family:var(--display);font-style:italic;font-size:22px;color:var(--ink)}
-.show figcaption b{font-style:normal;font-size:20px}
-.dishes{list-style:none;display:grid;gap:0}
-.dish{display:grid;grid-template-columns:84px minmax(0,1fr);gap:20px;align-items:start;padding:16px 0;border-top:1px solid var(--line);animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0) * 35ms)}
-.dish:first-child{border-top:0;padding-top:0}
-.dish.no-ph{grid-template-columns:minmax(0,1fr);padding-left:104px}
-.thumb{display:block;width:84px;aspect-ratio:1;overflow:hidden;background:var(--wall-2);cursor:zoom-in;outline-offset:3px}
-.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),opacity .3s var(--ease)}
-.dish:hover .thumb img,.dish.on .thumb img{transform:scale(1.08)}
-.dish.on h3{color:var(--accent)}
-.dish h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:0;line-height:1.2;transition:color .3s var(--ease)}
-.dish b{font-weight:700;white-space:nowrap}
-.dh{display:flex;justify-content:space-between;gap:18px;align-items:baseline}
-.dish p{color:var(--ink-2);font-size:16px;margin-top:4px;max-width:52ch}
-.dish small{display:block;color:var(--accent);font-size:14px;margin-top:4px}
-.group{font-family:var(--display);font-weight:700;font-size:24px;line-height:1;margin:34px 0 14px}
-.sides{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;font-size:17px}
-.sides li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--line);padding-bottom:6px}
-.drinks{grid-template-columns:1fr 1fr;column-gap:56px}
-.drinks .dish{grid-template-columns:minmax(0,1fr);gap:2px;padding:14px 0}
-.drinks .dish > div{display:flex;justify-content:space-between;gap:18px;align-items:baseline}
-.drinks .group{grid-column:1/-1;margin:26px 0 4px}
-.drinks .group:first-child{margin-top:0}
-.drinks .group + .dish,.drinks .group + .dish + .dish{border-top:0;padding-top:6px}
-@media (max-width:900px){.menu-body{grid-template-columns:minmax(0,1fr)}.show{display:none}.dish{grid-template-columns:96px minmax(0,1fr);gap:16px}.thumb{width:96px}.dish.no-ph{padding-left:112px}}
-@media (max-width:560px){.dish{grid-template-columns:88px minmax(0,1fr);gap:14px}.thumb{width:88px}.dish.no-ph{padding-left:102px}.dh{flex-direction:column;gap:2px}.dish h3{font-size:19px}.sides,.drinks{grid-template-columns:1fr}.drinks .group + .dish + .dish{border-top:1px solid var(--line);padding-top:14px}}
-/* full-size photo */
-.lightbox{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(920px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;display:none;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
-.lightbox[open]{display:grid;animation:rise .45s var(--ease) both}
-.lightbox::backdrop{background:rgba(24,16,11,.72);backdrop-filter:blur(3px)}
-.lightbox img{width:100%;height:100%;aspect-ratio:1;object-fit:cover}
-.lb-text{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.lb-text h3{font-size:clamp(28px,3vw,38px)}
-.lb-text b{font-size:20px}
-.lb-text p{color:var(--ink-2)}
-.lb-text .btn{margin-top:auto}
-@media (max-width:700px){.lightbox[open]{grid-template-columns:minmax(0,1fr);overflow:auto}.lightbox img{height:auto}.lb-text .btn{margin-top:14px}}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}}
-.card-foot{margin-top:clamp(40px,5vw,56px);padding-top:26px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:22px 40px;align-items:center}
-.house{list-style:none;display:grid;gap:4px;color:var(--ink-2);font-size:16px;font-style:italic;max-width:62ch}
-.pdfs{display:flex;flex-wrap:wrap;gap:12px 26px}
-@media (max-width:760px){.card{margin-inline:-16px;width:auto}}
+.panel:not([hidden]){animation:rise .45s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(.75rem)}}
+.panel .note{font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(1.3rem,1.8vw,2.2rem);line-height:1.15;max-width:34ch;margin-bottom:1.8rem;color:var(--red)}
+.dishes{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 5vw}
+.dish{display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:1.1rem;align-items:start;padding:1.15rem 0;border-top:1px solid var(--line)}
+.dish.no-ph{grid-template-columns:minmax(0,1fr)}
+.dish .th{width:4.75rem;height:auto;aspect-ratio:1;object-fit:cover;border-radius:.2rem;background:var(--plaster)}
+.dh{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.dish h3{font-weight:700;font-size:1.35rem;letter-spacing:-.005em;line-height:1.15}
+.price{font-family:var(--display);font-weight:700;font-size:1.3rem;white-space:nowrap}
+.dish p{color:var(--ink-2);font-size:.98rem;margin-top:.3rem;word-spacing:.04em}
+.dish small{display:block;color:var(--red);font-weight:600;font-size:.88rem;margin-top:.3rem}
+.dish.drink{grid-template-columns:minmax(0,1fr)}
+.group{grid-column:1/-1;font-family:var(--text);font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);padding:1.8rem 0 .7rem}
+.group:first-child{padding-top:0}
+.sides{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.5rem 5vw;margin-top:.4rem}
+.sides li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px dotted var(--line)}
+.sides b{font-family:var(--display);font-weight:700}
+.menu-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.2rem 3rem;margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line);align-items:center}
+.menu-foot p{color:var(--ink-2);font-style:italic;max-width:46ch}
+.menu-foot div{display:flex;flex-wrap:wrap;gap:.8rem 1.8rem}
+.peek{position:fixed;left:0;top:0;z-index:40;width:17rem;aspect-ratio:1;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .18s var(--ease);box-shadow:0 2rem 3rem -1.4rem rgba(42,26,18,.55);overflow:hidden;border-radius:.25rem;background:var(--plaster)}
+.peek.on{opacity:1}
+.peek img{width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){
+  .menu-head{grid-template-columns:minmax(0,1fr);gap:1.2rem}
+  .menu-head h2{padding:.8rem 1.2rem 0 0;margin-top:-3.2rem}
+  .dishes,.sides{grid-template-columns:minmax(0,1fr)}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * var(--gut));padding:0 var(--gut) .2rem;scrollbar-width:none;scroll-snap-type:x proximity}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;scroll-snap-align:start}
+  .dish{grid-template-columns:4.25rem minmax(0,1fr);gap:.9rem}
+  .dish .th{width:4.25rem}
+  .peek{display:none}
+}
 
-/* ---------- nonna wall ---------- */
-.wall{position:relative;min-height:92vh;padding:0;display:grid;align-items:end;overflow:hidden;background:#20160f;color:#f6eee1}
-.wall > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.wall::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(24,16,11,.96) 0%,rgba(24,16,11,.84) 42%,rgba(24,16,11,.22) 74%,rgba(24,16,11,.3) 100%),linear-gradient(90deg,rgba(24,16,11,.55),transparent 60%)}
-.wall .wrap{position:relative;z-index:2;padding-block:120px clamp(56px,7vw,96px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(40px,6vw,96px);align-items:end}
-.wall blockquote{font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(28px,3.2vw,46px);line-height:1.12;letter-spacing:-.005em;max-width:24ch;text-wrap:balance}
-.wall .julia{max-width:50ch;color:#e6dac7;font-size:clamp(17px,1.35vw,19px)}
-.wall blockquote cite{display:block;font-family:var(--body);font-style:normal;font-weight:700;font-size:18px;color:#f6eee1;margin-top:18px;letter-spacing:0}
-.wall .ask{margin-top:30px;display:inline-flex;align-items:center;gap:12px;color:#f6eee1;font-weight:500}
-.wall .ask i{font-size:22px;color:#f08a74}
-@media (max-width:860px){.wall .wrap{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:760px){.wall{min-height:auto}.wall > img{position:relative;height:56vh;min-height:320px}.wall::before{background:linear-gradient(180deg,transparent 30%,rgba(24,16,11,1) 56vh)}.wall{align-items:start}.wall .wrap{padding-top:0;margin-top:-40px}}
+/* =========================================================
+   4. THE NONNA WALL (the peak). Lights down. Picture lights come on frame by frame.
+   Then the camera pulls back to the room under it.
+   ========================================================= */
+.wall{position:relative;height:440vh;height:440svh}
+.wall .stage{background:#0f0905}
+.room-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transform-origin:50% 38%;will-change:transform,opacity}
+#wallCanvas{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 40%;will-change:transform,opacity}
+.wall-quote,.wall-title,.wall-room{position:absolute;z-index:3;opacity:0;will-change:opacity,transform}
+.wall-quote{left:50%;top:66%;transform:translate(-50%,-50%);width:min(40rem,calc(100% - 2 * var(--gut)));text-align:center}
+.wall-quote blockquote{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(1.45rem,2.3vw,3rem);line-height:1.22;color:var(--cream)}
+.wall-quote cite{display:block;margin-top:1.2rem;font-style:normal;font-weight:600;font-size:1rem;color:var(--cream-2);letter-spacing:.02em}
+.scrim-band{position:absolute;z-index:2;inset:0;opacity:0;pointer-events:none;background:radial-gradient(60% 46% at 50% 52%,rgba(15,9,5,.82),rgba(15,9,5,.55) 55%,rgba(15,9,5,0) 100%)}
+.wall-title{left:50%;top:50%;transform:translate(-50%,-50%);width:min(70rem,calc(100% - 2 * var(--gut)));text-align:center;color:var(--cream)}
+.wall-title h2{font-size:clamp(3.2rem,9.5vw,14rem);line-height:.86;letter-spacing:-.03em}
+.wall-title p{margin:1.6rem auto 0;font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(1.2rem,1.9vw,2.5rem);line-height:1.2;max-width:30ch;color:#f6e7cf}
+.wall-room{left:var(--gut);bottom:7svh;max-width:min(36rem,86vw);color:var(--cream)}
+.wall-room p{font-size:clamp(1.1rem,1.4vw,1.7rem);line-height:1.45}
+.wall-room .link{margin-top:1.2rem;color:var(--cream)}
+.scrim-room{position:absolute;z-index:2;left:0;bottom:0;width:100%;height:65%;opacity:0;pointer-events:none;background:linear-gradient(0deg,rgba(15,9,5,.9) 0%,rgba(15,9,5,.62) 45%,rgba(15,9,5,0) 100%)}
 
-/* ---------- story ---------- */
-.story-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(48px,7vw,120px);align-items:start}
-.story-grid h2{max-width:12ch}
-.story-text p{font-size:clamp(18px,1.4vw,20px);max-width:54ch;margin-top:22px}
-.story-text p.first{margin-top:34px}
-.pull{margin:44px 0 0;font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(32px,3.2vw,46px);line-height:1;color:var(--accent);max-width:18ch}
-.pull cite{display:block;font-family:var(--body);font-weight:500;font-style:normal;color:var(--ink-2);font-size:15px;margin-top:12px;letter-spacing:0}
-.people{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;margin-top:56px;padding-top:30px;border-top:1px solid var(--line)}
-.people dt{font-weight:600;font-size:18px}
-.people dd{color:var(--ink-2);font-size:15px;margin-top:2px}
-.awards{margin-top:38px;color:var(--ink-2);font-size:15px;display:flex;gap:12px;align-items:flex-start;max-width:60ch}
-.awards i{font-size:22px;color:var(--accent);flex:none;margin-top:1px}
-.story-frames{position:relative;padding-top:20px}
-.story-frames .s-big{--r:1.6deg;--ar:3/4}
-.story-frames .s-small{--r:-3deg;width:58%;margin:-22% 0 0 -12%;position:relative}
-.story-frames .s-big img{object-position:62% 50%}
-@media (max-width:960px){.story-grid{grid-template-columns:minmax(0,1fr)}.story-frames{max-width:520px}.story-frames .s-small{margin:-18% 0 0 auto}}
-@media (max-width:560px){.people{grid-template-columns:1fr}}
+/* =========================================================
+   5. PUT HER ON THE WALL (signature). Kept in this browser only.
+   ========================================================= */
+.yours{position:relative;padding-block:var(--sec);overflow:hidden}
+.yours::before{content:"";position:absolute;inset:0;background:url("assets/wall-wide.webp") 50% 40%/cover;opacity:.16;filter:sepia(.4);
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 62%);mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 62%)}
+.yours-grid{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem 7vw;align-items:center}
+.hanger{position:relative;justify-self:center;width:min(25rem,70vw);padding-top:2.6rem}
+.nail{position:absolute;left:50%;top:0;width:.7rem;height:.7rem;margin-left:-.35rem;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d8c3a0,#6b5534 70%);box-shadow:0 .15rem .3rem rgba(0,0,0,.6)}
+.wire{position:absolute;left:50%;top:.35rem;width:46%;height:2.4rem;transform:translateX(-50%);pointer-events:none}
+.nframe{position:relative;transform-origin:50% -2.2rem;--bw:min(2.1rem,6vw);border:var(--bw) solid #8a6a35;border-image:url("assets/frame-gilt.jpg") 146 150 151 150 / var(--bw) round;
+  box-shadow:0 2.2rem 2.6rem -1.4rem rgba(0,0,0,.8),0 .4rem .8rem -.3rem rgba(0,0,0,.5);background:#e9dcc3}
+.nframe.swing{animation:swing 1.6s var(--ease) both}
+@keyframes swing{0%{transform:rotate(-9deg) translateY(-1.4rem)}22%{transform:rotate(6deg)}44%{transform:rotate(-3.2deg)}64%{transform:rotate(1.6deg)}82%{transform:rotate(-.6deg)}100%{transform:none}}
+.mat{padding:9%;background:#efe4cf}
+.photo{position:relative;aspect-ratio:4/5;overflow:hidden;background:linear-gradient(160deg,#d9c3a0,#b89a74);display:grid;place-items:center}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.35) contrast(1.03) saturate(.9)}
+.monogram{font-family:var(--display);font-weight:800;font-size:clamp(6rem,14vw,10rem);line-height:1;color:rgba(70,44,26,.55)}
+.plate{margin:1.1rem auto 0;width:78%;padding:.55rem .8rem .6rem;text-align:center;border-radius:.15rem;color:#3a2814;
+  background:linear-gradient(180deg,#e3c98c 0%,#c9a659 48%,#b48f45 52%,#d6b874 100%);box-shadow:inset 0 1px 0 rgba(255,245,215,.6),0 .35rem .6rem -.2rem rgba(0,0,0,.55)}
+.plate b{display:block;font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.15;overflow-wrap:anywhere}
+.plate span{display:block;font-style:italic;font-size:.88rem;margin-top:.1rem;overflow-wrap:anywhere}
+.plate .empty{font-style:italic;font-weight:500;opacity:.7}
+.yours h2{max-width:11ch}
+.yours .julia{margin-top:1.4rem;font-size:1.15rem;color:var(--ink-2);max-width:44ch}
+.yours .julia cite{font-style:normal;font-weight:600;color:var(--ink)}
+.nonna-form{margin-top:2rem;display:grid;gap:1.1rem;max-width:30rem}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.35rem}
+.field input[type=text],.field select,.field input[type=date]{width:100%;min-height:3rem;padding:.6rem .9rem;border-radius:.4rem;border:1px solid rgba(243,230,208,.28);background:rgba(243,230,208,.06);color:var(--ink);caret-color:var(--red)}
+.field input::placeholder{color:rgba(205,183,156,.62)}
+.field input:focus-visible,.field select:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.file{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file label{display:inline-flex;align-items:center;gap:.55rem;min-height:2.8rem;padding:.4rem 1rem;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(243,230,208,.35);cursor:pointer;font-weight:600;margin:0}
+.file input:focus-visible + label{outline:2px solid var(--red);outline-offset:2px}
+.file small,.form-note{color:var(--ink-2);font-size:.88rem}
+.form-row{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;margin-top:.4rem}
+.hung{display:none;font-family:var(--display);font-style:italic;font-weight:600;font-size:1.3rem;line-height:1.3;color:var(--red);max-width:34ch}
+.is-hung .hung{display:block}
+.plain{font-weight:600;text-decoration:underline;text-underline-offset:.25em;color:var(--ink-2)}
+@media (max-width:860px){.yours-grid{grid-template-columns:minmax(0,1fr)}.yours::before{-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 55%);mask-image:linear-gradient(180deg,#000 0%,transparent 55%)}.hanger{width:min(19rem,72vw)}}
 
-/* ---------- the room: hung salon style ---------- */
-.room{background:var(--wall-2) var(--plaster) 0 0/900px auto;background-blend-mode:soft-light}
-.room h2{max-width:14ch}
-.salon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(36px,4vw,64px) clamp(24px,3vw,48px);align-items:center;margin-top:clamp(48px,6vw,88px)}
-.salon figure{grid-column:span var(--s);transform:translateY(var(--y,0))}
-.salon figcaption{text-align:center}
-.salon .frame:hover{--r:0deg}
-.salon .frame{transition:opacity .7s var(--ease),transform .9s var(--ease-hang)}
-@media (max-width:960px){.salon{grid-template-columns:1fr 1fr;align-items:start;gap:34px 18px}.salon figure{grid-column:span 1;transform:none}.salon figure.w2{grid-column:1/-1}}
+/* =========================================================
+   6. THE FAMILY. Warm light again.
+   ========================================================= */
+.family{padding-top:var(--sec)}
+.fam-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}
+.fam-photo{grid-column:1/8;grid-row:1;position:relative}
+.fam-photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;box-shadow:0 2.4rem 3rem -2rem rgba(var(--shadow),.55)}
+.fam-photo figcaption{margin-top:.8rem;font-style:italic;color:var(--ink-2);font-size:.95rem}
+.fam-copy{grid-column:7/13;grid-row:1;position:relative;z-index:2;background:var(--plaster);padding:clamp(1.6rem,3.2vw,4rem);margin-top:24%;box-shadow:0 1.6rem 2.4rem -1.8rem rgba(var(--shadow),.5)}
+.fam-copy h2{font-size:clamp(2.2rem,3.8vw,5.6rem)}
+.fam-copy p{margin-top:1.2rem;font-size:1.1rem;max-width:46ch}
+.pull{margin-top:1.6rem!important;font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(1.5rem,2vw,2.6rem)!important;line-height:1.1;color:var(--red)}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 3vw;margin-top:clamp(3.5rem,6vw,7rem);padding-top:1.8rem;border-top:1px solid var(--line)}
+.people dt{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,1.9vw,2.4rem);line-height:1.05}
+.people dd{color:var(--ink-2);font-size:.98rem;margin-top:.45rem;max-width:28ch}
+.awards{margin-top:2rem;display:flex;gap:.7rem;align-items:flex-start;color:var(--ink-2);font-size:.98rem;max-width:72ch}
+.awards i{color:var(--red);font-size:1.3rem;flex:none}
+.voices{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3rem 3vw;margin-top:clamp(4.5rem,8vw,10rem)}
+.voices figure:first-child{grid-column:1/8}
+.voices figure:nth-child(2){grid-column:8/13;align-self:end}
+.voices figure:nth-child(3){grid-column:2/7}
+.voices figure:nth-child(4){grid-column:7/12}
+.voices blockquote{font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(1.35rem,1.9vw,2.5rem);line-height:1.15}
+.voices figure:first-child blockquote{font-size:clamp(1.9rem,3.4vw,4.6rem);line-height:1.02}
+.voices figcaption{margin-top:.8rem;color:var(--ink-2);font-size:.95rem}
+.voices figcaption b{color:var(--ink);font-weight:600}
+.drift{margin-top:clamp(4.5rem,8vw,10rem);padding-bottom:var(--sec);overflow:hidden;display:grid;gap:1.4rem}
+.row{display:flex;gap:1.4rem;width:max-content;list-style:none;will-change:transform}
+.row li{flex:none}
+.row img{height:clamp(11rem,22vw,26rem);width:auto;aspect-ratio:var(--ar,3/2);object-fit:cover;background:#e1d3ba}
+.row figcaption{margin-top:.5rem;font-size:.9rem;color:var(--ink-2);font-style:italic}
+@media (max-width:860px){
+  .fam-photo,.fam-copy{grid-column:1/-1}
+  .fam-copy{grid-row:2;margin:-3rem 0 0 6vw}
+  .people{grid-template-columns:1fr 1fr}
+  .voices figure:nth-child(n){grid-column:1/-1}
+}
 
-/* ---------- regulars, in their words ---------- */
-.voices{text-align:center}
-.voices blockquote{max-width:40ch;margin:34px auto 0;min-height:4.4em;font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(26px,2.7vw,40px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
-.voices blockquote p{animation:rise .6s var(--ease) both}
-.voices cite{display:block;margin-top:24px;font-family:var(--body);font-size:16px;font-weight:400;letter-spacing:0;font-style:normal;color:var(--ink-2)}
-.voices cite b{color:var(--ink);font-weight:600}
-.who{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:36px}
-.who button{padding:10px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-weight:500;color:var(--ink-2);transition:background .25s var(--ease),color .25s var(--ease)}
-.who button:hover{color:var(--ink)}
-.who button[aria-selected=true]{background:var(--ink);color:var(--wall);box-shadow:none}
-.voices .more{margin-top:40px}
+/* =========================================================
+   7. GATHER. Parties and trays.
+   ========================================================= */
+.gather{background:var(--paper);padding-block:var(--sec)}
+.g-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3rem 3vw;align-items:start}
+.party-ph{grid-column:1/8;position:relative}
+.party-ph img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.party{grid-column:8/13;padding-top:2rem}
+.party h2,.home h2{font-size:clamp(2.2rem,3.8vw,5.6rem)}
+.party > p,.home p{margin-top:1.1rem;color:var(--ink-2);font-size:1.08rem;max-width:44ch}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2rem;margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.facts b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,3.4vw,4.6rem);line-height:.95}
+.facts span{display:block;font-size:.92rem;color:var(--ink-2);margin-top:.35rem;max-width:20ch}
+.row-cta{display:flex;flex-wrap:wrap;gap:.9rem 1.6rem;align-items:center;margin-top:2rem}
+.home{grid-column:4/13;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 3vw;align-items:center;margin-top:clamp(2rem,5vw,6rem)}
+.home img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.home-txt{grid-column:2}
+.home-ph{grid-column:1;grid-row:1}
+.sauce-list{margin-top:1rem!important;font-family:var(--display);font-style:italic;font-weight:600;color:var(--ink)!important}
+@media (max-width:860px){.party-ph,.party,.home{grid-column:1/-1}.party{padding-top:0}.home{grid-template-columns:minmax(0,1fr)}.home-txt,.home-ph{grid-column:1;grid-row:auto}}
 
-/* ---------- events + at home ---------- */
-.gather{padding-top:0}
-.diptych{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.party{position:relative;isolation:isolate;overflow:hidden;color:#f6eee1;padding:clamp(36px,5vw,72px);min-height:620px;display:flex;flex-direction:column;justify-content:flex-end;background:#2b1d16}
-.party > img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
-.party::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(30,20,14,.95) 18%,rgba(30,20,14,.5) 62%,rgba(30,20,14,.15))}
-.party h2,.home h2{font-size:clamp(42px,4.8vw,72px)}
-.party p{color:#e6dac7;max-width:46ch;margin-top:18px;font-size:18px}
-.facts{display:flex;flex-wrap:wrap;gap:20px 44px;margin-top:30px}
-.facts b{display:block;font-family:var(--display);font-weight:800;font-size:46px;line-height:.95}
-.facts span{font-size:14px;color:#d9ccb8}
-.party .row{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:34px}
-.party .btn.quiet{color:#f6eee1;box-shadow:inset 0 0 0 1.5px #f6eee1}
-.party .btn.quiet .ic{background:#f6eee1;color:#2b1d16}
-.party .btn.quiet:hover{background:#f6eee1;color:#2b1d16}
-.home{background:var(--paper);padding:clamp(36px,5vw,64px);display:flex;flex-direction:column;gap:26px}
-.home .frame{--r:-1.4deg;margin:4px 6px 10px}
-.home p{color:var(--ink-2)}
-.home .row{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:auto}
-@media (max-width:560px){.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.facts b{font-size:38px}.facts span{font-size:13px;display:block;line-height:1.35;margin-top:4px}}
-@media (max-width:960px){.diptych{grid-template-columns:minmax(0,1fr)}.party{min-height:560px}.party::before{background:linear-gradient(0deg,rgba(30,20,14,.95) 30%,rgba(30,20,14,.78) 75%,rgba(30,20,14,.62))}}
-
-/* ---------- visit ---------- */
-.visit-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start}
-.visit h2{max-width:11ch}
-.now{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-weight:600;padding:9px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
-.now i{font-size:20px;color:var(--accent)}
-.hours{display:grid;grid-template-columns:auto 1fr;gap:10px 36px;margin:30px 0 0;max-width:380px;font-variant-numeric:tabular-nums}
+/* =========================================================
+   8. COME BACK. Evening at the door: when, where, how to book.
+   ========================================================= */
+.door{position:relative;padding-top:var(--sec);overflow:hidden}
+.door::before{content:"";position:absolute;left:0;right:0;top:0;height:36rem;background:url("assets/wall-wide.webp") 50% 30%/cover;opacity:.22;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent)}
+.door .wrap{position:relative}
+.door-head h2{font-size:clamp(3.4rem,10vw,15rem);line-height:.86;letter-spacing:-.035em}
+.door-head p{margin-top:1.2rem;font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(1.2rem,1.7vw,2.2rem);color:var(--cream-2)}
+.d-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3.5rem 7vw;margin-top:clamp(3rem,6vw,7rem);align-items:start}
+.now{display:inline-flex;align-items:center;gap:.7rem;font-weight:600;font-size:1.1rem}
+.now .lamp{width:.7rem;height:.7rem}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:.55rem 2.4rem;margin-top:1.6rem;max-width:24rem;font-size:1.05rem}
 .hours dt{font-weight:600}
 .hours dd{color:var(--ink-2)}
-.hours .today,.hours .today + dd{color:var(--accent)}
-.find{margin-top:36px;padding:22px 24px;background:var(--wall-2);max-width:460px}
-.find b{display:flex;align-items:center;gap:10px;font-weight:600}
-.find b i{font-size:22px;color:var(--accent)}
-.find p{color:var(--ink-2);font-size:16px;margin-top:6px}
-.contact{display:grid;gap:14px;margin-top:34px}
-.contact a{display:inline-flex;align-items:center;gap:12px;width:fit-content;font-size:18px;transition:color .25s var(--ease)}
-.contact a:hover{color:var(--accent)}
-.contact i{font-size:22px;color:var(--accent)}
-.visit .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.map-frame{--r:.6deg}
-.map-frame iframe{display:block;border:0;width:100%;aspect-ratio:4/3.4;filter:sepia(.28) saturate(.85) contrast(.95);background:#d9c9ad}
-@media (prefers-color-scheme:dark){.map-frame iframe{filter:invert(.9) hue-rotate(180deg) sepia(.35) saturate(.7) contrast(.9)}}
-@media (max-width:960px){.visit-grid{grid-template-columns:minmax(0,1fr)}.map-frame iframe{aspect-ratio:1/1}}
+.hours .today,.hours .today + dd{color:var(--red)}
+.find{margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--line);max-width:30rem}
+.find b{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:1.05rem}
+.find b i{color:var(--red);font-size:1.3rem}
+.find p{color:var(--ink-2);margin-top:.4rem}
+.lines{display:grid;gap:.75rem;margin-top:2rem}
+.lines a{display:inline-flex;align-items:center;gap:.7rem;width:fit-content;transition:color .16s var(--ease)}
+.lines i{color:var(--red);font-size:1.25rem}
+@media (hover:hover) and (pointer:fine){.lines a:hover{color:var(--red)}}
+.book{background:var(--night-2);padding:clamp(1.6rem,3vw,3.2rem);box-shadow:0 2.4rem 3rem -2rem rgba(0,0,0,.8),inset 0 1px 0 rgba(243,230,208,.08)}
+.book h3{font-size:clamp(1.9rem,2.6vw,3.4rem)}
+.book > p{margin-top:.8rem;color:var(--ink-2);max-width:44ch}
+.book-call{display:flex;flex-wrap:wrap;gap:.9rem 1.4rem;align-items:center;margin-top:1.6rem;padding-bottom:1.6rem;border-bottom:1px solid var(--line)}
+.book-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.6rem}
+.book-form .wide{grid-column:1/-1}
+.book-form .field select,.book-form .field input{color-scheme:dark}
+.book-msg{grid-column:1/-1;min-height:1.4rem;color:var(--red);font-weight:600;font-size:.95rem}
+.carry{grid-column:1/-1;display:none;align-items:center;gap:1rem;padding:.8rem;border-radius:.4rem;background:rgba(243,230,208,.05)}
+.carry.on{display:flex}
+.carry .mini{flex:none;width:3.6rem;border:.45rem solid #8a6a35;border-image:url("assets/frame-gilt.jpg") 146 150 151 150 / .45rem round;background:#efe4cf}
+.carry .mini div{aspect-ratio:4/5;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.4rem;color:rgba(70,44,26,.6);background:linear-gradient(160deg,#d9c3a0,#b89a74);overflow:hidden;position:relative}
+.carry .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.35)}
+.carry label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer;font-size:.98rem}
+.carry input{margin-top:.25rem;accent-color:var(--red-n);width:1.05rem;height:1.05rem}
+.map{margin-top:clamp(3.5rem,6vw,7rem);position:relative}
+.map iframe{display:block;border:0;width:100%;height:clamp(20rem,36vw,40rem);filter:invert(.9) hue-rotate(180deg) sepia(.35) saturate(.75) contrast(.92);background:#2a1b13}
+.foot{padding:clamp(3rem,5vw,6rem) 0 2.5rem}
+.f-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:2.4rem 4vw;align-items:start}
+.f-grid .brand{justify-self:start}
+.f-grid .brand img{height:2.8rem}
+.motto{font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(1.5rem,2vw,2.6rem);line-height:1.05;margin-top:1.2rem;max-width:16ch}
+.f-grid h3{font-family:var(--text);font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-bottom:.9rem}
+.f-grid nav a,.f-grid .lines2 a{display:flex;align-items:center;gap:.6rem;padding:.3rem 0;width:fit-content;transition:color .16s var(--ease)}
+@media (hover:hover) and (pointer:fine){.f-grid nav a:hover,.f-grid .lines2 a:hover{color:var(--red)}}
+.social{display:flex;gap:.5rem;margin-top:1.2rem}
+.social a{width:2.9rem;height:2.9rem;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);font-size:1.3rem;transition:background-color .16s var(--ease),color .16s var(--ease)}
+@media (hover:hover) and (pointer:fine){.social a:hover{background:var(--cream);color:var(--night)}}
+.fbot{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem 2rem;color:var(--ink-2);font-size:.85rem}
+@media (max-width:860px){.d-grid{grid-template-columns:minmax(0,1fr)}.f-grid{grid-template-columns:1fr 1fr}.f-grid > div:first-child{grid-column:1/-1}}
+@media (max-width:520px){.book-form{grid-template-columns:1fr 1fr}.book-form .t{grid-column:1/-1}}
 
-/* ---------- footer ---------- */
-.foot{background:var(--wall-2) var(--plaster) 0 0/900px auto;background-blend-mode:soft-light;padding:0 0 48px}
-.foot .wainscot{margin:0 0 64px}
-.fgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:40px}
-.fgrid .brand img{height:44px}
-.fgrid .motto{font-family:var(--display);font-style:italic;font-weight:600;font-size:30px;line-height:1;margin-top:22px;max-width:16ch}
-.fgrid h3{font-family:var(--body);font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:14px}
-.fgrid nav a,.fgrid .lines a{display:flex;align-items:center;gap:10px;padding:5px 0;width:fit-content;transition:color .25s var(--ease)}
-.fgrid nav a:hover,.fgrid .lines a:hover{color:var(--accent)}
-.fgrid i{font-size:20px}
-.social{display:flex;gap:8px;margin-top:18px}
-.social a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);font-size:22px;transition:background .25s var(--ease),color .25s var(--ease)}
-.social a:hover{background:var(--ink);color:var(--wall)}
-.fbot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;color:var(--ink-2);font-size:14px}
-@media (max-width:860px){.fgrid{grid-template-columns:1fr 1fr}.fgrid > div:first-child{grid-column:1/-1}}
+/* ---------- small reveals ---------- */
+.js .rv{opacity:0;transform:translateY(1.2rem);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
 
-/* ---------- reveal: frames are hung, text settles ---------- */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.rv.in{opacity:1;transform:none}
-.hang{opacity:0;transform:translateY(-26px) rotate(calc(var(--r) - 4deg));transition:opacity .7s var(--ease),transform 1.1s var(--ease-hang)}
-.hang.in{opacity:1;transform:rotate(var(--r))}
-.hero .hang{transition-delay:calc(var(--d,0) * 1ms)}
-.hero h1,.hero-copy{animation:rise .9s var(--ease) both}
-.hero-copy{animation-delay:.12s}
-
+/* ---------- reduced motion: every scene shown as one still composition ---------- */
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .rv,.hang{opacity:1;transform:rotate(var(--r,0deg))}
-  .rv{transform:none}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+  .arrive,.wall{height:auto}
+  .arrive .stage,.wall .stage{position:relative;height:100svh}
+  .wall .stage{height:auto;display:flex;flex-direction:column}
+  #wallCanvas{position:relative;height:100svh;flex:none;order:1}
+  .room-img{order:2}.wall-room{order:3}
+  .wall-quote{display:none}
+  .wall-title{opacity:1;top:50svh}
+  .scrim-band{opacity:1;inset:0 0 auto 0;height:100svh}
+  .room-img{position:relative;opacity:1;height:auto;aspect-ratio:3/2;transform:none}
+  .wall-room{position:relative;opacity:1;left:auto;bottom:auto;max-width:none;padding:2rem var(--gut) 3rem}
+  .scrim-room{display:none}
+  .hands-stage img{clip-path:none!important;transform:none!important;opacity:0}
+  .hands-stage img.cur{opacity:1}
 }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- ===== NAV ===== -->
+<!-- ================= HEADER ================= -->
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="Ritorno, back to top">
-    <img class="logo-ink" src="assets/logo-ink.png" alt="Ritorno" width="560" height="210">
-    <img class="logo-cream" src="assets/logo-cream.png" alt="Ritorno" width="560" height="210">
-  </a>
-  <nav class="menu" aria-label="Main">
+  <nav class="links" aria-label="Main">
     <a href="#menu">Menu</a>
     <a href="#nonna-wall">Nonna Wall</a>
-    <a href="#story">Our story</a>
+    <a href="#family">Family</a>
     <a href="#events">Events</a>
     <a href="#visit">Visit</a>
   </nav>
+  <a class="brand" href="#top" aria-label="Ritorno, back to top">
+    <img class="logo-ink" src="assets/logo-ink.png" alt="Ritorno" width="560" height="210">
+    <img class="logo-cream" src="assets/logo-cream.png" alt="" width="560" height="210">
+  </a>
   <div class="tools">
-    <span class="status js-status">Hours below</span>
-    <a class="btn sm" href="tel:+19052575881">Call to book <span class="ic"><i class="ph-light ph-phone"></i></span></a>
-    <a class="icon-btn call" href="tel:+19052575881" aria-label="Call Ritorno to book, 905-257-5881"><i class="ph-light ph-phone"></i></a>
-    <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i class="ph-light ph-list"></i></button>
+    <span class="status js-status-wrap"><span class="lamp" aria-hidden="true"></span><span class="js-status">Hours below</span></span>
+    <a class="btn" href="tel:+19052575881">Book a table <span class="ic"><i class="ph ph-phone"></i></span></a>
+    <a class="icon-btn call" href="tel:+19052575881" aria-label="Call Ritorno to book a table, 905-257-5881"><i class="ph ph-phone"></i></a>
+    <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i class="ph ph-list"></i></button>
   </div>
 </header>
 
 <div class="drawer" id="drawer" aria-hidden="true" inert>
   <header>
-    <a class="brand" href="#top" aria-label="Ritorno, back to top"><img class="logo-ink" src="assets/logo-ink.png" alt="Ritorno" width="560" height="210" style="height:30px"><img class="logo-cream" src="assets/logo-cream.png" alt="Ritorno" width="560" height="210" style="height:30px"></a>
-    <button class="icon-btn" id="closeDrawer" aria-label="Close menu"><i class="ph-light ph-x"></i></button>
+    <a class="brand" href="#top" aria-label="Ritorno, back to top"><img src="assets/logo-ink.png" alt="Ritorno" width="560" height="210" style="height:2rem"></a>
+    <button class="icon-btn" id="closeDrawer" aria-label="Close menu"><i class="ph ph-x"></i></button>
   </header>
   <nav aria-label="Mobile">
     <a href="#menu">Menu</a>
     <a href="#nonna-wall">Nonna Wall</a>
-    <a href="#story">Our story</a>
+    <a href="#family">Family</a>
     <a href="#events">Events</a>
     <a href="#visit">Visit</a>
   </nav>
   <footer>
-    <span class="js-status">Hours below</span>
-    <a class="btn" href="tel:+19052575881">Call to book <span class="ic"><i class="ph-light ph-phone"></i></span></a>
+    <span class="status js-status-wrap"><span class="lamp" aria-hidden="true"></span><span class="js-status">Hours below</span></span>
+    <a class="btn" href="tel:+19052575881">Book a table <span class="ic"><i class="ph ph-phone"></i></span></a>
   </footer>
 </div>
 
 <main id="main">
 
-<!-- ===== HERO ===== -->
-<section class="hero" id="top" aria-labelledby="h1">
-  <div class="wrap">
-    <h1 id="h1">Family is whoever sits around the table.</h1>
-  </div>
-  <div class="wrap hero-body">
-    <div class="hero-copy">
-      <p>Homemade gnocchi, pasta and pizza, served to share at Trafalgar and Dundas since 2008.</p>
+<!-- ================= 1. ARRIVAL ================= -->
+<section class="arrive" id="top" aria-labelledby="h1" data-scene="arrive">
+  <div class="stage" id="arriveStage">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="arrive-copy" id="arriveCopy">
+      <h1 id="h1">family is whoever sits around <em>the table.</em></h1>
+      <p>Nonna's gnocchi, pasta and pizza, made from scratch at Trafalgar and Dundas since 2008.</p>
       <div class="cta">
-        <a class="btn" href="tel:+19052575881">Call to book <span class="ic"><i class="ph-light ph-phone"></i></span></a>
-        <a class="link" href="#menu">See the menu <i class="ph-light ph-arrow-right"></i></a>
+        <a class="btn" href="tel:+19052575881">Book a table <span class="ic"><i class="ph ph-phone"></i></span></a>
+        <a class="link" href="#menu">See the menu <i class="ph ph-arrow-right"></i></a>
+      </div>
+      <p class="welcome" id="welcome" hidden><i class="ph ph-picture-frame" aria-hidden="true"></i><span></span></p>
+    </div>
+    <div class="pic" id="pic">
+      <img class="pic-wall" id="picWall" src="assets/hero-wall.webp" width="2200" height="1650" alt="" fetchpriority="high">
+      <img class="pic-people" id="picPeople" src="assets/hero-people.webp" width="1232" height="1500" alt="Julia Hanna, laughing, with her hands on her mother's shoulders in front of the Nonna Wall" fetchpriority="high">
+      <div class="scrim-corner" id="heroScrim" aria-hidden="true"></div>
+      <div class="beat2" id="beat2">
+        <p class="cap">Julia Hanna and her mother, under the Nonna Wall.</p>
+        <p>Thirty years in Oakville restaurants. Ritorno opened in 2008, with Nonna's gnocchi on the menu.</p>
       </div>
     </div>
-    <div class="cluster">
-      <figure class="frame c-main hang" style="--d:150">
-        <img src="assets/julia-and-mother.jpg" srcset="assets/julia-and-mother-800.jpg 800w, assets/julia-and-mother.jpg 1400w" sizes="(max-width: 960px) 84vw, 44vw" width="1400" height="933" fetchpriority="high" alt="Julia Hanna, smiling, with her hands on her mother's shoulders in front of the Nonna Wall">
-      </figure>
-      <figure class="frame f-walnut c-left hang" style="--d:380;--ar:1/1">
-        <img src="assets/caprese.jpg" width="1000" height="667" alt="Caprese with fior di latte, Roma tomato, basil and balsamic reduction on a walnut table">
-      </figure>
-      <figure class="frame c-right hang" style="--d:560;--ar:3/4">
-        <img src="assets/pizza-bianca.jpg" width="900" height="1200" alt="Pizza Bianca con Patate Dolce with sweet potato, red onion and dollops of ricotta">
-      </figure>
-    </div>
+    <div class="gilt" id="gilt" aria-hidden="true"></div>
   </div>
-  <div class="wainscot" aria-hidden="true"></div>
 </section>
 
-<!-- ===== MENU ===== -->
-<section class="menu-sec" id="menu" aria-labelledby="menu-h">
+<!-- ================= 2. NONNA'S HANDS ================= -->
+<section class="hands night" id="kitchen" aria-labelledby="hands-h" data-ground="night">
+  <div class="wrap hands-grid">
+    <div class="hands-stage" id="handsStage">
+      <img class="cur" src="assets/hands-1.webp" width="1600" height="1067" loading="lazy" alt="Julia's mother flouring a mound of gnocchi dough at the kitchen board, in black and white">
+      <img src="assets/hands-2.webp" width="1600" height="1067" loading="lazy" alt="Ropes of dough cut into gnocchi on a floured board, in black and white">
+      <img src="assets/hands-3.webp" width="1600" height="1067" loading="lazy" alt="A knife cutting gnocchi one at a time onto a wooden board">
+      <img src="assets/hands-4.webp" width="1600" height="1067" loading="lazy" alt="Her hands sliding fresh gnocchi off the board onto a round wooden tray">
+      <img src="assets/hands-5.webp" width="1600" height="1094" loading="lazy" alt="Gnocchi bolognese in a white bowl, surrounded by tomatoes on the vine, basil and grana padano">
+    </div>
+    <div class="hands-copy">
+      <h2 id="hands-h" class="rv">Our secret ingredient?</h2>
+      <p class="rv">Nonna's hands, and 40 years of gnocchi wisdom.</p>
+      <article class="step" data-step="1"><h3>The dough.</h3><p>Julia's mother at the board, flour up to the wrists.</p></article>
+      <article class="step" data-step="2"><h3>The cut.</h3><p>Rolled into ropes and cut one piece at a time.</p></article>
+      <article class="step" data-step="3"><h3>By hand.</h3><p>The way she has made them for forty years.</p></article>
+      <article class="step" data-step="4"><h3>From scratch.</h3><p>Like everything else on the menu.</p></article>
+      <article class="step" data-step="5">
+        <h3>Then, five sauces.</h3>
+        <ul class="sauces">
+          <li>Pomodoro <b class="num">22</b></li>
+          <li>Rosé <b class="num">24</b></li>
+          <li>Bolognese <b class="num">25</b></li>
+          <li>Pesto <b class="num">25</b></li>
+          <li>Gorgonzola <b class="num">26</b></li>
+        </ul>
+        <a class="link" href="#menu" data-tab="t-gnocchi">The whole menu <i class="ph ph-arrow-right"></i></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. MENU ================= -->
+<section class="menu" id="menu" aria-labelledby="menu-h">
+  <div class="spread" id="spread"><img src="assets/spread.webp" width="1800" height="1141" loading="lazy" alt="Overhead view of a walnut table covered in antipasti: tomatoes on the vine, olive oil and vinegar, herbs, burrata and bread"></div>
   <div class="wrap">
-    <div class="card rv">
-      <div class="card-head">
-        <h2 id="menu-h">The menu</h2>
-        <p>Traditional Italian, made from scratch. Fresh, quality ingredients presented in their truest forms.</p>
-      </div>
+    <div class="menu-head">
+      <h2 id="menu-h">The menu</h2>
+      <p class="rv">Traditional Italian, made from scratch. Fresh, quality ingredients presented in their truest forms, and meant to be shared.</p>
+    </div>
+    <div class="house rv">
+      <span><i class="ph ph-shield-check"></i>Ritorno is a nut-free restaurant</span>
+      <span><i class="ph ph-grains-slash"></i>Gluten-free penne, add 2</span>
+      <span><i class="ph ph-hand-heart"></i>Menu modifications are politely declined</span>
+    </div>
 
-      <div class="tabs" role="tablist" aria-label="Menu sections" id="tabs">
-        <button role="tab" id="t-antipasti" aria-controls="p-antipasti" aria-selected="true"><span class="tn">Antipasti</span><span class="tc">6 plates</span></button>
-        <button role="tab" id="t-insalata" aria-controls="p-insalata" aria-selected="false" tabindex="-1"><span class="tn">Insalata</span><span class="tc">4 salads</span></button>
-        <button role="tab" id="t-gnocchi" aria-controls="p-gnocchi" aria-selected="false" tabindex="-1"><span class="tn">Nonna's Gnocchi</span><span class="tc">5 sauces</span></button>
-        <button role="tab" id="t-pasta" aria-controls="p-pasta" aria-selected="false" tabindex="-1"><span class="tn">Pasta</span><span class="tc">8 pastas</span></button>
-        <button role="tab" id="t-carne" aria-controls="p-carne" aria-selected="false" tabindex="-1"><span class="tn">Carne e Pesce</span><span class="tc">4 mains</span></button>
-        <button role="tab" id="t-pizza" aria-controls="p-pizza" aria-selected="false" tabindex="-1"><span class="tn">Pizza</span><span class="tc">4 pizzas</span></button>
-        <button role="tab" id="t-dolci" aria-controls="p-dolci" aria-selected="false" tabindex="-1"><span class="tn">Dolci</span><span class="tc">3 desserts</span></button>
-        <button role="tab" id="t-drinks" aria-controls="p-drinks" aria-selected="false" tabindex="-1"><span class="tn">Drinks</span><span class="tc">Wine &amp; bar</span></button>
-      </div>
+    <div class="tabs" role="tablist" aria-label="Menu sections" id="tabs">
+      <button role="tab" id="t-antipasti" aria-controls="p-antipasti" aria-selected="true">Antipasti</button>
+      <button role="tab" id="t-insalata" aria-controls="p-insalata" aria-selected="false" tabindex="-1">Insalata</button>
+      <button role="tab" id="t-gnocchi" aria-controls="p-gnocchi" aria-selected="false" tabindex="-1">Nonna's Gnocchi</button>
+      <button role="tab" id="t-pasta" aria-controls="p-pasta" aria-selected="false" tabindex="-1">Pasta</button>
+      <button role="tab" id="t-carne" aria-controls="p-carne" aria-selected="false" tabindex="-1">Carne e Pesce</button>
+      <button role="tab" id="t-pizza" aria-controls="p-pizza" aria-selected="false" tabindex="-1">Pizza</button>
+      <button role="tab" id="t-dolci" aria-controls="p-dolci" aria-selected="false" tabindex="-1">Dolci</button>
+      <button role="tab" id="t-drinks" aria-controls="p-drinks" aria-selected="false" tabindex="-1">Drinks</button>
+    </div>
 
-      <div class="menu-body" id="menuBody">
-      <figure class="show" id="show" aria-hidden="true">
-        <div class="show-ph"><img id="showImg" src="assets/menu/burrata.jpg" width="640" height="640" alt=""></div>
-        <figcaption><span id="showName">Chef Simon's Burrata</span><b id="showPrice">23</b></figcaption>
+    <div class="panel" role="tabpanel" id="p-antipasti" aria-labelledby="t-antipasti" tabindex="0">
+      <ul class="dishes">
+        <li class="dish" data-img="assets/menu/burrata.jpg"><img class="th" src="assets/menu/burrata.jpg" width="640" height="640" loading="lazy" alt="Burrata with tomato and onion jam, prosciutto and toasted focaccia"><div><div class="dh"><h3>Chef Simon's Burrata</h3><span class="price">23</span></div><p>cow's milk cheese | tomato &amp; onion jam | prosciutto | EVOO | garlic toasted focaccia</p></div></li>
+        <li class="dish" data-img="assets/menu/calamari.jpg"><img class="th" src="assets/menu/calamari.jpg" width="640" height="640" loading="lazy" alt="Fried calamari and zucchini with lemon, aioli and tomato sauce"><div><div class="dh"><h3>Calamari Fritti</h3><span class="price">18</span></div><p>seasoned flour | hot banana peppers | zucchini | lemon garlic aioli | tomato sauce</p></div></li>
+        <li class="dish" data-img="assets/menu/bruschetta.jpg"><img class="th" src="assets/menu/bruschetta.jpg" width="640" height="640" loading="lazy" alt="Bruschetta piled with diced Roma tomatoes and basil"><div><div class="dh"><h3>Café Galleria Bruschetta</h3><span class="price">15</span></div><p>Roma tomatoes | basil | mozzarella | garlic toasted focaccia | balsamic glaze</p></div></li>
+        <li class="dish" data-img="assets/menu/meatballs.jpg"><img class="th" src="assets/menu/meatballs.jpg" width="640" height="640" loading="lazy" alt="Meatballs baked under melted mozzarella in a cast-iron pan"><div><div class="dh"><h3>Baked Meatballs</h3><span class="price">19</span></div><p>pork &amp; beef meatballs | tomato sauce | mozzarella</p></div></li>
+        <li class="dish" data-img="assets/menu/olives.jpg"><img class="th" src="assets/menu/olives.jpg" width="640" height="640" loading="lazy" alt="Warm green and black olives in a long white dish"><div><div class="dh"><h3>Warm Marinated Olives</h3><span class="price">8</span></div><p>mixed olives | olive oil | herbs</p></div></li>
+        <li class="dish no-ph"><div><div class="dh"><h3>White Bean &amp; Kale Soup</h3><span class="price">15</span></div><p>white beans | kale | bruschetta tomatoes | tomato broth</p></div></li>
+        <li class="dish no-ph"><div><div class="dh"><h3>Pomodoro Mussels</h3><span class="price">18</span></div><p>1 lb. mussels | tomato sauce | bruschetta tomatoes | garlic toasted focaccia</p><small>Ask for availability</small></div></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-insalata" aria-labelledby="t-insalata" tabindex="0" hidden>
+      <ul class="dishes">
+        <li class="dish" data-img="assets/menu/beet-salad.jpg"><img class="th" src="assets/menu/beet-salad.jpg" width="640" height="640" loading="lazy" alt="Mixed greens with red and golden beets, squash, bocconcini and cranberries"><div><div class="dh"><h3>Ritorno</h3><span class="price">19</span></div><p>mixed greens | red &amp; golden beets | butternut squash | pumpkin seeds | bocconcini | cranberries | pickled onions | maple balsamic vinaigrette</p></div></li>
+        <li class="dish" data-img="assets/menu/caprese-salad.jpg"><img class="th" src="assets/menu/caprese-salad.jpg" width="640" height="640" loading="lazy" alt="Sliced tomato and fior di latte with basil and arugula"><div><div class="dh"><h3>Caprese</h3><span class="price">19</span></div><p>fior di latte | Roma tomato | arugula | basil | red wine vinaigrette | balsamic reduction</p></div></li>
+        <li class="dish" data-img="assets/menu/caesar.jpg"><img class="th" src="assets/menu/caesar.jpg" width="640" height="640" loading="lazy" alt="Caesar salad topped with a crostini"><div><div class="dh"><h3>Caesar</h3><span class="price">16</span></div><p>romaine | Ritorno Caesar dressing | prosciutto bits | parmesan | crostini | lemon</p></div></li>
+        <li class="dish" data-img="assets/menu/italiano-salad.jpg"><img class="th" src="assets/menu/italiano-salad.jpg" width="640" height="640" loading="lazy" alt="Green salad with cucumber, tomato and onion"><div><div class="dh"><h3>Italiano</h3><span class="price">16</span></div><p>romaine | spinach | arugula | cucumber | tomatoes | white onions | red wine vinaigrette</p></div></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-gnocchi" aria-labelledby="t-gnocchi" tabindex="0" hidden>
+      <p class="note">Our secret ingredient? Nonna's hands and 40 years of gnocchi wisdom.</p>
+      <ul class="dishes">
+        <li class="dish" data-img="assets/menu/gnocchi-pomodoro.jpg"><img class="th" src="assets/menu/gnocchi-pomodoro.jpg" width="640" height="640" loading="lazy" alt="Gnocchi in bright tomato sauce"><div><div class="dh"><h3>Gnocchi Pomodoro</h3><span class="price">22</span></div><p>tomato sauce</p></div></li>
+        <li class="dish" data-img="assets/menu/gnocchi-rose.jpg"><img class="th" src="assets/menu/gnocchi-rose.jpg" width="640" height="640" loading="lazy" alt="Gnocchi in a pink rosé sauce"><div><div class="dh"><h3>Gnocchi Rosé</h3><span class="price">24</span></div><p>tomato sauce | Ontario cream | grana padano</p></div></li>
+        <li class="dish" data-img="assets/menu/gnocchi-bolognese.jpg"><img class="th" src="assets/menu/gnocchi-bolognese.jpg" width="640" height="640" loading="lazy" alt="A bowl of gnocchi bolognese"><div><div class="dh"><h3>Gnocchi Bolognese</h3><span class="price">25</span></div><p>pork &amp; beef | tomato sauce</p></div></li>
+        <li class="dish no-ph"><div><div class="dh"><h3>Gnocchi Pesto</h3><span class="price">25</span></div><p>basil | garlic | Ontario cream | grana padano</p></div></li>
+        <li class="dish" data-img="assets/menu/gnocchi-gorgonzola.jpg"><img class="th" src="assets/menu/gnocchi-gorgonzola.jpg" width="640" height="640" loading="lazy" alt="Gnocchi in a creamy gorgonzola sauce"><div><div class="dh"><h3>Gnocchi Gorgonzola</h3><span class="price">26</span></div><p>Gorgonzola | Ontario cream | grana padano</p></div></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-pasta" aria-labelledby="t-pasta" tabindex="0" hidden>
+      <p class="note">Gluten-free penne, add 2. Add chicken 6 or tiger shrimp (3) 14 to the Alfredo, Formaggio or Primavera.</p>
+      <ul class="dishes">
+        <li class="dish" data-img="assets/menu/alfredo.jpg"><img class="th" src="assets/menu/alfredo.jpg" width="640" height="640" loading="lazy" alt="Fettuccine Alfredo with parsley"><div><div class="dh"><h3>Fettuccine Alfredo</h3><span class="price">20</span></div><p>Ontario cream | grana padano</p></div></li>
+        <li class="dish" data-img="assets/menu/penne-formaggio.jpg"><img class="th" src="assets/menu/penne-formaggio.jpg" width="640" height="640" loading="lazy" alt="Penne in rosé sauce with melted cheese"><div><div class="dh"><h3>Penne Formaggio</h3><span class="price">23</span></div><p>rosé sauce | asiago | mozzarella | grana padano | spinach</p></div></li>
+        <li class="dish" data-img="assets/menu/penne-limone.jpg"><img class="th" src="assets/menu/penne-limone.jpg" width="640" height="640" loading="lazy" alt="Penne with zucchini, cherry tomatoes and lemon ricotta"><div><div class="dh"><h3>Penne Limone Primavera</h3><span class="price">25</span></div><p>roasted red peppers | zucchini | cherry tomatoes | lemon ricotta | garlic | EVOO | grana padano</p></div></li>
+        <li class="dish no-ph"><div><div class="dh"><h3>Spaghetti alle Capesante</h3><span class="price">28</span></div><p>bay scallops | caramelized onions | spinach | garlic | EVOO | grana padano</p></div></li>
+        <li class="dish" data-img="assets/menu/pescatore.jpg"><img class="th" src="assets/menu/pescatore.jpg" width="640" height="640" loading="lazy" alt="Spaghetti with shrimp, mussels and calamari"><div><div class="dh"><h3>Spaghetti Pescatore</h3><span class="price">32</span></div><p>tiger shrimp | salmon | calamari | mussels | spinach | garlic | EVOO | herbed tomatoes</p></div></li>
+        <li class="dish" data-img="assets/menu/sausage-rapini.jpg"><img class="th" src="assets/menu/sausage-rapini.jpg" width="640" height="640" loading="lazy" alt="Orecchiette with Italian sausage and rapini"><div><div class="dh"><h3>Orecchiette Salsiccia e Rapini</h3><span class="price">24</span></div><p>rapini | Italian sausage | garlic | EVOO | chili flakes | grana padano</p></div></li>
+        <li class="dish" data-img="assets/menu/penne-bolognese.jpg"><img class="th" src="assets/menu/penne-bolognese.jpg" width="640" height="640" loading="lazy" alt="Penne bolognese"><div><div class="dh"><h3>Bolognese</h3><span class="price">24</span></div><p>pork &amp; beef | tomato sauce. Penne or spaghetti</p></div></li>
+        <li class="dish" data-img="assets/menu/lasagna.jpg"><img class="th" src="assets/menu/lasagna.jpg" width="640" height="640" loading="lazy" alt="A square of lasagna in tomato sauce"><div><div class="dh"><h3>Nonna's 8 Layer Lasagna</h3><span class="price">28</span></div><p>bolognese | mozzarella | parmesan | ricotta</p></div></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-carne" aria-labelledby="t-carne" tabindex="0" hidden>
+      <ul class="dishes">
+        <li class="dish" data-img="assets/menu/pollo-piccata.jpg"><img class="th" src="assets/menu/pollo-piccata.jpg" width="640" height="640" loading="lazy" alt="Chicken piccata in lemon cream sauce with carrots and potatoes"><div><div class="dh"><h3>Pollo Piccata</h3><span class="price">28</span></div><p>seared chicken breast | lemon cream sauce | caramelized carrots | green beans | roasted potatoes</p></div></li>
+        <li class="dish" data-img="assets/menu/salmon-pesto.jpg"><img class="th" src="assets/menu/salmon-pesto.jpg" width="640" height="640" loading="lazy" alt="Salmon with sun-dried tomato pesto on roasted beets"><div><div class="dh"><h3>Sun-dried Tomato Pesto Salmone</h3><span class="price">30</span></div><p>Atlantic salmon | roasted beets | roasted potatoes | crispy arugula | balsamic glaze</p></div></li>
+        <li class="dish" data-img="assets/menu/veal-parm.jpg"><img class="th" src="assets/menu/veal-parm.jpg" width="640" height="640" loading="lazy" alt="Veal parmigiana over spaghetti pomodoro"><div><div class="dh"><h3>Veal Parmigiana</h3><span class="price">32</span></div><p>in house breaded veal | mozzarella | tomato sauce. With caramelized carrots, green beans &amp; roasted potatoes, or spaghetti pomodoro</p><small>Alfredo or Bolognese, add 4</small></div></li>
+        <li class="dish" data-img="assets/menu/osso-bucco.jpg"><img class="th" src="assets/menu/osso-bucco.jpg" width="640" height="640" loading="lazy" alt="Braised lamb shank on garlic mashed potatoes"><div><div class="dh"><h3>Lamb Osso Buco</h3><span class="price">35</span></div><p>braised lamb shank | red wine jus | green beans | caramelized carrots | garlic mashed potatoes</p></div></li>
+      </ul>
+      <p class="group" style="padding-top:2.4rem">Sides &amp; add-ons</p>
+      <ul class="sides">
+        <li><span>Pork &amp; Beef Meatball</span><b class="num">5</b></li>
+        <li><span>Seared Chicken Breast</span><b class="num">10</b></li>
+        <li><span>Tiger Shrimp (3)</span><b class="num">14</b></li>
+        <li><span>Atlantic Salmon</span><b class="num">14</b></li>
+        <li><span>Rapini</span><b class="num">8</b></li>
+        <li><span>Focaccia</span><b class="num">6</b></li>
+        <li><span>Caramelized Carrots, Green Beans &amp; Roasted Potatoes</span><b class="num">6</b></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-pizza" aria-labelledby="t-pizza" tabindex="0" hidden>
+      <p class="note">10" thin crust from imported "00" flour.</p>
+      <ul class="dishes">
+        <li class="dish" data-img="assets/menu/margherita.jpg"><img class="th" src="assets/menu/margherita.jpg" width="640" height="640" loading="lazy" alt="Margherita pizza with basil leaves"><div><div class="dh"><h3>Margherita</h3><span class="price">20</span></div><p>fior di latte | mozzarella | tomato sauce | basil</p></div></li>
+        <li class="dish no-ph"><div><div class="dh"><h3>Pollo e Finocchio</h3><span class="price">25</span></div><p>roasted fennel | kale | marinated chicken | mozzarella | garlic olive oil | ricotta</p></div></li>
+        <li class="dish" data-img="assets/menu/sausage-pizza.jpg"><img class="th" src="assets/menu/sausage-pizza.jpg" width="640" height="640" loading="lazy" alt="Pizza covered in crumbled Italian sausage"><div><div class="dh"><h3>Salsiccia</h3><span class="price">26</span></div><p>Italian sausage | crispy prosciutto | mozzarella | tomato sauce | hot honey</p></div></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-dolci" aria-labelledby="t-dolci" tabindex="0" hidden>
+      <ul class="dishes">
+        <li class="dish" data-img="assets/menu/tiramisu.jpg"><img class="th" src="assets/menu/tiramisu.jpg" width="640" height="640" loading="lazy" alt="A slice of tiramisu dusted with cocoa"><div><div class="dh"><h3>Tiramisu</h3><span class="price">14</span></div><p>espresso and marsala soaked ladyfingers | mascarpone cheese mousse</p></div></li>
+        <li class="dish" data-img="assets/menu/choc-cake.jpg"><img class="th" src="assets/menu/choc-cake.jpg" width="640" height="640" loading="lazy" alt="A wedge of flourless chocolate cake with caramel and whipped cream"><div><div class="dh"><h3>Flourless Chocolate Cake</h3><span class="price">12</span></div><p>caramel | whipped cream</p></div></li>
+        <li class="dish" data-img="assets/menu/cannoli.jpg"><img class="th" src="assets/menu/cannoli.jpg" width="640" height="640" loading="lazy" alt="Ricotta cannoli drizzled with caramel"><div><div class="dh"><h3>Cannoli (4)</h3><span class="price">8</span></div><p>butterscotch | caramel | ricotta</p></div></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-drinks" aria-labelledby="t-drinks" tabindex="0" hidden>
+      <p class="note">Wine by the 6 oz glass, 9 oz glass, or bottle.</p>
+      <ul class="dishes">
+        <li class="group">Vino rosso</li>
+        <li class="dish drink"><div class="dh"><h3>Chianti</h3><span class="price">12 / 16 / 47</span></div><p>Badia di Morrona, Tuscany. Fruit and flowers, soft ripe tannins.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Super Tuscan</h3><span class="price">14 / 19 / 56</span></div><p>Badia di Morrona, Tuscany. Cinnamon, chocolate and black pepper.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Sangiovese</h3><span class="price">10 / 14 / 42</span></div><p>Badia di Morrona, Tuscany. Aromatic berries and herbs.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Barolo</h3><span class="price">110</span></div><p>Ellena Giuseppe, Piedmont. Bottle only. Cherry, orange zest and wild herbs.</p></li>
+        <li class="group">Bianco &amp; bubbles</li>
+        <li class="dish drink"><div class="dh"><h3>Pinot Grigio</h3><span class="price">11 / 15 / 43</span></div><p>Collevento 921, Friuli. Lemon and green apple.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Pecorino</h3><span class="price">10 / 15 / 44</span></div><p>Umani Ronchi, Marche. Pink grapefruit and lime.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Rosato</h3><span class="price">12 / 16 / 45</span></div><p>Bricco Preje, Piemonte. White peach and red currant.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Prosecco or Rosé Prosecco</h3><span class="price">10 / 50</span></div><p>Principi di Porcia, Friuli. Glass or bottle.</p></li>
+        <li class="group">Spritz, cocktails &amp; sangria</li>
+        <li class="dish drink"><div class="dh"><h3>Ritorno Negroni</h3><span class="price">12</span></div><p>gin | Cinzano | Campari</p></li>
+        <li class="dish drink"><div class="dh"><h3>JP's Espresso Martini</h3><span class="price">12</span></div><p>vodka | Baileys | Kahlua | espresso</p></li>
+        <li class="dish drink"><div class="dh"><h3>Aperol, Limoncello or Hugo Spritz</h3><span class="price">12</span></div><p>with Prosecco and soda</p></li>
+        <li class="dish drink"><div class="dh"><h3>Red or White Sangria</h3><span class="price">12 / 32</span></div><p>Glass or pitcher.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Peroni or Moretti</h3><span class="price">9</span></div><p>330 ml. Peroni 0.0% also available.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Spirit-free</h3><span class="price">5 to 7</span></div><p>Lavender Lemonade | Pink Citrus Mist | Raspberry Spritz | Pomegranate Sunrise</p></li>
+      </ul>
+    </div>
+
+    <div class="menu-foot">
+      <p>To ensure timely &amp; quality service, menu modifications are politely declined. We appreciate your understanding.</p>
+      <div>
+        <a class="link" href="https://ritorno.ca/wp-content/uploads/2026/11/ritorno-menu.pdf" target="_blank" rel="noopener">Print the menu <i class="ph ph-arrow-up-right"></i></a>
+        <a class="link" href="https://ritorno.ca/wp-content/uploads/2026/06/Current-Drink-Menu-March-2025.pdf" target="_blank" rel="noopener">Full wine list <i class="ph ph-arrow-up-right"></i></a>
+      </div>
+    </div>
+  </div>
+  <figure class="peek" id="peek" aria-hidden="true"><img alt="" width="640" height="640"></figure>
+</section>
+
+<!-- ================= 4. THE NONNA WALL ================= -->
+<section class="wall night" id="nonna-wall" aria-labelledby="wall-h" data-scene="wall" data-ground="night">
+  <div class="stage" id="wallStage">
+    <img class="room-img" id="roomImg" src="assets/room.webp" width="1600" height="1065" loading="lazy" alt="The dining room at Ritorno: guests at long tables under the Nonna Wall, hundreds of framed photographs below the painted words Nonna Wall">
+    <canvas id="wallCanvas" role="img" aria-label="Hundreds of framed photographs of mothers and grandmothers hung edge to edge on the Nonna Wall, lighting up one by one"></canvas>
+    <div class="scrim-band" id="wallScrim" aria-hidden="true"></div>
+    <div class="scrim-room" id="roomScrim" aria-hidden="true"></div>
+    <figure class="wall-quote" id="wallQuote">
+      <blockquote>"My Nonna Maria would be thrilled to know that her picture hangs on the Nonna wall with so many remarkable women."</blockquote>
+      <figcaption><cite>Julia Hanna</cite></figcaption>
+    </figure>
+    <div class="wall-title" id="wallTitle">
+      <h2 id="wall-h">The Nonna Wall</h2>
+      <p>Honouring the years of loving sacrifice these women have made for their family and friends.</p>
+    </div>
+    <div class="wall-room" id="wallRoom">
+      <p>Mothers and grandmothers, rail to ceiling, above every table in the room. Every frame is somebody's family.</p>
+      <a class="link" href="#your-nonna">Put yours on the wall <i class="ph ph-arrow-down"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. PUT HER ON THE WALL ================= -->
+<section class="yours night" id="your-nonna" aria-labelledby="yours-h" data-ground="night">
+  <div class="wrap yours-grid" id="yoursGrid">
+    <div class="hanger">
+      <span class="nail" aria-hidden="true"></span>
+      <svg class="wire" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 40 L50 2 L98 40" fill="none" stroke="#7b6544" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
+      <figure class="nframe" id="nframe" aria-live="polite">
+        <div class="mat"><div class="photo" id="nPhoto"><span class="monogram" id="nMono" aria-hidden="true">N</span></div></div>
+        <figcaption class="vh" id="nAlt">An empty gilt frame waiting for your nonna</figcaption>
       </figure>
-      <div class="panels">
-      <div class="panel" role="tabpanel" id="p-antipasti" aria-labelledby="t-antipasti">
-        <ul class="dishes">
-          <li class="dish" data-img="assets/menu/burrata.jpg" data-alt="Burrata on tomato and onion jam with prosciutto and triangles of toasted focaccia"><button class="thumb" type="button" aria-label="See a photo of the Chef Simon&#x27;s Burrata"><img src="assets/menu/burrata.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Chef Simon's Burrata</h3><b>23</b></div><p>cow's milk cheese | tomato &amp; onion jam | prosciutto | EVOO | garlic toasted focaccia</p></div></li>
-          <li class="dish" data-img="assets/menu/calamari.jpg" data-alt="Fried calamari and zucchini with lemon, aioli and tomato sauce"><button class="thumb" type="button" aria-label="See a photo of the Calamari Fritti"><img src="assets/menu/calamari.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Calamari Fritti</h3><b>18</b></div><p>seasoned flour | hot banana peppers | zucchini | lemon garlic aioli | tomato sauce</p></div></li>
-          <li class="dish" data-img="assets/menu/bruschetta.jpg" data-alt="Bruschetta piled with diced Roma tomatoes and basil on focaccia"><button class="thumb" type="button" aria-label="See a photo of the Café Galleria Bruschetta"><img src="assets/menu/bruschetta.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Café Galleria Bruschetta</h3><b>15</b></div><p>Roma tomatoes | basil | mozzarella | garlic toasted focaccia | balsamic glaze</p></div></li>
-          <li class="dish" data-img="assets/menu/meatballs.jpg" data-alt="Meatballs baked under melted mozzarella in a cast-iron pan"><button class="thumb" type="button" aria-label="See a photo of the Baked Meatballs"><img src="assets/menu/meatballs.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Baked Meatballs</h3><b>19</b></div><p>pork &amp; beef meatballs | tomato sauce | mozzarella</p></div></li>
-          <li class="dish" data-img="assets/menu/olives.jpg" data-alt="Green and black olives in a long white dish"><button class="thumb" type="button" aria-label="See a photo of the Warm Marinated Olives"><img src="assets/menu/olives.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Warm Marinated Olives</h3><b>8</b></div><p>mixed olives | olive oil | herbs</p></div></li>
-          <li class="dish no-ph"><div class="dt"><div class="dh"><h3>Pomodoro Mussels</h3><b>18</b></div><p>1 lb mussels | tomato sauce | bruschetta tomatoes | garlic toasted focaccia</p><small>Ask for availability</small></div></li>
-        </ul>
-      </div>
+      <div class="plate" aria-hidden="true"><b id="nPlateName"><span class="empty">Your nonna</span></b><span id="nPlateDish"></span></div>
+    </div>
+    <div>
+      <h2 id="yours-h" class="rv">Put her on the wall.</h2>
+      <p class="julia rv">"The Nonna wall is a small way to honour the women in our lives, our mothers and grandmothers, who fed us and nurtured us, putting their own wants and needs aside." <cite>Julia Hanna</cite></p>
+      <form class="nonna-form" id="nonnaForm" novalidate>
+        <div class="field"><label for="nName">What you called her</label><input type="text" id="nName" maxlength="32" autocomplete="off" placeholder="Nonna Maria"></div>
+        <div class="field"><label for="nDish">What she made best <span style="font-weight:400;color:var(--ink-2)">(optional)</span></label><input type="text" id="nDish" maxlength="40" autocomplete="off" placeholder="Sunday sauce"></div>
+        <div class="field file">
+          <input type="file" id="nFile" accept="image/*">
+          <label for="nFile"><i class="ph ph-image"></i>Add her photo</label>
+          <small>Optional. It stays on this device; nothing is uploaded.</small>
+        </div>
+        <div class="form-row">
+          <button class="btn" type="submit" id="nHang">Hang her on the wall <span class="ic"><i class="ph ph-picture-frame"></i></span></button>
+          <button class="plain" type="button" id="nRemove" hidden>Take her down</button>
+        </div>
+        <p class="hung" id="nHung" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
 
-      <div class="panel" role="tabpanel" id="p-insalata" aria-labelledby="t-insalata" hidden>
-        <ul class="dishes">
-          <li class="dish" data-img="assets/menu/beet-salad.jpg" data-alt="Mixed greens with red and golden beets, squash, bocconcini and cranberries"><button class="thumb" type="button" aria-label="See a photo of the Ritorno Salad"><img src="assets/menu/beet-salad.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Ritorno Salad</h3><b>19</b></div><p>mixed greens | red &amp; golden beets | butternut squash | pumpkin seeds | bocconcini | cranberries | pickled onions | maple balsamic vinaigrette</p></div></li>
-          <li class="dish" data-img="assets/menu/caprese-salad.jpg" data-alt="Sliced tomato and fior di latte with basil and arugula"><button class="thumb" type="button" aria-label="See a photo of the Caprese"><img src="assets/menu/caprese-salad.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Caprese</h3><b>19</b></div><p>fior di latte cheese | Roma tomato | arugula | basil | red wine vinaigrette | balsamic reduction</p></div></li>
-          <li class="dish" data-img="assets/menu/caesar.jpg" data-alt="Caesar salad topped with a crostini"><button class="thumb" type="button" aria-label="See a photo of the Caesar Salad"><img src="assets/menu/caesar.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Caesar Salad</h3><b>16</b></div><p>romaine | Ritorno caesar dressing | prosciutto bits | parmesan | crostini | lemon</p></div></li>
-          <li class="dish" data-img="assets/menu/italiano-salad.jpg" data-alt="Green salad with cucumber and tomato"><button class="thumb" type="button" aria-label="See a photo of the Italiano Salad"><img src="assets/menu/italiano-salad.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Italiano Salad</h3><b>16</b></div><p>romaine | spinach | arugula | cucumber | tomatoes | white onions | red wine vinaigrette</p></div></li>
-        </ul>
+<!-- ================= 6. THE FAMILY ================= -->
+<section class="family" id="family" aria-labelledby="fam-h">
+  <div class="wrap">
+    <div class="fam-grid">
+      <figure class="fam-photo rv">
+        <img src="assets/laugh.webp" width="1500" height="1000" loading="lazy" alt="Julia Hanna laughing with her mother in front of the Nonna Wall">
+        <figcaption>Like Nonna, like daughter.</figcaption>
+      </figure>
+      <div class="fam-copy rv">
+        <h2 id="fam-h">A return to the table, in the Italian way.</h2>
+        <p>That is how Julia Hanna describes Ritorno. She grew up in an Italian home where everyone was welcome at the table, opened her first restaurant, Café Galleria in Downtown Oakville, at 26, and has spent thirty years in Oakville restaurants since. The Café Galleria Bruschetta is still on the menu.</p>
+        <p>Ritorno opened at Trafalgar and Dundas in 2008. Everything is made from scratch, the kitchen is nut-free, and the food comes out to share.</p>
+        <p class="pull">"The Italians have a gift for life."</p>
       </div>
+    </div>
+    <dl class="people rv">
+      <div><dt>Julia Hanna</dt><dd>Owner. Usually somewhere between the kitchen and your table.</dd></div>
+      <div><dt>Simon Tong</dt><dd>Chef. His burrata, with tomato and onion jam, opens the menu.</dd></div>
+      <div><dt>Julee</dt><dd>Manager. Runs the room and plans the parties.</dd></div>
+      <div><dt>Dave</dt><dd>Behind the bar, and named in more than one review.</dd></div>
+    </dl>
+    <p class="awards rv"><i class="ph ph-medal"></i>Oakville Beaver Readers' Choice: Diamond, Platinum and Gold, 2022. Julia was the paper's Restaurateur of the Year in 2010.</p>
 
-      <div class="panel" role="tabpanel" id="p-gnocchi" aria-labelledby="t-gnocchi" hidden>
-        <p class="note">Our secret ingredient? Nonna’s hands and 40 years of gnocchi wisdom.</p>
-        <ul class="dishes">
-          <li class="dish" data-img="assets/menu/gnocchi-pomodoro.jpg" data-alt="Gnocchi in bright tomato sauce"><button class="thumb" type="button" aria-label="See a photo of the Gnocchi Pomodoro"><img src="assets/menu/gnocchi-pomodoro.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Gnocchi Pomodoro</h3><b>22</b></div><p>tomato sauce</p></div></li>
-          <li class="dish" data-img="assets/menu/gnocchi-rose.jpg" data-alt="Gnocchi in a pink rosé sauce"><button class="thumb" type="button" aria-label="See a photo of the Gnocchi Rosé"><img src="assets/menu/gnocchi-rose.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Gnocchi Rosé</h3><b>24</b></div><p>tomato sauce | Ontario cream | grana padano</p></div></li>
-          <li class="dish" data-img="assets/menu/gnocchi-bolognese.jpg" data-alt="A server holding a bowl of gnocchi bolognese"><button class="thumb" type="button" aria-label="See a photo of the Gnocchi Bolognese"><img src="assets/menu/gnocchi-bolognese.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Gnocchi Bolognese</h3><b>25</b></div><p>pork &amp; beef | tomato sauce</p></div></li>
-          <li class="dish" data-img="assets/menu/gnocchi-gorgonzola.jpg" data-alt="Gnocchi in a creamy gorgonzola sauce"><button class="thumb" type="button" aria-label="See a photo of the Gnocchi Gorgonzola"><img src="assets/menu/gnocchi-gorgonzola.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Gnocchi Gorgonzola</h3><b>26</b></div><p>Gorgonzola | Ontario cream | grana padano</p></div></li>
-          <li class="dish no-ph"><div class="dt"><div class="dh"><h3>Gnocchi Pesto</h3><b>25</b></div><p>basil | garlic | Ontario cream | grana padano</p></div></li>
-        </ul>
-      </div>
+    <div class="voices" aria-label="What guests say on Google">
+      <figure class="rv"><blockquote>"Sometimes, people's welcoming behaviour can make people come back and I'm definitely going back."</blockquote><figcaption><b>Sadiya</b>, on Google</figcaption></figure>
+      <figure class="rv"><blockquote>"It's nice to see a neighbourhood family owned business thriving."</blockquote><figcaption><b>Kim H.</b>, on Google</figcaption></figure>
+      <figure class="rv"><blockquote>"From start to finish, I had a wonderful experience interacting with the Ritorno team, especially Julee."</blockquote><figcaption><b>Jessica</b>, after her son's baptism here</figcaption></figure>
+      <figure class="rv"><blockquote>"If you blink you'll miss it going eastbound on Dundas."</blockquote><figcaption><b>Ryan</b>, who found it anyway</figcaption></figure>
+    </div>
+  </div>
+  <div class="drift" id="drift" aria-label="The room and the food">
+    <ul class="row" data-dir="1">
+      <li><figure><img src="assets/dining.webp" width="1400" height="932" loading="lazy" alt="The dining room with ladder-back chairs, wine glasses and jam-jar flowers on every table"><figcaption>The dining room, before the doors open</figcaption></figure></li>
+      <li><figure><img src="assets/menu/margherita.jpg" style="--ar:1/1" width="640" height="640" loading="lazy" alt="Margherita pizza with basil"><figcaption>Margherita, "00" flour, 10 inches</figcaption></figure></li>
+      <li><figure><img src="assets/julee.jpg" style="--ar:3/4" width="800" height="1067" loading="lazy" alt="Julee, Ritorno's manager, smiling in the dining room"><figcaption>Julee, our manager</figcaption></figure></li>
+      <li><figure><img src="assets/calamari.webp" width="1200" height="799" loading="lazy" alt="Calamari fritti with aioli on a table set for a party"><figcaption>Calamari fritti</figcaption></figure></li>
+      <li><figure><img src="assets/kitchen.webp" style="--ar:1/1" width="1000" height="1000" loading="lazy" alt="A tray of roasted salmon held up in the red-tiled kitchen"><figcaption>The red-tile kitchen</figcaption></figure></li>
+      <li><figure><img src="assets/salmon.webp" width="1200" height="800" loading="lazy" alt="Salmon with pesto and rapini on a copper tray"><figcaption>Atlantic salmon</figcaption></figure></li>
+    </ul>
+    <ul class="row" data-dir="-1">
+      <li><figure><img src="assets/nonna-pizza.jpg" style="--ar:3/4" width="900" height="1200" loading="lazy" alt="Nonna cutting a tray of holiday pizza on a wooden board"><figcaption>No holiday goes by without pizza</figcaption></figure></li>
+      <li><figure><img src="assets/table.webp" width="1200" height="799" loading="lazy" alt="A walnut table with a burlap runner, jam-jar flowers and a printed menu at each place"><figcaption>Set for a private party</figcaption></figure></li>
+      <li><figure><img src="assets/guests.webp" width="1500" height="1000" loading="lazy" alt="Guests pointing out a photograph on the Nonna Wall"><figcaption>Finding her on the wall</figcaption></figure></li>
+      <li><figure><img src="assets/penne-limone.jpg" style="--ar:3/4" width="800" height="1067" loading="lazy" alt="Ritorno's cook at a set table with a bowl of Penne Limone Primavera"><figcaption>Penne Limone Primavera</figcaption></figure></li>
+      <li><figure><img src="assets/caprese.jpg" width="1000" height="667" loading="lazy" alt="Caprese with fior di latte, tomato, basil and balsamic on a walnut table"><figcaption>Caprese</figcaption></figure></li>
+      <li><figure><img src="assets/focaccia.jpg" width="900" height="599" loading="lazy" alt="Bruschetta on focaccia at a table set with lace and burlap"><figcaption>Café Galleria Bruschetta</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
 
-      <div class="panel" role="tabpanel" id="p-pasta" aria-labelledby="t-pasta" hidden>
-        <p class="note">Gluten-free penne available, add $2. Add chicken $6 or tiger shrimp (3) $14 to the Alfredo, Formaggio or Primavera.</p>
-        <ul class="dishes">
-          <li class="dish" data-img="assets/menu/alfredo.jpg" data-alt="Fettuccine Alfredo with parsley"><button class="thumb" type="button" aria-label="See a photo of the Fettuccine Alfredo"><img src="assets/menu/alfredo.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Fettuccine Alfredo</h3><b>20</b></div><p>Ontario cream | grana padano</p></div></li>
-          <li class="dish" data-img="assets/menu/penne-formaggio.jpg" data-alt="Penne in rosé sauce with grated cheese"><button class="thumb" type="button" aria-label="See a photo of the Penne Formaggio"><img src="assets/menu/penne-formaggio.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Penne Formaggio</h3><b>23</b></div><p>rosé sauce | asiago | mozzarella | grana padano | spinach</p></div></li>
-          <li class="dish" data-img="assets/menu/penne-limone.jpg" data-alt="Penne with zucchini, cherry tomatoes and dollops of lemon ricotta"><button class="thumb" type="button" aria-label="See a photo of the Penne Limone Primavera"><img src="assets/menu/penne-limone.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Penne Limone Primavera</h3><b>25</b></div><p>roasted red peppers | zucchini | cherry tomatoes | lemon ricotta | garlic | EVOO | grana padano</p></div></li>
-          <li class="dish" data-img="assets/menu/shrimp-bomba.jpg" data-alt="Fettuccine with tiger shrimp"><button class="thumb" type="button" aria-label="See a photo of the Shrimp Bomba"><img src="assets/menu/shrimp-bomba.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Shrimp Bomba</h3><b>32</b></div><p>fettuccine | tiger shrimp | Bomba | fior di latte</p></div></li>
-          <li class="dish" data-img="assets/menu/pescatore.jpg" data-alt="Spaghetti with shrimp, mussels and calamari"><button class="thumb" type="button" aria-label="See a photo of the Pescatore Aglio e Olio"><img src="assets/menu/pescatore.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Pescatore Aglio e Olio</h3><b>32</b></div><p>spaghetti | tiger shrimp | salmon | calamari | mussels | spinach | garlic | EVOO | herbed tomatoes</p></div></li>
-          <li class="dish" data-img="assets/menu/penne-bolognese.jpg" data-alt="Penne bolognese topped with crispy fried leeks"><button class="thumb" type="button" aria-label="See a photo of the Bolognese"><img src="assets/menu/penne-bolognese.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Bolognese</h3><b>24</b></div><p>pork &amp; beef | tomato sauce. Choice of penne or spaghetti</p></div></li>
-          <li class="dish" data-img="assets/menu/lasagna.jpg" data-alt="A square of lasagna in tomato sauce"><button class="thumb" type="button" aria-label="See a photo of the Nonna&#x27;s 8 Layer Lasagna"><img src="assets/menu/lasagna.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Nonna's 8 Layer Lasagna</h3><b>28</b></div><p>bolognese | mozzarella | parmesan | ricotta</p></div></li>
-          <li class="dish" data-img="assets/menu/sausage-rapini.jpg" data-alt="Orecchiette with sausage and rapini"><button class="thumb" type="button" aria-label="See a photo of the Sausage &amp; Rapini"><img src="assets/menu/sausage-rapini.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Sausage &amp; Rapini</h3><b>24</b></div><p>orecchiette | rapini | pork sausage | garlic | EVOO | chili flakes | grana padano</p></div></li>
-        </ul>
+<!-- ================= 7. GATHER ================= -->
+<section class="gather" id="events" aria-labelledby="party-h">
+  <div class="wrap g-grid">
+    <figure class="party-ph rv"><img src="assets/dessert.webp" width="1200" height="798" loading="lazy" alt="A dessert table at a private party by the window: a tiered cake, cookies, flowers and cannoli"></figure>
+    <div class="party rv">
+      <h2 id="party-h">Book the whole room.</h2>
+      <p>Baptisms, showers, birthdays and work dinners. Weekend daytime parties run from 12pm to 4pm, with set menus that start family style. Julee will help you pick the menu and the timing.</p>
+      <div class="facts">
+        <div><b class="num">70</b><span>guests, at most</span></div>
+        <div><b class="num">$50</b><span>a person, set menus from (to $65)</span></div>
+        <div><b class="num">25</b><span>guests minimum for a weekend daytime buyout</span></div>
+        <div><b class="num">10</b><span>days ahead, menu choice due</span></div>
       </div>
-
-      <div class="panel" role="tabpanel" id="p-carne" aria-labelledby="t-carne" hidden>
-        <ul class="dishes">
-          <li class="dish" data-img="assets/menu/pollo-piccata.jpg" data-alt="Chicken piccata in lemon cream sauce, being cut at the table"><button class="thumb" type="button" aria-label="See a photo of the Pollo Piccata"><img src="assets/menu/pollo-piccata.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Pollo Piccata</h3><b>28</b></div><p>seared chicken breast | lemon cream sauce | caramelized carrots | green beans | roasted potatoes</p></div></li>
-          <li class="dish" data-img="assets/menu/salmon-pesto.jpg" data-alt="Salmon with sundried tomato pesto on roasted red and golden beets"><button class="thumb" type="button" aria-label="See a photo of the Sundried Tomato Pesto Salmon"><img src="assets/menu/salmon-pesto.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Sundried Tomato Pesto Salmon</h3><b>30</b></div><p>Atlantic salmon | roasted beets | roasted potatoes | crispy arugula | balsamic glaze</p></div></li>
-          <li class="dish" data-img="assets/menu/veal-parm.jpg" data-alt="Veal parmigiana over spaghetti pomodoro"><button class="thumb" type="button" aria-label="See a photo of the Veal Parmigiana"><img src="assets/menu/veal-parm.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Veal Parmigiana</h3><b>32</b></div><p>in-house breaded veal | mozzarella | tomato sauce. With caramelized carrots, green beans &amp; roasted potatoes, or spaghetti pomodoro</p><small>Swap to Alfredo or Bolognese, add $4</small></div></li>
-          <li class="dish" data-img="assets/menu/osso-bucco.jpg" data-alt="Braised lamb shank on garlic mashed potatoes with carrots and green beans"><button class="thumb" type="button" aria-label="See a photo of the Lamb Osso Bucco"><img src="assets/menu/osso-bucco.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Lamb Osso Bucco</h3><b>35</b></div><p>braised lamb shank | red wine jus | green beans | caramelized carrots | garlic mashed potatoes</p></div></li>
-        </ul>
-        <h3 class="group">Sides &amp; add-ons</h3>
-        <ul class="sides">
-          <li><span>Pork &amp; Beef Meatball</span><b>5</b></li>
-          <li><span>Seared Chicken Breast</span><b>10</b></li>
-          <li><span>Tiger Shrimp (3)</span><b>14</b></li>
-          <li><span>Atlantic Salmon</span><b>14</b></li>
-          <li><span>Rapini</span><b>8</b></li>
-          <li><span>Focaccia</span><b>6</b></li>
-          <li><span>Carrots, Green Beans &amp; Potatoes</span><b>6</b></li>
-        </ul>
+      <div class="row-cta">
+        <a class="btn" href="mailto:reservations@ritorno.ca?subject=Private%20party%20at%20Ritorno">Plan a party <span class="ic"><i class="ph ph-envelope-simple"></i></span></a>
+        <a class="link" href="https://ritorno.ca/wp-content/uploads/2026/06/Events-2026.pdf" target="_blank" rel="noopener">Event menus <i class="ph ph-arrow-up-right"></i></a>
       </div>
-
-      <div class="panel" role="tabpanel" id="p-pizza" aria-labelledby="t-pizza" hidden>
-        <p class="note">10″ thin crust from imported “00” flour.</p>
-        <ul class="dishes">
-          <li class="dish" data-img="assets/menu/margherita.jpg" data-alt="Margherita pizza with basil leaves"><button class="thumb" type="button" aria-label="See a photo of the Margherita"><img src="assets/menu/margherita.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Margherita</h3><b>20</b></div><p>fior di latte | mozzarella | tomato sauce | basil</p></div></li>
-          <li class="dish" data-img="assets/menu/asiago-artichoke.jpg" data-alt="White pizza with artichokes and spinach"><button class="thumb" type="button" aria-label="See a photo of the Asiago Artichoke"><img src="assets/menu/asiago-artichoke.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Asiago Artichoke</h3><b>25</b></div><p>artichokes | white onions | spinach | asiago | mozzarella | roasted garlic</p></div></li>
-          <li class="dish" data-img="assets/menu/sausage-pizza.jpg" data-alt="Pizza covered in crumbled Italian sausage"><button class="thumb" type="button" aria-label="See a photo of the Sausage"><img src="assets/menu/sausage-pizza.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Sausage</h3><b>25</b></div><p>Italian sausage | crispy prosciutto | mozzarella | tomato sauce | hot honey</p></div></li>
-          <li class="dish" data-img="assets/menu/pizza-bianca.jpg" data-alt="White pizza with sweet potato, red onion and ricotta"><button class="thumb" type="button" aria-label="See a photo of the Pizza Bianca con Patate Dolce"><img src="assets/menu/pizza-bianca.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Pizza Bianca con Patate Dolce</h3><b>Weekly</b></div><p>sweet potato | roasted garlic | fresh ricotta. Get it while you can</p></div></li>
-        </ul>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-dolci" aria-labelledby="t-dolci" hidden>
-        <p class="note">Celebrating? Our cannoli make an excellent after-dinner treat.</p>
-        <ul class="dishes">
-          <li class="dish" data-img="assets/menu/tiramisu.jpg" data-alt="A slice of tiramisu dusted with cocoa"><button class="thumb" type="button" aria-label="See a photo of the Tiramisu"><img src="assets/menu/tiramisu.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Tiramisu</h3><b>14</b></div><p>espresso and marsala soaked ladyfingers | mascarpone cheese mousse</p></div></li>
-          <li class="dish" data-img="assets/menu/choc-cake.jpg" data-alt="A wedge of flourless chocolate cake with sauce and whipped cream"><button class="thumb" type="button" aria-label="See a photo of the Flourless Chocolate Cake"><img src="assets/menu/choc-cake.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Flourless Chocolate Cake</h3><b>12</b></div><p>caramel | whipped cream</p></div></li>
-          <li class="dish" data-img="assets/menu/cannoli.jpg" data-alt="Ricotta cannoli drizzled with sauce"><button class="thumb" type="button" aria-label="See a photo of the Cannoli (4)"><img src="assets/menu/cannoli.jpg" width="640" height="640" loading="lazy" alt=""></button><div class="dt"><div class="dh"><h3>Cannoli (4)</h3><b>8</b></div><p>butterscotch | caramel | ricotta</p></div></li>
-        </ul>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-drinks" aria-labelledby="t-drinks" hidden>
-        <p class="note">Wine by the glass: 6 oz / 9 oz / bottle.</p>
-        <ul class="dishes drinks">
-          <li class="group">Vino rosso</li>
-          <li class="dish"><div><h3>Cabernet Sauvignon</h3><b>11 / 15 / 45</b></div><p>Tenuta Santome, Veneto. Dark plum and black cherry with hints of spice.</p></li>
-          <li class="dish"><div><h3>Sangiovese</h3><b>10 / 14 / 42</b></div><p>Badia di Morrona, Tuscany. Aromatic berries and herbs.</p></li>
-          <li class="dish"><div><h3>Chianti</h3><b>12 / 16 / 47</b></div><p>Badia di Morrona, Tuscany. Fruit and flowers, soft ripe tannins.</p></li>
-          <li class="dish"><div><h3>Super Tuscan</h3><b>14 / 19 / 56</b></div><p>Badia di Morrona, Tuscany. Cinnamon, chocolate and black pepper.</p></li>
-          <li class="dish"><div><h3>Barolo</h3><b>Bottle 110</b></div><p>Ellena Giuseppe, Piedmont. Cherry, orange zest and wild herbs.</p></li>
-          <li class="group">Vino bianco &amp; bubbles</li>
-          <li class="dish"><div><h3>Unoaked Chardonnay</h3><b>8 / 13 / 36</b></div><p>Vineland Estates, Niagara. Yellow plum, citrus and herbs.</p></li>
-          <li class="dish"><div><h3>Pinot Grigio</h3><b>11 / 15 / 43</b></div><p>Collevento 921, Friuli. Lemon and green apple.</p></li>
-          <li class="dish"><div><h3>Pecorino</h3><b>10 / 15 / 44</b></div><p>Umani Ronchi, Marche. Pink grapefruit and lime, refreshing and dry.</p></li>
-          <li class="dish"><div><h3>Rosato</h3><b>12 / 16 / 45</b></div><p>Bricco Preje, Piemonte. White peach and red currant.</p></li>
-          <li class="dish"><div><h3>Prosecco or Rosé Prosecco</h3><b>10 / Bottle 50</b></div><p>Principi di Porcia, Friuli.</p></li>
-          <li class="group">Spritz, cocktails &amp; sangria</li>
-          <li class="dish"><div><h3>Aperol, Limoncello or Hugo Spritz</h3><b>12</b></div><p>with Prosecco and soda</p></li>
-          <li class="dish"><div><h3>Ritorno Negroni</h3><b>12</b></div><p>gin | Cinzano | Campari</p></li>
-          <li class="dish"><div><h3>JP's Espresso Martini</h3><b>12</b></div><p>vodka | Baileys | Kahlua | espresso</p></li>
-          <li class="dish"><div><h3>Ritorno Red or White Sangria</h3><b>12 / Pitcher 32</b></div><p>red wine, triple sec, orange juice and citrus, or white wine, peach schnapps, juice and berries</p></li>
-          <li class="dish"><div><h3>Peroni, Moretti or Stella</h3><b>9</b></div><p>330 ml. Peroni 0.0% also available, 7</p></li>
-          <li class="dish"><div><h3>Spirit-free</h3><b>5 to 7</b></div><p>Lavender Lemonade | Pink Citrus Mist | Raspberry Spritz | Pomegranate Sunrise</p></li>
-        </ul>
-      </div>
-
-      </div>
-      </div>
-
-      <div class="card-foot">
-        <ul class="house">
-          <li>Ritorno is a nut-free restaurant.</li>
-          <li>Gluten-free penne, add $2.</li>
-          <li>To ensure timely &amp; quality service, menu modifications are politely declined.</li>
-        </ul>
-        <div class="pdfs">
-          <a class="link" href="https://ritorno.ca/wp-content/uploads/2026/09/ritorno-menu.pdf" target="_blank" rel="noopener">Print menu (PDF) <i class="ph-light ph-arrow-up-right"></i></a>
-          <a class="link" href="https://ritorno.ca/wp-content/uploads/2026/06/Current-Drink-Menu-March-2025.pdf" target="_blank" rel="noopener">Full wine list (PDF) <i class="ph-light ph-arrow-up-right"></i></a>
+    </div>
+    <div class="home">
+      <figure class="home-ph rv"><img src="assets/at-home.webp" width="1400" height="934" loading="lazy" alt="Catering trays of veal parmigiana, penne in rosé sauce, Caesar salad and cannoli"></figure>
+      <div class="home-txt rv">
+        <h2>Ritorno at home.</h2>
+        <p>Trays for 4 to 6 or 8 to 10, and our sauces by the jar:</p>
+        <p class="sauce-list">Pomodoro, Bolognese, Rosé, Alfredo, Gorgonzola.</p>
+        <div class="row-cta">
+          <a class="btn ghost" href="https://order.ritorno.ca/" target="_blank" rel="noopener">Order pickup <span class="ic"><i class="ph ph-bag"></i></span></a>
+          <a class="link" href="https://ritorno.ca/wp-content/uploads/2026/09/ritorno-at-home-menu.pdf" target="_blank" rel="noopener">At-home menu <i class="ph ph-arrow-up-right"></i></a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== NONNA WALL ===== -->
-<section class="wall" id="nonna-wall" aria-labelledby="wall-h">
-  <img src="assets/nonna-wall-room.jpg" srcset="assets/nonna-wall-room-900.jpg 900w, assets/nonna-wall-room.jpg 1600w" sizes="100vw" width="1600" height="1065" loading="lazy" alt="Guests at long tables under the Nonna Wall, hundreds of framed photographs of grandmothers covering the wall from rail to ceiling">
+<!-- ================= 8. COME BACK ================= -->
+<section class="door night" id="visit" aria-labelledby="door-h" data-ground="night">
   <div class="wrap">
-    <div>
-      <h2 id="wall-h" class="vh">The Nonna Wall</h2>
-      <blockquote class="rv">“My Nonna Maria would be thrilled to know that her picture hangs on the Nonna wall with so many remarkable women.”<cite>Julia Hanna</cite></blockquote>
+    <div class="door-head">
+      <h2 id="door-h" class="rv">Come back soon.</h2>
+      <p class="rv"><em>Ritorno</em>: the return.</p>
     </div>
-    <div>
-      <p class="julia rv">The Nonna wall is a small way to honour the women in our lives, our mothers and grandmothers, who fed us and nurtured us, putting their own wants and needs aside.</p>
-      <p class="ask rv"><i class="ph-light ph-image"></i>Have a nonna who belongs on the wall? Ask Julia next time you're in.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ===== STORY ===== -->
-<section id="story" aria-labelledby="story-h">
-  <div class="wrap story-grid">
-    <div class="story-text">
-      <h2 id="story-h" class="rv">A return to the table, in the Italian way.</h2>
-      <p class="first rv">That is how Julia Hanna describes Ritorno. She grew up in an Italian home where everyone was welcome at the table, opened her first restaurant, Café Galleria in Downtown Oakville, at 26, and has spent 30 years in Oakville restaurants since.</p>
-      <p class="rv">Ritorno opened at Trafalgar and Dundas in 2008. Everything is made from scratch, the kitchen is nut-free, and the food comes out to share.</p>
-      <blockquote class="pull rv">“The Italians have a gift for life.”<cite>Julia Hanna</cite></blockquote>
-      <dl class="people rv">
-        <div><dt>Julia Hanna</dt><dd>Owner. Usually somewhere between the kitchen and your table.</dd></div>
-        <div><dt>Simon Tong</dt><dd>Chef. His burrata, with tomato and onion jam, opens the menu.</dd></div>
-        <div><dt>Julee</dt><dd>Manager. Runs the room and plans the parties.</dd></div>
-        <div><dt>Dave</dt><dd>Behind the bar, and named in more than one review.</dd></div>
-      </dl>
-      <p class="awards rv"><i class="ph-light ph-medal"></i>Oakville Beaver Readers' Choice: Best Italian Restaurant, 2021, and Diamond, Platinum and Gold winner, 2022. Julia was the paper's Restaurateur of the Year in 2010.</p>
-    </div>
-    <div class="story-frames">
-      <figure class="frame s-big hang">
-        <img src="assets/julia-matthew.jpg" width="1100" height="733" loading="lazy" alt="Julia Hanna laughing, arm in arm with Matthew in front of the Nonna Wall">
-      </figure>
-      <figure class="s-small">
-        <div class="frame hang" style="--r:-3deg;--ar:4/5"><img src="assets/nonna-pizza.jpg" width="900" height="1200" loading="lazy" alt="Nonna cutting a tray of holiday pizza on a wooden board"></div>
-        <figcaption>Like Nonna, like daughter. No holiday goes by without pizza.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ===== THE ROOM ===== -->
-<section class="room" id="room" aria-labelledby="room-h">
-  <div class="wrap">
-    <h2 id="room-h" class="rv">From our family to yours.</h2>
-    <p class="lede rv">Walnut tables, jam-jar flowers, and a wall that keeps growing.</p>
-    <div class="salon">
-      <figure class="w2" style="--s:5;--y:18px"><div class="frame f-walnut hang" style="--r:-1.4deg;--ar:3/2"><img src="assets/dining-room.jpg" width="1100" height="732" loading="lazy" alt="The dining room set for a party, with wooden chairs, wine glasses and flowers on every table"></div><figcaption>The dining room, set for a party</figcaption></figure>
-      <figure style="--s:4;--y:-26px"><div class="frame hang" style="--r:1.2deg;--ar:2/1"><img src="assets/wall-close.jpg" width="1400" height="703" loading="lazy" alt="Close-up of the Nonna Wall, gilt, black and wooden frames hung edge to edge"></div><figcaption>A few hundred nonnas</figcaption></figure>
-      <figure style="--s:3;--y:30px"><div class="frame f-walnut hang" style="--r:2.2deg;--ar:3/4"><img src="assets/julee.jpg" width="800" height="1067" loading="lazy" alt="Julee, Ritorno's manager, smiling in the dining room"></div><figcaption>Julee, our manager</figcaption></figure>
-      <figure style="--s:4;--y:-8px"><div class="frame hang" style="--r:-2deg;--ar:1/1"><img src="assets/margherita.jpg" width="1000" height="667" loading="lazy" alt="Margherita pizza with fior di latte and basil, surrounded by cherry tomatoes"></div><figcaption>Margherita, “00” flour, 10 inches</figcaption></figure>
-      <figure style="--s:3;--y:34px"><div class="frame hang" style="--r:1.6deg;--ar:3/4"><img src="assets/penne-limone.jpg" width="800" height="1067" loading="lazy" alt="Ritorno's chef at a set table with a bowl of Penne Limone Primavera"></div><figcaption>Penne Limone Primavera</figcaption></figure>
-      <figure class="w2" style="--s:5;--y:-14px"><div class="frame f-walnut hang" style="--r:-.9deg;--ar:3/2"><img src="assets/table-set.jpg" width="1000" height="666" loading="lazy" alt="A walnut table with a burlap runner, jam-jar flowers and a printed event menu at each place"></div><figcaption>Set for a private party</figcaption></figure>
-      <figure style="--s:3;--y:-20px"><div class="frame f-walnut hang" style="--r:2.6deg;--ar:1/1"><img src="assets/kitchen.jpg" width="900" height="900" loading="lazy" alt="A tray of roasted salmon held up in the red-tiled kitchen, next to pans of potatoes and carrots"></div><figcaption>The red-tile kitchen</figcaption></figure>
-      <figure style="--s:4;--y:24px"><div class="frame hang" style="--r:-1.8deg;--ar:4/3"><img src="assets/salmon.jpg" width="1000" height="667" loading="lazy" alt="Seared salmon with pesto and rapini on a copper tray"></div><figcaption>Atlantic salmon</figcaption></figure>
-      <figure class="w2" style="--s:5;--y:-6px"><div class="frame hang" style="--r:1deg;--ar:3/2"><img src="assets/dessert-table.jpg" width="900" height="598" loading="lazy" alt="A dessert table at a private party, with a tiered cake, cookies and flowers by the window"></div><figcaption>Bring the cake, we'll cut it (nut-free, please)</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ===== VOICES ===== -->
-<section class="voices" id="voices" aria-labelledby="voices-h">
-  <div class="wrap">
-    <h2 id="voices-h" class="vh">What guests say</h2>
-    <blockquote id="quote" aria-live="polite"><p>“It's nice to see a neighbourhood family owned business thriving.”</p><cite><b>Kim H.</b></cite></blockquote>
-    <div class="who rv" role="tablist" aria-label="Choose a review" id="who"></div>
-  </div>
-</section>
-
-<!-- ===== EVENTS & AT HOME ===== -->
-<section class="gather" id="events" aria-label="Private events and Ritorno at home">
-  <div class="wrap diptych">
-    <article class="party rv">
-      <img src="assets/focaccia.jpg" width="900" height="599" loading="lazy" alt="">
-      <h2>Book the room</h2>
-      <p>Baptisms, showers, birthdays and work dinners. Weekend daytime events run from 12pm to 4pm for groups of 25 or more, with set menus that start family style. Julee will help you pick the menu and the timing.</p>
-      <div class="facts">
-        <div><b>70</b><span>guests, at most</span></div>
-        <div><b>$50</b><span>a person, set menus from</span></div>
-        <div><b>10</b><span>days ahead, menu choice due</span></div>
+    <div class="d-grid">
+      <div>
+        <p class="now js-status-wrap"><span class="lamp" aria-hidden="true"></span><span class="js-status">Hours below</span></p>
+        <dl class="hours" id="hours">
+          <dt>Monday</dt><dd>Closed</dd>
+          <dt>Tuesday</dt><dd>12pm to 9pm</dd>
+          <dt>Wednesday</dt><dd>12pm to 9pm</dd>
+          <dt>Thursday</dt><dd>12pm to 9pm</dd>
+          <dt>Friday</dt><dd>12pm to 10pm</dd>
+          <dt>Saturday</dt><dd>4pm to 10pm</dd>
+          <dt>Sunday</dt><dd>4pm to 9pm</dd>
+        </dl>
+        <div class="find">
+          <b><i class="ph ph-signpost"></i>Easy to miss from Dundas</b>
+          <p>We're tucked inside the SmartCentres plaza at Trafalgar and Dundas. Set your map to 261 Oak Walk Drive, look for Unit 8, and park right in the plaza lot.</p>
+        </div>
+        <div class="lines">
+          <a href="tel:+19052575881"><i class="ph ph-phone"></i>905-257-5881</a>
+          <a href="mailto:reservations@ritorno.ca"><i class="ph ph-envelope-simple"></i>reservations@ritorno.ca</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ritorno%2C%20261%20Oak%20Walk%20Dr%20Unit%208%2C%20Oakville%2C%20ON%20L6H%206M3" target="_blank" rel="noopener"><i class="ph ph-map-pin"></i>261 Oak Walk Drive, Unit 8, Oakville</a>
+        </div>
       </div>
-      <div class="row">
-        <a class="btn" href="mailto:reservations@ritorno.ca?subject=Private%20event%20at%20Ritorno">Plan an event <span class="ic"><i class="ph-light ph-envelope-simple"></i></span></a>
-        <a class="btn quiet" href="https://ritorno.ca/wp-content/uploads/2026/06/Events-2026.pdf" target="_blank" rel="noopener">Event menus <span class="ic"><i class="ph-light ph-arrow-up-right"></i></span></a>
-      </div>
-    </article>
-    <article class="home rv">
-      <figure class="frame f-walnut">
-        <img src="assets/at-home.jpg" width="1100" height="733" loading="lazy" alt="Catering trays of veal parmigiana, penne in rosé sauce, Caesar salad and cannoli">
-      </figure>
-      <h2>Ritorno at home</h2>
-      <p>Trays of veal parmigiana, penne and gnocchi for 4 to 6 or 8 to 10, plus our sauces by the litre: pomodoro, bolognese, rosé, alfredo and gorgonzola.</p>
-      <div class="row">
-        <a class="btn" href="https://order.ritorno.ca/" target="_blank" rel="noopener">Order pickup <span class="ic"><i class="ph-light ph-shopping-bag"></i></span></a>
-        <a class="link" href="https://ritorno.ca/wp-content/uploads/2026/09/ritorno-at-home-menu.pdf" target="_blank" rel="noopener">Catering menu <i class="ph-light ph-arrow-up-right"></i></a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ===== VISIT ===== -->
-<section class="visit" id="visit" aria-labelledby="visit-h">
-  <div class="wrap visit-grid">
-    <div>
-      <h2 id="visit-h" class="rv">Come back soon.</h2>
-      <p class="now rv"><i class="ph-light ph-clock"></i><span class="js-status">Hours below</span></p>
-      <dl class="hours rv" id="hours">
-        <dt>Monday</dt><dd>Closed</dd>
-        <dt>Tuesday</dt><dd>12pm to 9pm</dd>
-        <dt>Wednesday</dt><dd>12pm to 9pm</dd>
-        <dt>Thursday</dt><dd>12pm to 9pm</dd>
-        <dt>Friday</dt><dd>12pm to 10pm</dd>
-        <dt>Saturday</dt><dd>4pm to 10pm</dd>
-        <dt>Sunday</dt><dd>4pm to 9pm</dd>
-      </dl>
-      <div class="find rv">
-        <b><i class="ph-light ph-signpost"></i>Easy to miss from Dundas</b>
-        <p>We're tucked inside the SmartCentres plaza at Trafalgar and Dundas. Set your map to 261 Oak Walk Drive and look for Unit 8. Park right in the plaza lot.</p>
-      </div>
-      <div class="contact rv">
-        <a href="tel:+19052575881"><i class="ph-light ph-phone"></i>905-257-5881</a>
-        <a href="mailto:reservations@ritorno.ca"><i class="ph-light ph-envelope-simple"></i>reservations@ritorno.ca</a>
-        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ritorno%2C%20261%20Oak%20Walk%20Dr%20Unit%208%2C%20Oakville%2C%20ON%20L6H%206M3" target="_blank" rel="noopener"><i class="ph-light ph-map-pin"></i>261 Oak Walk Drive, Unit 8, Oakville, ON L6H 6M3</a>
-      </div>
-      <div class="row rv">
-        <a class="btn" href="tel:+19052575881">Call to book <span class="ic"><i class="ph-light ph-phone"></i></span></a>
-        <a class="btn quiet" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ritorno%2C%20261%20Oak%20Walk%20Dr%20Unit%208%2C%20Oakville%2C%20ON%20L6H%206M3" target="_blank" rel="noopener">Get directions <span class="ic"><i class="ph-light ph-navigation-arrow"></i></span></a>
+      <div class="book">
+        <h3>Book a table</h3>
+        <p>The quickest way is a call. If it's after hours, send us the details and we'll reply to confirm.</p>
+        <div class="book-call">
+          <a class="btn" href="tel:+19052575881">Book a table <span class="ic"><i class="ph ph-phone"></i></span></a>
+          <span class="num">905-257-5881</span>
+        </div>
+        <form class="book-form" id="bookForm" novalidate hidden>
+          <div class="field"><label for="bParty">Guests</label><select id="bParty"></select></div>
+          <div class="field"><label for="bDate">Day</label><input type="date" id="bDate" required></div>
+          <div class="field t"><label for="bTime">Time</label><select id="bTime"></select></div>
+          <div class="field wide"><label for="bName">Your name</label><input type="text" id="bName" autocomplete="name" maxlength="60" placeholder="First and last name"></div>
+          <div class="carry" id="carry">
+            <div class="mini" aria-hidden="true"><div id="carryPh">N</div></div>
+            <label><input type="checkbox" id="carryOn" checked><span id="carryTxt"></span></label>
+          </div>
+          <p class="book-msg" id="bookMsg" role="status"></p>
+          <div class="wide"><button class="btn ghost" type="submit" id="bSend">Email the request <span class="ic"><i class="ph ph-envelope-simple"></i></span></button></div>
+        </form>
       </div>
     </div>
-    <figure class="frame f-walnut map-frame hang">
+    <div class="map rv">
       <iframe title="Map to Ritorno, 261 Oak Walk Drive, Unit 8, Oakville" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Ritorno%2C%20261%20Oak%20Walk%20Dr%20Unit%208%2C%20Oakville%2C%20ON%20L6H%206M3&amp;z=15&amp;output=embed"></iframe>
-    </figure>
+    </div>
   </div>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="f-grid">
+        <div>
+          <a class="brand" href="#top" aria-label="Ritorno, back to top"><img src="assets/logo-cream.png" alt="Ritorno" width="560" height="210"></a>
+          <p class="motto">family is whoever sits around the table.</p>
+          <div class="social">
+            <a href="https://www.instagram.com/ritornooakville/" target="_blank" rel="noopener" aria-label="Ritorno on Instagram"><i class="ph ph-instagram-logo"></i></a>
+            <a href="https://www.facebook.com/RitornoOakville/" target="_blank" rel="noopener" aria-label="Ritorno on Facebook"><i class="ph ph-facebook-logo"></i></a>
+            <a href="https://ca.linkedin.com/company/ritorno-oakville" target="_blank" rel="noopener" aria-label="Ritorno on LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3>At the table</h3>
+          <nav aria-label="Footer">
+            <a href="#menu">Menu</a>
+            <a href="#nonna-wall">Nonna Wall</a>
+            <a href="#family">Family</a>
+            <a href="#events">Private parties</a>
+          </nav>
+        </div>
+        <div>
+          <h3>Find us</h3>
+          <div class="lines2">
+            <a href="tel:+19052575881"><i class="ph ph-phone"></i>905-257-5881</a>
+            <a href="https://order.ritorno.ca/" target="_blank" rel="noopener"><i class="ph ph-bag"></i>Order pickup</a>
+            <a href="mailto:julia@ritorno.ca"><i class="ph ph-envelope-simple"></i>julia@ritorno.ca</a>
+          </div>
+        </div>
+      </div>
+      <div class="fbot">
+        <span>&copy; <span id="yr">2026</span> Ritorno, Oakville. Ritorno is a nut-free restaurant.</span>
+        <span>Sample concept site. Photos from ritorno.ca and @ritornooakville. Gilt frame: The Met, Robert Lehman Collection (CC0).</span>
+      </div>
+    </div>
+  </footer>
 </section>
 </main>
 
-<dialog class="lightbox" id="lightbox" aria-labelledby="lbName">
-  <img id="lbImg" width="640" height="640" alt="">
-  <div class="lb-text">
-    <h3 id="lbName"></h3>
-    <b id="lbPrice"></b>
-    <p id="lbDesc"></p>
-    <button class="btn quiet sm" type="button" id="lbClose">Close <span class="ic"><i class="ph-light ph-x"></i></span></button>
-  </div>
-</dialog>
-
-<!-- ===== FOOTER ===== -->
-<footer class="foot">
-  <div class="wainscot" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <a class="brand" href="#top" aria-label="Ritorno, back to top"><img class="logo-ink" src="assets/logo-ink.png" alt="Ritorno" width="560" height="210"><img class="logo-cream" src="assets/logo-cream.png" alt="Ritorno" width="560" height="210"></a>
-        <p class="motto">family is whoever sits around the table.</p>
-        <div class="social">
-          <a href="https://www.instagram.com/ritornooakville/" target="_blank" rel="noopener" aria-label="Ritorno on Instagram"><i class="ph-light ph-instagram-logo"></i></a>
-          <a href="https://www.facebook.com/RitornoOakville/" target="_blank" rel="noopener" aria-label="Ritorno on Facebook"><i class="ph-light ph-facebook-logo"></i></a>
-          <a href="https://ca.linkedin.com/company/ritorno-oakville" target="_blank" rel="noopener" aria-label="Ritorno on LinkedIn"><i class="ph-light ph-linkedin-logo"></i></a>
-        </div>
-      </div>
-      <div>
-        <h3>At the table</h3>
-        <nav aria-label="Footer">
-          <a href="#menu">Menu</a>
-          <a href="#nonna-wall">Nonna Wall</a>
-          <a href="#story">Our story</a>
-          <a href="#events">Private events</a>
-        </nav>
-      </div>
-      <div>
-        <h3>Find us</h3>
-        <div class="lines">
-          <a href="tel:+19052575881"><i class="ph-light ph-phone"></i>905-257-5881</a>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ritorno%2C%20261%20Oak%20Walk%20Dr%20Unit%208%2C%20Oakville%2C%20ON%20L6H%206M3" target="_blank" rel="noopener"><i class="ph-light ph-map-pin"></i>261 Oak Walk Drive, Unit 8</a>
-          <a href="https://order.ritorno.ca/" target="_blank" rel="noopener"><i class="ph-light ph-shopping-bag"></i>Order pickup</a>
-          <a href="mailto:julia@ritorno.ca"><i class="ph-light ph-envelope-simple"></i>julia@ritorno.ca</a>
-        </div>
-      </div>
-    </div>
-    <div class="fbot">
-      <span>© <span id="yr">2026</span> Ritorno, Oakville. Ritorno is a nut-free restaurant.</span>
-      <span>Sample concept site. Photos from ritorno.ca and @ritornooakville. Frames: The Met, Robert Lehman Collection. Travertine: Andrei Pripasu. Plaster: Birch Landing Home. All CC0.</span>
-    </div>
-  </div>
-</footer>
-
 <script>
+(() => {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
 
-/* ================= NAV ================= */
+/* ================= HEADER ================= */
 const nav = $('#nav');
-new IntersectionObserver(([e]) => nav.classList.toggle('solid', !e.isIntersecting), {rootMargin: '-90px 0px 0px 0px'}).observe($('.hero h1'));
+const nightSecs = $$('[data-ground="night"]');
+function navState() {
+  nav.classList.toggle('solid', scrollY > innerHeight * .15);
+  const y = nav.offsetHeight / 2;
+  nav.classList.toggle('dark', nightSecs.some(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; }));
+}
 const drawer = $('#drawer'), burger = $('#burger');
 const setDrawer = open => {
   drawer.classList.toggle('open', open); drawer.setAttribute('aria-hidden', !open); drawer.inert = !open;
@@ -806,113 +967,349 @@ $('#closeDrawer').addEventListener('click', () => setDrawer(false));
 $$('#drawer nav a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
 addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false); });
 
-/* ================= REVEALS: frames get hung as they come into view ================= */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
-$$('.rv, .hang').forEach(el => io.observe(el));
-
-/* ================= HOURS =================
-   Always computed in Oakville time, whatever the viewer's clock says.
-   [open, close] in 24h, Sun..Sat. Monday is closed. */
-const HOURS = [[16, 21], null, [12, 21], [12, 21], [12, 21], [12, 22], [16, 22]];
+/* ================= HOURS, always in Oakville time ================= */
+const HOURS = [[16, 21], null, [12, 21], [12, 21], [12, 21], [12, 22], [16, 22]]; // Sun..Sat
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const ampm = h => h === 12 ? '12pm' : h > 12 ? `${h - 12}pm` : `${h}am`;
+const ampm = h => { const hh = Math.floor(h), m = Math.round((h - hh) * 60); const t = hh % 12 || 12; return `${t}${m ? ':' + String(m).padStart(2, '0') : ''}${hh < 12 ? 'am' : 'pm'}`; };
 function oakvilleNow(d = new Date()) {
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: 'America/Toronto', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'}).formatToParts(d).map(x => [x.type, x.value]));
-  return {day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), h: +p.hour + +p.minute / 60};
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'}).formatToParts(d).map(x => [x.type, x.value]));
+  return {day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday.replace('.', '')), h: +p.hour + +p.minute / 60, iso: `${p.year}-${p.month}-${p.day}`};
 }
 function hoursStatus(day, h) {
   const t = HOURS[day];
   if (t && h >= t[0] && h < t[1]) return {open: true, text: `Open now until ${ampm(t[1])}`};
   if (t && h < t[0]) return {open: false, text: `Opens today at ${ampm(t[0])}`};
-  for (let k = 1; k <= 7; k++) {
-    const n = (day + k) % 7;
-    if (HOURS[n]) return {open: false, text: `Opens ${k === 1 ? 'tomorrow' : DAYS[n]} at ${ampm(HOURS[n][0])}`};
-  }
+  for (let k = 1; k <= 7; k++) { const n = (day + k) % 7; if (HOURS[n]) return {open: false, text: `Opens ${k === 1 ? 'tomorrow' : DAYS[n]} at ${ampm(HOURS[n][0])}`}; }
 }
-const now = oakvilleNow();
-const st = hoursStatus(now.day, now.h);
-$$('.js-status').forEach(el => { el.innerHTML = st.open ? st.text.replace('Open now', '<b>Open now</b>') : st.text; });
+const now = oakvilleNow(), st = hoursStatus(now.day, now.h);
+$$('.js-status').forEach(el => el.textContent = st.text);
+$$('.js-status-wrap').forEach(el => el.classList.toggle('is-open', st.open));
 $$('#hours dt')[(now.day + 6) % 7].classList.add('today');
 $('#yr').textContent = new Date().getFullYear();
 
-/* ================= MENU TABS ================= */
-const tabsEl = $('#tabs'), tabs = $$('[role=tab]', tabsEl);
-let current = tabs.find(t => t.getAttribute('aria-selected') === 'true');
-// the ink block follows the selected cell, wherever the grid has wrapped it
-const placeInk = () => {
-  const t = current;
-  tabsEl.style.setProperty('--tx', t.offsetLeft + 'px'); tabsEl.style.setProperty('--ty', t.offsetTop + 'px');
-  tabsEl.style.setProperty('--tw', t.offsetWidth + 'px'); tabsEl.style.setProperty('--th', t.offsetHeight + 'px');
-};
-new ResizeObserver(placeInk).observe(tabsEl);
-placeInk(); requestAnimationFrame(() => tabsEl.classList.add('ready'));
+/* ================= 1. ARRIVAL: walking into the picture ================= */
+const arrive = $('.arrive'), aStage = $('#arriveStage'), gilt = $('#gilt'), pic = $('#pic');
+const pWall = $('#picWall'), pPeople = $('#picPeople'), aCopy = $('#arriveCopy'), beat2 = $('#beat2'), hScrim = $('#heroScrim'), glow = $('.glow');
+let EW = .38; const EP = .58; // how much of the camera's push the wall and the people take
+let G = null, mx = 0, my = 0, tmx = 0, tmy = 0;
+function layoutArrive() {
+  const W = aStage.clientWidth, H = aStage.clientHeight;
+  EW = H > W ? .52 : .38;
+  gilt.style.transform = 'none';
+  const L = gilt.offsetLeft, T = gilt.offsetTop, GW = gilt.offsetWidth, GH = gilt.offsetHeight;
+  const bw = parseFloat(getComputedStyle(gilt).borderTopWidth) || 0;
+  const g = {W, H, x0: L + bw, y0: T + bw, w0: GW - 2 * bw, h0: GH - 2 * bw, cx: L + GW / 2, cy: T + GH / 2};
+  g.sEnd = Math.max(g.cx / (g.cx - g.x0), (W - g.cx) / (g.x0 + g.w0 - g.cx), g.cy / (g.cy - g.y0), (H - g.cy) / (g.y0 + g.h0 - g.cy)) * 1.05;
+  // the wall plate must fill whatever part of the opening is on screen, at every step of the push
+  let hw = 0, hh = 0;
+  for (let i = 0; i <= 48; i++) {
+    const s = Math.pow(g.sEnd, i / 48), sw = Math.pow(s, EW);
+    const l = Math.max(0, g.cx - (g.cx - g.x0) * s), r = Math.min(W, g.cx + (g.x0 + g.w0 - g.cx) * s);
+    const t = Math.max(0, g.cy - (g.cy - g.y0) * s), b = Math.min(H, g.cy + (g.y0 + g.h0 - g.cy) * s);
+    hw = Math.max(hw, Math.max(g.cx - l, r - g.cx) / sw); hh = Math.max(hh, Math.max(g.cy - t, b - g.cy) / sw);
+  }
+  const ar = 2200 / 1650;
+  hw = hw * 1.04 + 12; hh = hh * 1.04 + 12;
+  if (hw / hh > ar) hh = hw / ar; else hw = hh * ar;
+  Object.assign(pWall.style, {left: g.cx - hw + 'px', top: g.cy - hh + 'px', width: 2 * hw + 'px', height: 2 * hh + 'px', transformOrigin: `${hw}px ${hh}px`});
+  // Julia and her mother sit on the frame's bottom rail
+  const portrait = g.h0 > g.w0;
+  let pw = g.w0 * (portrait ? .9 : .6), ph = pw * 1500 / 1232;
+  if (ph > g.h0 * .96) { ph = g.h0 * .96; pw = ph * 1232 / 1500; }
+  const pl = g.cx - pw / 2 + (portrait ? 0 : g.w0 * .02), pb = g.y0 + g.h0 + g.h0 * .015;
+  g.pb = pb;
+  Object.assign(pPeople.style, {left: pl + 'px', top: pb - ph + 'px', width: pw + 'px', height: ph + 'px', transformOrigin: `${g.cx - pl}px ${g.cy - (pb - ph)}px`});
+  G = g;
+}
+function sceneArrive(p) {
+  if (!G) return;
+  const g = G, e = easeIO(clamp(p / .84)), s = Math.pow(g.sEnd, e);
+  const fx = mx * 14, fy = my * 9;
+  gilt.style.transform = `translate(${fx}px,${fy}px) scale(${s})`;
+  const sw = Math.pow(s, EW), sp = Math.pow(s, EP);
+  pWall.style.transform = `translate(${-mx * 6}px,${-my * 4}px) scale(${sw})`;
+  const pbNow = g.cy + (g.pb - g.cy) * sp;
+  const ob = g.cy + fy + (g.y0 + g.h0 - g.cy) * s;
+  const dy = Math.max(0, Math.min(ob, g.H + 2) + g.h0 * .015 * s - pbNow);
+  pPeople.style.transform = `translate(${mx * 8}px,${dy + my * 5}px) scale(${sp})`;
+  const l = g.cx + fx - (g.cx - g.x0) * s, r = g.cx + fx + (g.x0 + g.w0 - g.cx) * s;
+  const t = g.cy + fy - (g.cy - g.y0) * s, b = g.cy + fy + (g.y0 + g.h0 - g.cy) * s;
+  pic.style.clipPath = `inset(${Math.max(0, t - 1)}px ${Math.max(0, g.W - r - 1)}px ${Math.max(0, g.H - b - 1)}px ${Math.max(0, l - 1)}px)`;
+  const out = smooth(.04, .34, p);
+  aCopy.style.opacity = 1 - out;
+  aCopy.style.transform = `translateX(${-out * 4}vw)`;
+  aCopy.style.visibility = out > .99 ? 'hidden' : '';
+  glow.style.opacity = 1 - smooth(0, .25, p);
+  const b2 = smooth(.72, .92, p);
+  beat2.style.opacity = b2; hScrim.style.opacity = b2;
+  beat2.style.transform = `translateY(${(1 - b2) * 1.5}rem)`;
+}
+if (fine && !reduce) {
+  aStage.addEventListener('pointermove', e => { tmx = (e.clientX / innerWidth) * 2 - 1; tmy = (e.clientY / innerHeight) * 2 - 1; kick(); });
+  aStage.addEventListener('pointerleave', () => { tmx = tmy = 0; kick(); });
+}
+
+/* ================= 2. NONNA'S HANDS ================= */
+const hImgs = $$('#handsStage img'), steps = $$('.step');
+function sceneHands() {
+  const vh = innerHeight;
+  let cur = 0;
+  steps.forEach((st, i) => {
+    const r = st.getBoundingClientRect();
+    if (i === 0) return;
+    const k = clamp((vh * .78 - r.top) / (vh * .42));
+    if (k > .5) cur = i;
+    const img = hImgs[i]; if (!img) return;
+    if (reduce) return;
+    img.style.clipPath = `inset(${(1 - k) * 100}% 0 0 0)`;
+    img.style.transform = `scale(${1.08 - .08 * k})`;
+  });
+  if (reduce) hImgs.forEach((im, i) => im.classList.toggle('cur', i === cur));
+}
+
+/* ================= 3. MENU ================= */
+const tabs = $$('#tabs [role=tab]');
 function showTab(t, focus) {
-  current = t;
   tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
-  $$('.dish', $('#' + t.getAttribute('aria-controls'))).forEach((d, i) => { d.style.setProperty('--i', i); d.style.animation = 'none'; void d.offsetWidth; d.style.animation = ''; });
-  placeInk(); syncShow();
   if (focus) t.focus();
 }
 tabs.forEach(t => t.addEventListener('click', () => showTab(t)));
 $('#tabs').addEventListener('keydown', e => {
   const i = tabs.indexOf(document.activeElement); if (i < 0) return;
-  const cols = getComputedStyle(tabsEl).gridTemplateColumns.split(' ').length;
-  const k = {ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols}[e.key]; if (!k) return;
-  e.preventDefault(); showTab(tabs[(i + k + tabs.length) % tabs.length], true);
+  const k = {ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i}[e.key]; if (k === undefined) return;
+  e.preventDefault(); const n = tabs[(i + k + tabs.length) % tabs.length]; showTab(n, true); n.scrollIntoView({block: 'nearest', inline: 'nearest'});
+});
+$$('[data-tab]').forEach(a => a.addEventListener('click', () => showTab($('#' + a.dataset.tab))));
+// a plate follows the pointer down the menu
+const peek = $('#peek'), peekImg = $('img', peek);
+if (fine) {
+  let px = 0, py = 0, on = false;
+  const menuEl = $('#menu');
+  menuEl.addEventListener('pointermove', e => {
+    const d = e.target.closest('.dish[data-img]');
+    if (!d) { if (on) { peek.classList.remove('on'); on = false; } return; }
+    if (peekImg.getAttribute('src') !== d.dataset.img) peekImg.src = d.dataset.img;
+    px = e.clientX + innerWidth * .11; py = e.clientY;
+    if (px + peek.offsetWidth / 2 > innerWidth - 12) px = e.clientX - innerWidth * .11;
+    peek.style.transform = `translate(${px - peek.offsetWidth / 2}px,${py - peek.offsetHeight / 2}px)`;
+    if (!on) { peek.classList.add('on'); on = true; }
+  });
+  menuEl.addEventListener('pointerleave', () => { peek.classList.remove('on'); on = false; });
+}
+const spreadImg = $('#spread img'), spread = $('#spread');
+function sceneSpread() {
+  if (reduce) return;
+  const r = spread.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  const k = clamp((innerHeight - r.top) / (innerHeight + r.height));
+  spreadImg.style.transform = `translateY(${(k - .5) * 16}%)`;
+}
+
+/* ================= 4. THE NONNA WALL: lights come on frame by frame ================= */
+const wallSec = $('.wall'), wStage = $('#wallStage'), cv = $('#wallCanvas'), ctx = cv.getContext('2d');
+const roomImg = $('#roomImg'), wQuote = $('#wallQuote'), wTitle = $('#wallTitle'), wRoom = $('#wallRoom'), wScrim = $('#wallScrim'), rScrim = $('#roomScrim');
+const wallImg = new Image(); wallImg.decoding = 'async';
+let W = null, wallReady = false, lastWallP = -1;
+const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+const dark = document.createElement('canvas'), dctx = dark.getContext('2d');
+const lit = document.createElement('canvas'), lctx = lit.getContext('2d');
+function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
+function layoutWall() {
+  if (!wallReady) return;
+  const dpr = Math.min(devicePixelRatio || 1, 1.5);
+  const w = wStage.clientWidth, h = wStage.clientHeight;
+  for (const c of [cv, mask, dark, lit]) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+  const cw = cv.width, ch = cv.height, iw = wallImg.naturalWidth, ih = wallImg.naturalHeight;
+  const sc = Math.max(cw / iw, ch / ih), dw = iw * sc, dh = ih * sc, dx = (cw - dw) / 2, dy = (ch - dh) * .4;
+  lctx.drawImage(wallImg, dx, dy, dw, dh);
+  lctx.globalCompositeOperation = 'soft-light'; lctx.fillStyle = 'rgba(255,196,120,.35)'; lctx.fillRect(0, 0, cw, ch); lctx.globalCompositeOperation = 'source-over';
+  dctx.drawImage(wallImg, dx, dy, dw, dh);
+  dctx.fillStyle = 'rgba(14,8,4,.9)'; dctx.fillRect(0, 0, cw, ch);
+  // lamps: one per frame-sized patch, lit outward from the first frame
+  const R = rng(20081), n = w < 700 ? 46 : 78, lamps = [];
+  const start = {x: .5, y: .27};
+  for (let i = 0; i < n; i++) lamps.push({x: .03 + R() * .94, y: .05 + R() * .9, j: R()});
+  lamps.forEach(l => l.d = Math.hypot((l.x - start.x) * cw, (l.y - start.y) * ch) + l.j * cw * .08);
+  lamps.sort((a, b) => a.d - b.d);
+  lamps.unshift({x: start.x, y: start.y, d: 0});
+  const rad = Math.max(cw, ch) * (w < 700 ? .2 : .12);
+  W = {cw, ch, lamps, rad};
+  lastWallP = -1; drawWall(progress(wallSec));
+}
+function drawWall(p) {
+  if (!W) return;
+  if (Math.abs(p - lastWallP) < .0005) return; lastWallP = p;
+  const {cw, ch, lamps, rad} = W, n = lamps.length;
+  mctx.globalCompositeOperation = 'source-over'; mctx.clearRect(0, 0, cw, ch);
+  lamps.forEach((l, i) => {
+    const t0 = i === 0 ? .015 : .13 + .44 * Math.pow((i - 1) / (n - 1), .62);
+    const k = smooth(t0, t0 + (i === 0 ? .08 : .05), p);
+    if (k <= 0) return;
+    const r = rad * (i === 0 ? .8 : 1) * (.55 + .45 * k), x = l.x * cw, y = l.y * ch - r * .18;
+    mctx.save(); mctx.translate(x, y); mctx.scale(1, 1.25);
+    const gr = mctx.createRadialGradient(0, -r * .15, 0, 0, 0, r);
+    gr.addColorStop(0, `rgba(0,0,0,${k})`); gr.addColorStop(.5, `rgba(0,0,0,${.78 * k})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    mctx.fillStyle = gr; mctx.beginPath(); mctx.arc(0, 0, r, 0, Math.PI * 2); mctx.fill(); mctx.restore();
+  });
+  mctx.globalCompositeOperation = 'source-in'; mctx.drawImage(lit, 0, 0);
+  ctx.globalAlpha = 1; ctx.drawImage(dark, 0, 0); ctx.drawImage(mask, 0, 0);
+  const g = smooth(.54, .68, p);
+  if (g > 0) { ctx.globalAlpha = g; ctx.drawImage(lit, 0, 0); ctx.globalAlpha = 1; }
+}
+function sceneWall(p) {
+  if (reduce) { drawWall(.7); return; }
+  drawWall(p);
+  const q = smooth(.02, .09, p) * (1 - smooth(.24, .3, p));
+  wQuote.style.opacity = q; wQuote.style.transform = `translate(-50%,calc(-50% + ${(1 - smooth(.02, .09, p)) * 1}rem))`;
+  const tIn = smooth(.6, .66, p), tOut = smooth(.74, .79, p), tt = tIn * (1 - tOut);
+  wTitle.style.opacity = tt; wScrim.style.opacity = tt;
+  wTitle.style.transform = `translate(-50%,-50%) scale(${1.04 - .04 * tIn})`;
+  const pb = easeIO(smooth(.76, .93, p));
+  cv.style.transform = `scale(${1 - .5 * pb})`; cv.style.opacity = 1 - smooth(.8, .93, p);
+  roomImg.style.opacity = smooth(.76, .86, p); roomImg.style.transform = `scale(${1.55 - .55 * pb})`;
+  const rc = smooth(.9, .97, p);
+  wRoom.style.opacity = rc; rScrim.style.opacity = rc; wRoom.style.transform = `translateY(${(1 - rc) * 1.5}rem)`;
+  wRoom.style.visibility = rc < .01 ? 'hidden' : '';
+}
+new IntersectionObserver(([e]) => {
+  if (e.isIntersecting && !wallImg.src) { wallImg.onload = () => { wallReady = true; layoutWall(); }; wallImg.src = 'assets/wall-wide.webp'; }
+}, {rootMargin: '150% 0px'}).observe(wallSec);
+
+/* ================= 5. PUT HER ON THE WALL ================= */
+const KEY = 'ritorno-nonna';
+const nForm = $('#nonnaForm'), nName = $('#nName'), nDish = $('#nDish'), nFile = $('#nFile');
+const nFrame = $('#nframe'), nPhoto = $('#nPhoto'), nMono = $('#nMono'), nPN = $('#nPlateName'), nPD = $('#nPlateDish'), nHung = $('#nHung'), nRemove = $('#nRemove'), nAlt = $('#nAlt');
+let photoData = null;
+function paintFrame(name, dish, photo) {
+  const nm = (name || '').trim(), ds = (dish || '').trim();
+  nPN.innerHTML = ''; if (nm) nPN.textContent = nm; else nPN.innerHTML = '<span class="empty">Your nonna</span>';
+  nPD.textContent = ds;
+  const base = nm.replace(/^(nonna|nona|nonno|nana|nan|grandma|granny|teta|yaya|oma|abuela|bubbie|baba)\s+/i, '');
+  nMono.textContent = (base[0] || nm[0] || 'N').toUpperCase();
+  let im = $('img', nPhoto);
+  if (photo) { if (!im) { im = new Image(); im.alt = ''; nPhoto.appendChild(im); } im.src = photo; nMono.hidden = true; }
+  else { if (im) im.remove(); nMono.hidden = false; }
+  nAlt.textContent = nm ? `A gilt frame with a brass plate reading ${nm}${ds ? ', ' + ds : ''}` : 'An empty gilt frame waiting for your nonna';
+}
+const live = () => paintFrame(nName.value, nDish.value, photoData);
+nName.addEventListener('input', live); nDish.addEventListener('input', live);
+nFile.addEventListener('change', () => {
+  const f = nFile.files && nFile.files[0]; if (!f || !f.type.startsWith('image/')) return;
+  const url = URL.createObjectURL(f), im = new Image();
+  im.onload = () => {
+    const c = document.createElement('canvas'), M = 480, k = Math.min(1, M / Math.max(im.width, im.height));
+    c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    photoData = c.toDataURL('image/jpeg', .82); URL.revokeObjectURL(url); live();
+  };
+  im.onerror = () => URL.revokeObjectURL(url);
+  im.src = url;
+});
+function setHung(n) {
+  $('#yoursGrid').classList.toggle('is-hung', !!n);
+  nRemove.hidden = !n;
+  nHung.textContent = n ? `${n.name} is on the wall. Bring her photo next time you're in and ask about the Nonna Wall.` : '';
+  syncWelcome(n); syncCarry(n);
+}
+nForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = nName.value.trim();
+  if (!name) { nName.focus(); nName.setAttribute('aria-invalid', 'true'); nHung.textContent = ''; nName.placeholder = 'Her name first'; return; }
+  nName.removeAttribute('aria-invalid');
+  const n = {name, dish: nDish.value.trim(), photo: photoData};
+  if (!store.set(KEY, n)) { n.photo = null; store.set(KEY, n); }
+  nFrame.classList.remove('swing'); void nFrame.offsetWidth; if (!reduce) nFrame.classList.add('swing');
+  setHung(n);
+});
+nRemove.addEventListener('click', () => {
+  store.del(KEY); photoData = null; nName.value = ''; nDish.value = ''; nFile.value = ''; live(); setHung(null); nName.focus();
+});
+function syncWelcome(n) {
+  const w = $('#welcome');
+  if (n && n.name) { $('span', w).textContent = `Welcome back. ${n.name} is still on the wall.`; w.hidden = false; } else w.hidden = true;
+}
+
+/* ================= 8. BOOKING REQUEST (builds an email) ================= */
+const bForm = $('#bookForm'), bParty = $('#bParty'), bDate = $('#bDate'), bTime = $('#bTime'), bName = $('#bName'), bMsg = $('#bookMsg'), bSend = $('#bSend');
+bForm.hidden = false;
+for (let i = 1; i <= 12; i++) bParty.add(new Option(String(i), i));
+bParty.add(new Option('13+', '13+')); bParty.value = 2;
+bDate.min = now.iso;
+function fillTimes() {
+  bMsg.textContent = ''; bSend.disabled = false;
+  const v = bDate.value; bTime.innerHTML = '';
+  if (!v) { bTime.add(new Option('Pick a day first', '')); return; }
+  const d = new Date(v + 'T12:00:00').getDay(), t = HOURS[d];
+  if (!t) { bTime.add(new Option('Closed', '')); bMsg.textContent = "We're closed on Mondays. Any other day works."; bSend.disabled = true; return; }
+  for (let h = t[0]; h <= t[1] - .5; h += .5) bTime.add(new Option(ampm(h), ampm(h)));
+  bTime.value = ampm(Math.max(t[0], 18)) ;
+}
+bDate.addEventListener('change', fillTimes); fillTimes();
+function syncCarry(n) {
+  const c = $('#carry');
+  c.classList.toggle('on', !!n);
+  if (!n) return;
+  $('#carryTxt').textContent = `I'd like to bring ${n.name}'s photo for the Nonna Wall.`;
+  const ph = $('#carryPh'); ph.textContent = (n.name.replace(/^\S+\s+/, '')[0] || n.name[0] || 'N').toUpperCase();
+  if (n.photo) { const im = new Image(); im.src = n.photo; im.alt = ''; ph.appendChild(im); }
+}
+bForm.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!bDate.value) { bMsg.textContent = 'Pick a day and we will check it for you.'; bDate.focus(); return; }
+  if (!bTime.value) return;
+  const day = new Date(bDate.value + 'T12:00:00').toLocaleDateString('en-CA', {weekday: 'long', month: 'long', day: 'numeric'});
+  const n = store.get(KEY), party = bParty.value === '13+' ? '13 or more' : bParty.value;
+  const lines = ['Hi Ritorno,', '', `I'd like to request a table for ${party} on ${day} at ${bTime.value}.`];
+  if (bName.value.trim()) lines.push(`Name: ${bName.value.trim()}`);
+  if (n && $('#carryOn').checked) lines.push('', `I'd also like to bring a photo of ${n.name} for the Nonna Wall.`);
+  lines.push('', 'Thank you!');
+  const a = document.createElement('a');
+  a.href = `mailto:reservations@ritorno.ca?subject=${encodeURIComponent(`Table for ${party}, ${day}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  a.hidden = true; document.body.appendChild(a); a.click(); a.remove();
+  bMsg.textContent = 'Your email app should open with the request. We reply to confirm.';
 });
 
-/* ================= MENU PHOTOS =================
-   Pointing at a dish puts it in the large frame; a tap opens the photo full size. */
-const body = $('#menuBody'), showImg = $('#showImg'), showName = $('#showName'), showPrice = $('#showPrice');
-const lb = $('#lightbox');
-const info = li => ({ img: li.dataset.img, alt: li.dataset.alt, name: $('h3', li).textContent, price: $('b', li).textContent, desc: $('p', li).textContent });
-function feature(li) {
-  if (!li || !li.dataset.img) return;
-  $$('.dish.on').forEach(d => d.classList.remove('on')); li.classList.add('on');
-  const d = info(li);
-  if (showImg.getAttribute('src') !== d.img) { showImg.src = d.img; showImg.classList.remove('swap'); void showImg.offsetWidth; showImg.classList.add('swap'); }
-  showImg.alt = d.alt; showName.textContent = d.name; showPrice.textContent = d.price;
-}
-function syncShow() {
-  const panel = $('.panel:not([hidden])');
-  const first = $('.dish[data-img]', panel);
-  body.classList.toggle('wide', !first);
-  feature(first);
-}
-body.addEventListener('pointerover', e => feature(e.target.closest('.dish[data-img]')));
-body.addEventListener('focusin', e => feature(e.target.closest('.dish[data-img]')));
-body.addEventListener('click', e => {
-  const b = e.target.closest('.thumb'); if (!b) return;
-  const d = info(b.closest('.dish'));
-  $('#lbImg').src = d.img; $('#lbImg').alt = d.alt; $('#lbName').textContent = d.name; $('#lbPrice').textContent = d.price; $('#lbDesc').textContent = d.desc;
-  lb.showModal();
-});
-$('#lbClose').addEventListener('click', () => lb.close());
-lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-syncShow();
+// restore a nonna hung on an earlier visit: ritorno, the return
+const saved = store.get(KEY);
+if (saved && saved.name) { nName.value = saved.name; nDish.value = saved.dish || ''; photoData = saved.photo || null; live(); setHung(saved); }
 
-/* ================= VOICES: real guest reviews, first names only ================= */
-const QUOTES = [
-  ['Kim H.', "It's nice to see a neighbourhood family owned business thriving.", ''],
-  ['Sadiya', "The food is delicious, fresh, generous portions and fairly priced. The owner came to talk to us.", ''],
-  ['Jessica', "From start to finish, I had a wonderful experience interacting with the Ritorno team, especially Julee.", "after her son's baptism here"],
-  ['Ryan', "Gem of an Italian restaurant near the heart of Trafalgar Dundas in Oakville, where if you blink you'll miss it going eastbound on Dundas.", ''],
-];
-const who = $('#who'), quote = $('#quote');
-const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-who.innerHTML = QUOTES.map(([n], i) => `<button role="tab" aria-selected="${i === 0}" data-q="${i}">${esc(n)}</button>`).join('');
-let qi = 0, qTimer = 0;
-function showQuote(i) {
-  qi = i; const [n, q, role] = QUOTES[i];
-  quote.innerHTML = `<p>“${esc(q)}”</p><cite><b>${esc(n)}</b>${role ? ', ' + esc(role) : ''}</cite>`;
-  $$('button', who).forEach((b, k) => b.setAttribute('aria-selected', k === i));
+/* ================= 6. THE ROOM DRIFTS PAST ================= */
+const drift = $('#drift'), rows = $$('.row', drift);
+function sceneDrift() {
+  if (reduce) return;
+  const r = drift.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  const k = clamp((innerHeight - r.top) / (innerHeight + r.height));
+  rows.forEach(row => {
+    const span = Math.max(0, row.scrollWidth - drift.clientWidth);
+    const dir = +row.dataset.dir, x = dir > 0 ? -span * k : -span * (1 - k);
+    row.style.transform = `translate3d(${x}px,0,0)`;
+  });
 }
-const auto = () => { clearInterval(qTimer); if (!reduce) qTimer = setInterval(() => showQuote((qi + 1) % QUOTES.length), 8000); };
-who.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { showQuote(+b.dataset.q); auto(); } });
-$('.voices').addEventListener('pointerenter', () => clearInterval(qTimer));
-$('.voices').addEventListener('pointerleave', auto);
-$('.voices').addEventListener('focusin', () => clearInterval(qTimer));
-showQuote(0); auto();
+
+/* ================= THE LOOP ================= */
+function progress(sec) { const r = sec.getBoundingClientRect(); const travel = r.height - innerHeight; return travel > 0 ? clamp(-r.top / travel) : 0; }
+let ticking = false;
+function update() {
+  ticking = false;
+  mx += (tmx - mx) * .12; my += (tmy - my) * .12;
+  navState();
+  if (!reduce) sceneArrive(progress(arrive));
+  sceneHands(); sceneSpread(); sceneDrift();
+  const wr = wallSec.getBoundingClientRect();
+  if (wr.bottom > -50 && wr.top < innerHeight + 50) sceneWall(progress(wallSec));
+  if (Math.abs(tmx - mx) > .002 || Math.abs(tmy - my) > .002) kick();
+}
+function kick() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+addEventListener('scroll', kick, {passive: true});
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { layoutArrive(); layoutWall(); kick(); }, 80); });
+if (!reduce) layoutArrive();
+const ppl = pPeople; if (!ppl.complete) ppl.addEventListener('load', () => { layoutArrive(); kick(); });
+document.fonts && document.fonts.ready.then(() => { if (!reduce) layoutArrive(); kick(); });
+update();
+
+/* ================= small reveals ================= */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+$$('.rv').forEach(el => io.observe(el));
+})();
 </script>
 </body>
 </html>
