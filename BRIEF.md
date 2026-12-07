@@ -118,3 +118,13 @@ booking request: "I'd like to bring Nonna ___'s photo for the wall."
 - Colours sampled from their photos: plaster `#f3ead9`, espresso ink `#2a1a12`, the red
   of the painted "Nonna Wall" script `#a32d1c` (light grounds) / `#ef7d62` (dark grounds),
   walnut evening `#1c120c`. Gilt lives only in photographs and the one frame.
+
+## Revision, 7 December 2026
+
+Owner feedback: the "Nonna's hands" section before the menu had too little content to
+justify itself, the "Put her on the wall" section likewise, and a lot of the copy read as
+corny or AI-written. Both sections are gone (and with them the signature move, the
+return-visit greeting and the nonna line in the booking email). Copy now sticks to
+their own words and plain facts: roles instead of quips under the staff names, plain
+photo captions, Julia's own Nonna Wall paragraph over the room, "Visit" for the close.
+Page order is now: arrival, menu, the Nonna Wall (still the peak), family, parties, visit.

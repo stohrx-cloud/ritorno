@@ -153,8 +153,6 @@ em{font-style:italic}
 .arrive h1 em{font-weight:600}
 .arrive-copy p{margin-top:1.6rem;font-size:clamp(1.05rem,1.25vw,1.5rem);color:var(--ink-2);max-width:31ch}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.6rem;margin-top:2rem}
-.welcome{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.4rem!important;font-family:var(--display);font-style:italic;font-weight:600;color:var(--red)!important;max-width:30ch!important}
-.welcome i{font-size:1.2rem;font-style:normal}
 .beat2{position:absolute;z-index:4;left:var(--gut);bottom:7svh;max-width:min(34rem,86vw);color:#fbf3e4;opacity:0;will-change:opacity,transform}
 .beat2 p{font-size:clamp(1.1rem,1.45vw,1.75rem);line-height:1.4}
 .beat2 .cap{font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(1.5rem,2.3vw,3rem);line-height:1.08;margin-bottom:.8rem}
@@ -166,42 +164,11 @@ em{font-style:italic}
   .arrive h1{font-size:clamp(2.1rem,10.2vw,3.2rem);max-width:12ch}
   .arrive-copy p{margin-top:.8rem;font-size:1rem;max-width:34ch}
   .cta{margin-top:1rem;gap:.6rem 1.2rem}
-  .welcome{margin-top:.6rem!important}
   .pic-people{left:calc(var(--fx) + var(--fw) * .06);width:calc(var(--fw) * .88);top:calc(var(--fy) + var(--fh) - var(--bw) - var(--fw) * .88 * 1.2175)}
   .beat2{bottom:5svh;right:var(--gut)}
   .scrim-corner{height:62%;background:linear-gradient(0deg,rgba(28,16,9,.9) 0%,rgba(28,16,9,.66) 42%,rgba(28,16,9,0) 100%)}
 }
 @media (max-width:360px),(max-height:640px) and (max-width:760px){.arrive-copy p{display:none}}
-
-/* =========================================================
-   2. NONNA'S HANDS. A photo held beside you; each step wipes in the next one,
-   black and white turning to colour.
-   ========================================================= */
-.hands{padding-block:var(--sec)}
-.hands-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 5vw;align-items:start}
-.hands-stage{position:sticky;top:calc(var(--nav-h) + 4svh);height:calc(100svh - var(--nav-h) - 8svh);overflow:hidden;background:#120b07;box-shadow:0 2.4rem 3.2rem -2rem rgba(0,0,0,.7)}
-.hands-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);will-change:clip-path,transform}
-.hands-stage img:first-child{clip-path:none}
-.hands-stage img:nth-child(3){object-position:50% 40%}
-.hands-copy{padding-top:12svh}
-.hands-copy h2{max-width:10ch}
-.hands-copy > p{margin-top:1.4rem;color:var(--ink-2);font-size:1.15rem;max-width:30ch}
-.step{min-height:62svh;display:flex;flex-direction:column;justify-content:center;padding-block:4svh}
-.step:last-child{min-height:72svh}
-.step h3{font-size:clamp(1.9rem,2.8vw,4rem);font-weight:700}
-.step p{margin-top:.9rem;color:var(--ink-2);font-size:1.1rem;max-width:30ch}
-.sauces{list-style:none;margin-top:1.4rem;display:grid;gap:.15rem;max-width:22rem}
-.sauces li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:600;font-size:1.25rem}
-.sauces b{font-weight:700}
-.step .link{margin-top:1.6rem;align-self:flex-start}
-@media (max-width:860px){
-  .hands{padding-top:0}
-  .hands-grid{grid-template-columns:minmax(0,1fr)}
-  .hands-stage{top:var(--nav-h);height:46svh;margin-inline:calc(-1 * var(--gut));z-index:2}
-  .hands-copy{padding-top:3rem}
-  .step{min-height:56svh;justify-content:flex-start;padding-top:2.5rem}
-  .step:last-child{min-height:auto;padding-bottom:2rem}
-}
 
 /* =========================================================
    3. THE MENU. Read flat, like the printed card. Nothing here is driven by scroll.
@@ -274,50 +241,8 @@ em{font-style:italic}
 .wall-title p{margin:1.6rem auto 0;font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(1.2rem,1.9vw,2.5rem);line-height:1.2;max-width:30ch;color:#f6e7cf}
 .wall-room{left:var(--gut);bottom:7svh;max-width:min(36rem,86vw);color:var(--cream)}
 .wall-room p{font-size:clamp(1.1rem,1.4vw,1.7rem);line-height:1.45}
-.wall-room .link{margin-top:1.2rem;color:var(--cream)}
+.wall-room .by{margin-top:.8rem;font-weight:600;font-size:1rem;color:var(--cream-2)}
 .scrim-room{position:absolute;z-index:2;left:0;bottom:0;width:100%;height:65%;opacity:0;pointer-events:none;background:linear-gradient(0deg,rgba(15,9,5,.9) 0%,rgba(15,9,5,.62) 45%,rgba(15,9,5,0) 100%)}
-
-/* =========================================================
-   5. PUT HER ON THE WALL (signature). Kept in this browser only.
-   ========================================================= */
-.yours{position:relative;padding-block:var(--sec);overflow:hidden}
-.yours::before{content:"";position:absolute;inset:0;background:url("assets/wall-wide.webp") 50% 40%/cover;opacity:.16;filter:sepia(.4);
-  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 62%);mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 62%)}
-.yours-grid{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem 7vw;align-items:center}
-.hanger{position:relative;justify-self:center;width:min(25rem,70vw);padding-top:2.6rem}
-.nail{position:absolute;left:50%;top:0;width:.7rem;height:.7rem;margin-left:-.35rem;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d8c3a0,#6b5534 70%);box-shadow:0 .15rem .3rem rgba(0,0,0,.6)}
-.wire{position:absolute;left:50%;top:.35rem;width:46%;height:2.4rem;transform:translateX(-50%);pointer-events:none}
-.nframe{position:relative;transform-origin:50% -2.2rem;--bw:min(2.1rem,6vw);border:var(--bw) solid #8a6a35;border-image:url("assets/frame-gilt.jpg") 146 150 151 150 / var(--bw) round;
-  box-shadow:0 2.2rem 2.6rem -1.4rem rgba(0,0,0,.8),0 .4rem .8rem -.3rem rgba(0,0,0,.5);background:#e9dcc3}
-.nframe.swing{animation:swing 1.6s var(--ease) both}
-@keyframes swing{0%{transform:rotate(-9deg) translateY(-1.4rem)}22%{transform:rotate(6deg)}44%{transform:rotate(-3.2deg)}64%{transform:rotate(1.6deg)}82%{transform:rotate(-.6deg)}100%{transform:none}}
-.mat{padding:9%;background:#efe4cf}
-.photo{position:relative;aspect-ratio:4/5;overflow:hidden;background:linear-gradient(160deg,#d9c3a0,#b89a74);display:grid;place-items:center}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.35) contrast(1.03) saturate(.9)}
-.monogram{font-family:var(--display);font-weight:800;font-size:clamp(6rem,14vw,10rem);line-height:1;color:rgba(70,44,26,.55)}
-.plate{margin:1.1rem auto 0;width:78%;padding:.55rem .8rem .6rem;text-align:center;border-radius:.15rem;color:#3a2814;
-  background:linear-gradient(180deg,#e3c98c 0%,#c9a659 48%,#b48f45 52%,#d6b874 100%);box-shadow:inset 0 1px 0 rgba(255,245,215,.6),0 .35rem .6rem -.2rem rgba(0,0,0,.55)}
-.plate b{display:block;font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.15;overflow-wrap:anywhere}
-.plate span{display:block;font-style:italic;font-size:.88rem;margin-top:.1rem;overflow-wrap:anywhere}
-.plate .empty{font-style:italic;font-weight:500;opacity:.7}
-.yours h2{max-width:11ch}
-.yours .julia{margin-top:1.4rem;font-size:1.15rem;color:var(--ink-2);max-width:44ch}
-.yours .julia cite{font-style:normal;font-weight:600;color:var(--ink)}
-.nonna-form{margin-top:2rem;display:grid;gap:1.1rem;max-width:30rem}
-.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.35rem}
-.field input[type=text],.field select,.field input[type=date]{width:100%;min-height:3rem;padding:.6rem .9rem;border-radius:.4rem;border:1px solid rgba(243,230,208,.28);background:rgba(243,230,208,.06);color:var(--ink);caret-color:var(--red)}
-.field input::placeholder{color:rgba(205,183,156,.62)}
-.field input:focus-visible,.field select:focus-visible{outline:2px solid var(--red);outline-offset:1px}
-.file{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
-.file input{position:absolute;opacity:0;width:1px;height:1px}
-.file label{display:inline-flex;align-items:center;gap:.55rem;min-height:2.8rem;padding:.4rem 1rem;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(243,230,208,.35);cursor:pointer;font-weight:600;margin:0}
-.file input:focus-visible + label{outline:2px solid var(--red);outline-offset:2px}
-.file small,.form-note{color:var(--ink-2);font-size:.88rem}
-.form-row{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;margin-top:.4rem}
-.hung{display:none;font-family:var(--display);font-style:italic;font-weight:600;font-size:1.3rem;line-height:1.3;color:var(--red);max-width:34ch}
-.is-hung .hung{display:block}
-.plain{font-weight:600;text-decoration:underline;text-underline-offset:.25em;color:var(--ink-2)}
-@media (max-width:860px){.yours-grid{grid-template-columns:minmax(0,1fr)}.yours::before{-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 55%);mask-image:linear-gradient(180deg,#000 0%,transparent 55%)}.hanger{width:min(19rem,72vw)}}
 
 /* =========================================================
    6. THE FAMILY. Warm light again.
@@ -408,15 +333,12 @@ em{font-style:italic}
 .book-call{display:flex;flex-wrap:wrap;gap:.9rem 1.4rem;align-items:center;margin-top:1.6rem;padding-bottom:1.6rem;border-bottom:1px solid var(--line)}
 .book-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.6rem}
 .book-form .wide{grid-column:1/-1}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.35rem}
+.field input[type=text],.field select,.field input[type=date]{width:100%;min-height:3rem;padding:.6rem .9rem;border-radius:.4rem;border:1px solid rgba(243,230,208,.28);background:rgba(243,230,208,.06);color:var(--ink);caret-color:var(--red)}
+.field input::placeholder{color:rgba(205,183,156,.62)}
+.field input:focus-visible,.field select:focus-visible{outline:2px solid var(--red);outline-offset:1px}
 .book-form .field select,.book-form .field input{color-scheme:dark}
 .book-msg{grid-column:1/-1;min-height:1.4rem;color:var(--red);font-weight:600;font-size:.95rem}
-.carry{grid-column:1/-1;display:none;align-items:center;gap:1rem;padding:.8rem;border-radius:.4rem;background:rgba(243,230,208,.05)}
-.carry.on{display:flex}
-.carry .mini{flex:none;width:3.6rem;border:.45rem solid #8a6a35;border-image:url("assets/frame-gilt.jpg") 146 150 151 150 / .45rem round;background:#efe4cf}
-.carry .mini div{aspect-ratio:4/5;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.4rem;color:rgba(70,44,26,.6);background:linear-gradient(160deg,#d9c3a0,#b89a74);overflow:hidden;position:relative}
-.carry .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.35)}
-.carry label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer;font-size:.98rem}
-.carry input{margin-top:.25rem;accent-color:var(--red-n);width:1.05rem;height:1.05rem}
 .map{margin-top:clamp(3.5rem,6vw,7rem);position:relative}
 .map iframe{display:block;border:0;width:100%;height:clamp(20rem,36vw,40rem);filter:invert(.9) hue-rotate(180deg) sepia(.35) saturate(.75) contrast(.92);background:#2a1b13}
 .foot{padding:clamp(3rem,5vw,6rem) 0 2.5rem}
@@ -453,8 +375,6 @@ em{font-style:italic}
   .room-img{position:relative;opacity:1;height:auto;aspect-ratio:3/2;transform:none}
   .wall-room{position:relative;opacity:1;left:auto;bottom:auto;max-width:none;padding:2rem var(--gut) 3rem}
   .scrim-room{display:none}
-  .hands-stage img{clip-path:none!important;transform:none!important;opacity:0}
-  .hands-stage img.cur{opacity:1}
 }
 </style>
 </head>
@@ -514,50 +434,16 @@ em{font-style:italic}
         <a class="btn" href="tel:+19052575881">Book a table <span class="ic"><i class="ph ph-phone"></i></span></a>
         <a class="link" href="#menu">See the menu <i class="ph ph-arrow-right"></i></a>
       </div>
-      <p class="welcome" id="welcome" hidden><i class="ph ph-picture-frame" aria-hidden="true"></i><span></span></p>
     </div>
     <div class="pic" id="pic">
       <img class="pic-wall" id="picWall" src="assets/hero-wall.webp" width="2200" height="1650" alt="" fetchpriority="high">
       <img class="pic-people" id="picPeople" src="assets/hero-people.webp" width="1232" height="1500" alt="Julia Hanna, laughing, with her hands on her mother's shoulders in front of the Nonna Wall" fetchpriority="high">
       <div class="scrim-corner" id="heroScrim" aria-hidden="true"></div>
       <div class="beat2" id="beat2">
-        <p class="cap">Julia Hanna and her mother, under the Nonna Wall.</p>
-        <p>Thirty years in Oakville restaurants. Ritorno opened in 2008, with Nonna's gnocchi on the menu.</p>
+        <p class="cap">Julia Hanna and her mother at the Nonna Wall.</p>
       </div>
     </div>
     <div class="gilt" id="gilt" aria-hidden="true"></div>
-  </div>
-</section>
-
-<!-- ================= 2. NONNA'S HANDS ================= -->
-<section class="hands night" id="kitchen" aria-labelledby="hands-h" data-ground="night">
-  <div class="wrap hands-grid">
-    <div class="hands-stage" id="handsStage">
-      <img class="cur" src="assets/hands-1.webp" width="1600" height="1067" loading="lazy" alt="Julia's mother flouring a mound of gnocchi dough at the kitchen board, in black and white">
-      <img src="assets/hands-2.webp" width="1600" height="1067" loading="lazy" alt="Ropes of dough cut into gnocchi on a floured board, in black and white">
-      <img src="assets/hands-3.webp" width="1600" height="1067" loading="lazy" alt="A knife cutting gnocchi one at a time onto a wooden board">
-      <img src="assets/hands-4.webp" width="1600" height="1067" loading="lazy" alt="Her hands sliding fresh gnocchi off the board onto a round wooden tray">
-      <img src="assets/hands-5.webp" width="1600" height="1094" loading="lazy" alt="Gnocchi bolognese in a white bowl, surrounded by tomatoes on the vine, basil and grana padano">
-    </div>
-    <div class="hands-copy">
-      <h2 id="hands-h" class="rv">Our secret ingredient?</h2>
-      <p class="rv">Nonna's hands, and 40 years of gnocchi wisdom.</p>
-      <article class="step" data-step="1"><h3>The dough.</h3><p>Julia's mother at the board, flour up to the wrists.</p></article>
-      <article class="step" data-step="2"><h3>The cut.</h3><p>Rolled into ropes and cut one piece at a time.</p></article>
-      <article class="step" data-step="3"><h3>By hand.</h3><p>The way she has made them for forty years.</p></article>
-      <article class="step" data-step="4"><h3>From scratch.</h3><p>Like everything else on the menu.</p></article>
-      <article class="step" data-step="5">
-        <h3>Then, five sauces.</h3>
-        <ul class="sauces">
-          <li>Pomodoro <b class="num">22</b></li>
-          <li>Rosé <b class="num">24</b></li>
-          <li>Bolognese <b class="num">25</b></li>
-          <li>Pesto <b class="num">25</b></li>
-          <li>Gorgonzola <b class="num">26</b></li>
-        </ul>
-        <a class="link" href="#menu" data-tab="t-gnocchi">The whole menu <i class="ph ph-arrow-right"></i></a>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -567,7 +453,7 @@ em{font-style:italic}
   <div class="wrap">
     <div class="menu-head">
       <h2 id="menu-h">The menu</h2>
-      <p class="rv">Traditional Italian, made from scratch. Fresh, quality ingredients presented in their truest forms, and meant to be shared.</p>
+      <p class="rv">Traditional Italian, made from scratch. Fresh, quality ingredients presented in their truest forms.</p>
     </div>
     <div class="house rv">
       <span><i class="ph ph-shield-check"></i>Ritorno is a nut-free restaurant</span>
@@ -718,41 +604,8 @@ em{font-style:italic}
       <p>Honouring the years of loving sacrifice these women have made for their family and friends.</p>
     </div>
     <div class="wall-room" id="wallRoom">
-      <p>Mothers and grandmothers, rail to ceiling, above every table in the room. Every frame is somebody's family.</p>
-      <a class="link" href="#your-nonna">Put yours on the wall <i class="ph ph-arrow-down"></i></a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 5. PUT HER ON THE WALL ================= -->
-<section class="yours night" id="your-nonna" aria-labelledby="yours-h" data-ground="night">
-  <div class="wrap yours-grid" id="yoursGrid">
-    <div class="hanger">
-      <span class="nail" aria-hidden="true"></span>
-      <svg class="wire" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 40 L50 2 L98 40" fill="none" stroke="#7b6544" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
-      <figure class="nframe" id="nframe" aria-live="polite">
-        <div class="mat"><div class="photo" id="nPhoto"><span class="monogram" id="nMono" aria-hidden="true">N</span></div></div>
-        <figcaption class="vh" id="nAlt">An empty gilt frame waiting for your nonna</figcaption>
-      </figure>
-      <div class="plate" aria-hidden="true"><b id="nPlateName"><span class="empty">Your nonna</span></b><span id="nPlateDish"></span></div>
-    </div>
-    <div>
-      <h2 id="yours-h" class="rv">Put her on the wall.</h2>
-      <p class="julia rv">"The Nonna wall is a small way to honour the women in our lives, our mothers and grandmothers, who fed us and nurtured us, putting their own wants and needs aside." <cite>Julia Hanna</cite></p>
-      <form class="nonna-form" id="nonnaForm" novalidate>
-        <div class="field"><label for="nName">What you called her</label><input type="text" id="nName" maxlength="32" autocomplete="off" placeholder="Nonna Maria"></div>
-        <div class="field"><label for="nDish">What she made best <span style="font-weight:400;color:var(--ink-2)">(optional)</span></label><input type="text" id="nDish" maxlength="40" autocomplete="off" placeholder="Sunday sauce"></div>
-        <div class="field file">
-          <input type="file" id="nFile" accept="image/*">
-          <label for="nFile"><i class="ph ph-image"></i>Add her photo</label>
-          <small>Optional. It stays on this device; nothing is uploaded.</small>
-        </div>
-        <div class="form-row">
-          <button class="btn" type="submit" id="nHang">Hang her on the wall <span class="ic"><i class="ph ph-picture-frame"></i></span></button>
-          <button class="plain" type="button" id="nRemove" hidden>Take her down</button>
-        </div>
-        <p class="hung" id="nHung" role="status"></p>
-      </form>
+      <p>"The Nonna wall is a small way to honour the women in our lives, our mothers and grandmothers, who fed us and nurtured us, putting their own wants and needs aside."</p>
+      <p class="by">Julia Hanna</p>
     </div>
   </div>
 </section>
@@ -768,28 +621,28 @@ em{font-style:italic}
       <div class="fam-copy rv">
         <h2 id="fam-h">A return to the table, in the Italian way.</h2>
         <p>That is how Julia Hanna describes Ritorno. She grew up in an Italian home where everyone was welcome at the table, opened her first restaurant, Café Galleria in Downtown Oakville, at 26, and has spent thirty years in Oakville restaurants since. The Café Galleria Bruschetta is still on the menu.</p>
-        <p>Ritorno opened at Trafalgar and Dundas in 2008. Everything is made from scratch, the kitchen is nut-free, and the food comes out to share.</p>
+        <p>Ritorno opened at Trafalgar and Dundas in 2008. Everything is made from scratch, and the kitchen is nut-free.</p>
         <p class="pull">"The Italians have a gift for life."</p>
       </div>
     </div>
     <dl class="people rv">
-      <div><dt>Julia Hanna</dt><dd>Owner. Usually somewhere between the kitchen and your table.</dd></div>
-      <div><dt>Simon Tong</dt><dd>Chef. His burrata, with tomato and onion jam, opens the menu.</dd></div>
-      <div><dt>Julee</dt><dd>Manager. Runs the room and plans the parties.</dd></div>
-      <div><dt>Dave</dt><dd>Behind the bar, and named in more than one review.</dd></div>
+      <div><dt>Julia Hanna</dt><dd>Owner</dd></div>
+      <div><dt>Simon Tong</dt><dd>Chef</dd></div>
+      <div><dt>Julee</dt><dd>Manager and private events</dd></div>
+      <div><dt>Dave</dt><dd>Bar</dd></div>
     </dl>
     <p class="awards rv"><i class="ph ph-medal"></i>Oakville Beaver Readers' Choice: Diamond, Platinum and Gold, 2022. Julia was the paper's Restaurateur of the Year in 2010.</p>
 
     <div class="voices" aria-label="What guests say on Google">
       <figure class="rv"><blockquote>"Sometimes, people's welcoming behaviour can make people come back and I'm definitely going back."</blockquote><figcaption><b>Sadiya</b>, on Google</figcaption></figure>
       <figure class="rv"><blockquote>"It's nice to see a neighbourhood family owned business thriving."</blockquote><figcaption><b>Kim H.</b>, on Google</figcaption></figure>
-      <figure class="rv"><blockquote>"From start to finish, I had a wonderful experience interacting with the Ritorno team, especially Julee."</blockquote><figcaption><b>Jessica</b>, after her son's baptism here</figcaption></figure>
-      <figure class="rv"><blockquote>"If you blink you'll miss it going eastbound on Dundas."</blockquote><figcaption><b>Ryan</b>, who found it anyway</figcaption></figure>
+      <figure class="rv"><blockquote>"From start to finish, I had a wonderful experience interacting with the Ritorno team, especially Julee."</blockquote><figcaption><b>Jessica</b>, on Google</figcaption></figure>
+      <figure class="rv"><blockquote>"Gem of an Italian restaurant near the heart of Trafalgar Dundas in Oakville."</blockquote><figcaption><b>Ryan</b>, on Google</figcaption></figure>
     </div>
   </div>
   <div class="drift" id="drift" aria-label="The room and the food">
     <ul class="row" data-dir="1">
-      <li><figure><img src="assets/dining.webp" width="1400" height="932" loading="lazy" alt="The dining room with ladder-back chairs, wine glasses and jam-jar flowers on every table"><figcaption>The dining room, before the doors open</figcaption></figure></li>
+      <li><figure><img src="assets/dining.webp" width="1400" height="932" loading="lazy" alt="The dining room with ladder-back chairs, wine glasses and jam-jar flowers on every table"><figcaption>The dining room</figcaption></figure></li>
       <li><figure><img src="assets/menu/margherita.jpg" style="--ar:1/1" width="640" height="640" loading="lazy" alt="Margherita pizza with basil"><figcaption>Margherita, "00" flour, 10 inches</figcaption></figure></li>
       <li><figure><img src="assets/julee.jpg" style="--ar:3/4" width="800" height="1067" loading="lazy" alt="Julee, Ritorno's manager, smiling in the dining room"><figcaption>Julee, our manager</figcaption></figure></li>
       <li><figure><img src="assets/calamari.webp" width="1200" height="799" loading="lazy" alt="Calamari fritti with aioli on a table set for a party"><figcaption>Calamari fritti</figcaption></figure></li>
@@ -799,7 +652,7 @@ em{font-style:italic}
     <ul class="row" data-dir="-1">
       <li><figure><img src="assets/nonna-pizza.jpg" style="--ar:3/4" width="900" height="1200" loading="lazy" alt="Nonna cutting a tray of holiday pizza on a wooden board"><figcaption>No holiday goes by without pizza</figcaption></figure></li>
       <li><figure><img src="assets/table.webp" width="1200" height="799" loading="lazy" alt="A walnut table with a burlap runner, jam-jar flowers and a printed menu at each place"><figcaption>Set for a private party</figcaption></figure></li>
-      <li><figure><img src="assets/guests.webp" width="1500" height="1000" loading="lazy" alt="Guests pointing out a photograph on the Nonna Wall"><figcaption>Finding her on the wall</figcaption></figure></li>
+      <li><figure><img src="assets/guests.webp" width="1500" height="1000" loading="lazy" alt="Guests pointing out a photograph on the Nonna Wall"><figcaption>The Nonna Wall</figcaption></figure></li>
       <li><figure><img src="assets/penne-limone.jpg" style="--ar:3/4" width="800" height="1067" loading="lazy" alt="Ritorno's cook at a set table with a bowl of Penne Limone Primavera"><figcaption>Penne Limone Primavera</figcaption></figure></li>
       <li><figure><img src="assets/caprese.jpg" width="1000" height="667" loading="lazy" alt="Caprese with fior di latte, tomato, basil and balsamic on a walnut table"><figcaption>Caprese</figcaption></figure></li>
       <li><figure><img src="assets/focaccia.jpg" width="900" height="599" loading="lazy" alt="Bruschetta on focaccia at a table set with lace and burlap"><figcaption>Café Galleria Bruschetta</figcaption></figure></li>
@@ -813,10 +666,10 @@ em{font-style:italic}
     <figure class="party-ph rv"><img src="assets/dessert.webp" width="1200" height="798" loading="lazy" alt="A dessert table at a private party by the window: a tiered cake, cookies, flowers and cannoli"></figure>
     <div class="party rv">
       <h2 id="party-h">Book the whole room.</h2>
-      <p>Baptisms, showers, birthdays and work dinners. Weekend daytime parties run from 12pm to 4pm, with set menus that start family style. Julee will help you pick the menu and the timing.</p>
+      <p>Baptisms, showers, birthdays and work dinners. Weekend daytime parties run from 12pm to 4pm, with four set menus to choose from. Julee will help you plan it.</p>
       <div class="facts">
         <div><b class="num">70</b><span>guests, at most</span></div>
-        <div><b class="num">$50</b><span>a person, set menus from (to $65)</span></div>
+        <div><b class="num">$50</b><span>to $65 a person, set menus</span></div>
         <div><b class="num">25</b><span>guests minimum for a weekend daytime buyout</span></div>
         <div><b class="num">10</b><span>days ahead, menu choice due</span></div>
       </div>
@@ -844,8 +697,7 @@ em{font-style:italic}
 <section class="door night" id="visit" aria-labelledby="door-h" data-ground="night">
   <div class="wrap">
     <div class="door-head">
-      <h2 id="door-h" class="rv">Come back soon.</h2>
-      <p class="rv"><em>Ritorno</em>: the return.</p>
+      <h2 id="door-h" class="rv">Visit</h2>
     </div>
     <div class="d-grid">
       <div>
@@ -871,7 +723,7 @@ em{font-style:italic}
       </div>
       <div class="book">
         <h3>Book a table</h3>
-        <p>The quickest way is a call. If it's after hours, send us the details and we'll reply to confirm.</p>
+        <p>Call us, or email the details and we'll confirm.</p>
         <div class="book-call">
           <a class="btn" href="tel:+19052575881">Book a table <span class="ic"><i class="ph ph-phone"></i></span></a>
           <span class="num">905-257-5881</span>
@@ -881,10 +733,6 @@ em{font-style:italic}
           <div class="field"><label for="bDate">Day</label><input type="date" id="bDate" required></div>
           <div class="field t"><label for="bTime">Time</label><select id="bTime"></select></div>
           <div class="field wide"><label for="bName">Your name</label><input type="text" id="bName" autocomplete="name" maxlength="60" placeholder="First and last name"></div>
-          <div class="carry" id="carry">
-            <div class="mini" aria-hidden="true"><div id="carryPh">N</div></div>
-            <label><input type="checkbox" id="carryOn" checked><span id="carryTxt"></span></label>
-          </div>
           <p class="book-msg" id="bookMsg" role="status"></p>
           <div class="wide"><button class="btn ghost" type="submit" id="bSend">Email the request <span class="ic"><i class="ph ph-envelope-simple"></i></span></button></div>
         </form>
@@ -942,11 +790,6 @@ const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t *
 const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-const store = {
-  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
-  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
-};
 
 /* ================= HEADER ================= */
 const nav = $('#nav');
@@ -1047,24 +890,6 @@ function sceneArrive(p) {
 if (fine && !reduce) {
   aStage.addEventListener('pointermove', e => { tmx = (e.clientX / innerWidth) * 2 - 1; tmy = (e.clientY / innerHeight) * 2 - 1; kick(); });
   aStage.addEventListener('pointerleave', () => { tmx = tmy = 0; kick(); });
-}
-
-/* ================= 2. NONNA'S HANDS ================= */
-const hImgs = $$('#handsStage img'), steps = $$('.step');
-function sceneHands() {
-  const vh = innerHeight;
-  let cur = 0;
-  steps.forEach((st, i) => {
-    const r = st.getBoundingClientRect();
-    if (i === 0) return;
-    const k = clamp((vh * .78 - r.top) / (vh * .42));
-    if (k > .5) cur = i;
-    const img = hImgs[i]; if (!img) return;
-    if (reduce) return;
-    img.style.clipPath = `inset(${(1 - k) * 100}% 0 0 0)`;
-    img.style.transform = `scale(${1.08 - .08 * k})`;
-  });
-  if (reduce) hImgs.forEach((im, i) => im.classList.toggle('cur', i === cur));
 }
 
 /* ================= 3. MENU ================= */
@@ -1174,60 +999,6 @@ new IntersectionObserver(([e]) => {
   if (e.isIntersecting && !wallImg.src) { wallImg.onload = () => { wallReady = true; layoutWall(); }; wallImg.src = 'assets/wall-wide.webp'; }
 }, {rootMargin: '150% 0px'}).observe(wallSec);
 
-/* ================= 5. PUT HER ON THE WALL ================= */
-const KEY = 'ritorno-nonna';
-const nForm = $('#nonnaForm'), nName = $('#nName'), nDish = $('#nDish'), nFile = $('#nFile');
-const nFrame = $('#nframe'), nPhoto = $('#nPhoto'), nMono = $('#nMono'), nPN = $('#nPlateName'), nPD = $('#nPlateDish'), nHung = $('#nHung'), nRemove = $('#nRemove'), nAlt = $('#nAlt');
-let photoData = null;
-function paintFrame(name, dish, photo) {
-  const nm = (name || '').trim(), ds = (dish || '').trim();
-  nPN.innerHTML = ''; if (nm) nPN.textContent = nm; else nPN.innerHTML = '<span class="empty">Your nonna</span>';
-  nPD.textContent = ds;
-  const base = nm.replace(/^(nonna|nona|nonno|nana|nan|grandma|granny|teta|yaya|oma|abuela|bubbie|baba)\s+/i, '');
-  nMono.textContent = (base[0] || nm[0] || 'N').toUpperCase();
-  let im = $('img', nPhoto);
-  if (photo) { if (!im) { im = new Image(); im.alt = ''; nPhoto.appendChild(im); } im.src = photo; nMono.hidden = true; }
-  else { if (im) im.remove(); nMono.hidden = false; }
-  nAlt.textContent = nm ? `A gilt frame with a brass plate reading ${nm}${ds ? ', ' + ds : ''}` : 'An empty gilt frame waiting for your nonna';
-}
-const live = () => paintFrame(nName.value, nDish.value, photoData);
-nName.addEventListener('input', live); nDish.addEventListener('input', live);
-nFile.addEventListener('change', () => {
-  const f = nFile.files && nFile.files[0]; if (!f || !f.type.startsWith('image/')) return;
-  const url = URL.createObjectURL(f), im = new Image();
-  im.onload = () => {
-    const c = document.createElement('canvas'), M = 480, k = Math.min(1, M / Math.max(im.width, im.height));
-    c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
-    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-    photoData = c.toDataURL('image/jpeg', .82); URL.revokeObjectURL(url); live();
-  };
-  im.onerror = () => URL.revokeObjectURL(url);
-  im.src = url;
-});
-function setHung(n) {
-  $('#yoursGrid').classList.toggle('is-hung', !!n);
-  nRemove.hidden = !n;
-  nHung.textContent = n ? `${n.name} is on the wall. Bring her photo next time you're in and ask about the Nonna Wall.` : '';
-  syncWelcome(n); syncCarry(n);
-}
-nForm.addEventListener('submit', e => {
-  e.preventDefault();
-  const name = nName.value.trim();
-  if (!name) { nName.focus(); nName.setAttribute('aria-invalid', 'true'); nHung.textContent = ''; nName.placeholder = 'Her name first'; return; }
-  nName.removeAttribute('aria-invalid');
-  const n = {name, dish: nDish.value.trim(), photo: photoData};
-  if (!store.set(KEY, n)) { n.photo = null; store.set(KEY, n); }
-  nFrame.classList.remove('swing'); void nFrame.offsetWidth; if (!reduce) nFrame.classList.add('swing');
-  setHung(n);
-});
-nRemove.addEventListener('click', () => {
-  store.del(KEY); photoData = null; nName.value = ''; nDish.value = ''; nFile.value = ''; live(); setHung(null); nName.focus();
-});
-function syncWelcome(n) {
-  const w = $('#welcome');
-  if (n && n.name) { $('span', w).textContent = `Welcome back. ${n.name} is still on the wall.`; w.hidden = false; } else w.hidden = true;
-}
-
 /* ================= 8. BOOKING REQUEST (builds an email) ================= */
 const bForm = $('#bookForm'), bParty = $('#bParty'), bDate = $('#bDate'), bTime = $('#bTime'), bName = $('#bName'), bMsg = $('#bookMsg'), bSend = $('#bSend');
 bForm.hidden = false;
@@ -1244,33 +1015,20 @@ function fillTimes() {
   bTime.value = ampm(Math.max(t[0], 18)) ;
 }
 bDate.addEventListener('change', fillTimes); fillTimes();
-function syncCarry(n) {
-  const c = $('#carry');
-  c.classList.toggle('on', !!n);
-  if (!n) return;
-  $('#carryTxt').textContent = `I'd like to bring ${n.name}'s photo for the Nonna Wall.`;
-  const ph = $('#carryPh'); ph.textContent = (n.name.replace(/^\S+\s+/, '')[0] || n.name[0] || 'N').toUpperCase();
-  if (n.photo) { const im = new Image(); im.src = n.photo; im.alt = ''; ph.appendChild(im); }
-}
 bForm.addEventListener('submit', e => {
   e.preventDefault();
   if (!bDate.value) { bMsg.textContent = 'Pick a day and we will check it for you.'; bDate.focus(); return; }
   if (!bTime.value) return;
   const day = new Date(bDate.value + 'T12:00:00').toLocaleDateString('en-CA', {weekday: 'long', month: 'long', day: 'numeric'});
-  const n = store.get(KEY), party = bParty.value === '13+' ? '13 or more' : bParty.value;
+  const party = bParty.value === '13+' ? '13 or more' : bParty.value;
   const lines = ['Hi Ritorno,', '', `I'd like to request a table for ${party} on ${day} at ${bTime.value}.`];
   if (bName.value.trim()) lines.push(`Name: ${bName.value.trim()}`);
-  if (n && $('#carryOn').checked) lines.push('', `I'd also like to bring a photo of ${n.name} for the Nonna Wall.`);
   lines.push('', 'Thank you!');
   const a = document.createElement('a');
   a.href = `mailto:reservations@ritorno.ca?subject=${encodeURIComponent(`Table for ${party}, ${day}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
   a.hidden = true; document.body.appendChild(a); a.click(); a.remove();
-  bMsg.textContent = 'Your email app should open with the request. We reply to confirm.';
+  bMsg.textContent = 'Your email app should open with the request ready to send.';
 });
-
-// restore a nonna hung on an earlier visit: ritorno, the return
-const saved = store.get(KEY);
-if (saved && saved.name) { nName.value = saved.name; nDish.value = saved.dish || ''; photoData = saved.photo || null; live(); setHung(saved); }
 
 /* ================= 6. THE ROOM DRIFTS PAST ================= */
 const drift = $('#drift'), rows = $$('.row', drift);
@@ -1293,7 +1051,7 @@ function update() {
   mx += (tmx - mx) * .12; my += (tmy - my) * .12;
   navState();
   if (!reduce) sceneArrive(progress(arrive));
-  sceneHands(); sceneSpread(); sceneDrift();
+  sceneSpread(); sceneDrift();
   const wr = wallSec.getBoundingClientRect();
   if (wr.bottom > -50 && wr.top < innerHeight + 50) sceneWall(progress(wallSec));
   if (Math.abs(tmx - mx) > .002 || Math.abs(tmy - my) > .002) kick();
