@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/light/style.css">
-<link rel="preload" as="image" href="assets/portrait.webp">
+<link rel="preload" as="image" href="assets/hero-wide.webp">
 <style>
 /* Ritorno, the simple version. Same content as index.html: one paper ground,
    light Bodoni, hairlines, photographs left to speak. */
@@ -83,18 +83,31 @@ p{text-wrap:pretty}
 .drawer header .icon-btn{display:grid}
 .drawer nav{display:flex;flex-direction:column;padding:1.5rem var(--gut)}
 .drawer nav a{font-family:var(--display);font-size:2.4rem;line-height:1.25;padding:.3rem 0}
-.drawer footer{padding:1.5rem var(--gut) 2rem}
+.drawer footer{padding:1.5rem var(--gut) 2rem;display:grid;gap:1rem}
 .drawer footer .btn{width:100%;justify-content:center}
 
-/* ---------- hero ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:3rem 6vw;align-items:end;padding-block:clamp(3rem,6vw,7rem) var(--sec)}
-.hero h1{font-size:clamp(2.7rem,5.6vw,8.5rem);line-height:1}
+/* ---------- hero: the photograph leads; a paper panel cuts into its lower left ---------- */
+.hero{position:relative;height:calc(100svh - var(--nav-h));min-height:34rem;padding-bottom:6.5rem}
+.hero-ph{height:100%;overflow:hidden}
+.hero-ph img{width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.hero-panel{position:absolute;left:0;bottom:0;width:55%;background:var(--paper);padding:clamp(2rem,3.2vw,3.4rem) 4vw clamp(1.4rem,3.5svh,2.6rem) var(--gut)}
+.hero h1{font-size:clamp(2.5rem,4.2vw,6.6rem);line-height:1.08;max-width:12em}
 .hero h1 em{font-weight:400}
-.hero p{margin-top:2rem;font-size:clamp(1.05rem,1.2vw,1.4rem);color:var(--ink-2);max-width:34ch}
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:2.4rem}
-.hero figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero-panel p{margin-top:1.3rem;font-size:clamp(1.05rem,1.15vw,1.35rem);color:var(--ink-2);max-width:40ch}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:1.8rem}
+.hero-cap{position:absolute;right:var(--gut);bottom:4.2rem;font-size:.88rem;color:var(--ink-2)}
 figcaption{margin-top:.8rem;font-size:.88rem;color:var(--ink-2)}
-@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:2.2rem}.hero figure{order:-1}}
+@media (prefers-reduced-motion:no-preference){
+  .hero-ph img{animation:settle 1.8s var(--ease) both}
+  @keyframes settle{from{transform:scale(1.04)}}
+}
+@media (max-width:860px){
+  .hero{height:auto;min-height:0;padding-bottom:0}
+  .hero-ph{height:auto}
+  .hero-ph img{height:auto;aspect-ratio:4/5;object-position:70% 30%}
+  .hero-panel{position:relative;width:auto;margin:-3.5rem var(--gut) 0 0;padding:1.8rem 1.4rem 0 var(--gut)}
+  .hero-cap{display:none}
+}
 
 /* ---------- menu ---------- */
 .menu{border-top:1px solid var(--line);padding-block:var(--sec)}
@@ -110,7 +123,10 @@ figcaption{margin-top:.8rem;font-size:.88rem;color:var(--ink-2)}
 .panel[hidden]{display:none}
 .panel .note{font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,1.5vw,1.8rem);margin-bottom:2rem;max-width:44ch}
 .dishes{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 6vw}
-.dish{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.dish{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1.3rem;align-items:start;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.dish.no-ph{grid-template-columns:minmax(0,1fr);padding-left:6.8rem}
+.dish.drink{display:block}
+.dish .th{width:5.5rem;height:auto;aspect-ratio:1;object-fit:cover;background:var(--paper-2)}
 .dh{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
 .dish h3{font-size:1.4rem;line-height:1.2}
 .price{font-family:var(--display);font-size:1.25rem;white-space:nowrap}
@@ -127,6 +143,9 @@ figcaption{margin-top:.8rem;font-size:.88rem;color:var(--ink-2)}
 @media (max-width:860px){
   .sec-head{grid-template-columns:minmax(0,1fr)}
   .dishes,.sides{grid-template-columns:minmax(0,1fr)}
+  .dish{grid-template-columns:4.6rem minmax(0,1fr);gap:1rem}
+  .dish .th{width:4.6rem}
+  .dish.no-ph{padding-left:5.6rem}
   .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut)}
   .tabs::-webkit-scrollbar{display:none}
   .tabs button{flex:none}
@@ -213,6 +232,8 @@ figcaption{margin-top:.8rem;font-size:.88rem;color:var(--ink-2)}
 .switch{position:fixed;z-index:70;right:1rem;bottom:1rem;display:flex;padding:.25rem;border-radius:999px;background:rgba(243,234,217,.95);box-shadow:0 0 0 1px rgba(42,26,18,.14),0 .6rem 1.4rem -.6rem rgba(42,26,18,.4);font-size:.82rem;font-weight:600;color:#2a1a12}
 .switch a{padding:.35rem .8rem;border-radius:999px}
 .switch a[aria-current]{background:#2a1a12;color:#f3ead9}
+.switch.in-drawer{position:static;width:fit-content;box-shadow:0 0 0 1px rgba(42,26,18,.14)}
+@media (max-width:860px){.switch:not(.in-drawer){display:none}}
 
 /* ---------- one quiet entrance ---------- */
 @media (prefers-reduced-motion:no-preference){
@@ -254,13 +275,16 @@ figcaption{margin-top:.8rem;font-size:.88rem;color:var(--ink-2)}
     <a href="#events">Events</a>
     <a href="#visit">Visit</a>
   </nav>
-  <footer><a class="btn solid" href="tel:+19052575881">Book a table, 905-257-5881</a></footer>
+  <footer>
+    <nav class="switch in-drawer" aria-label="Site version"><a href="index.html">Full</a><a href="simple.html" aria-current="page">Simple</a></nav>
+    <a class="btn solid" href="tel:+19052575881">Book a table, 905-257-5881</a></footer>
 </div>
 
 <main id="main">
 
-<section class="wrap hero" id="top" aria-labelledby="h1">
-  <div>
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="hero-ph"><img src="assets/hero-wide.webp" width="2400" height="1263" fetchpriority="high" alt="Julia Hanna, laughing, with her hands on her mother's shoulders in front of the Nonna Wall"></div>
+  <div class="hero-panel">
     <h1 id="h1">family is whoever sits around <em>the table.</em></h1>
     <p>Nonna's gnocchi, pasta and pizza, made from scratch at Trafalgar and Dundas since 2008.</p>
     <div class="cta">
@@ -268,10 +292,7 @@ figcaption{margin-top:.8rem;font-size:.88rem;color:var(--ink-2)}
       <a class="ulink" href="#menu">See the menu <i class="ph-light ph-arrow-right"></i></a>
     </div>
   </div>
-  <figure>
-    <img src="assets/portrait.webp" width="1600" height="2000" fetchpriority="high" alt="Julia Hanna, laughing, with her hands on her mother's shoulders in front of the Nonna Wall">
-    <figcaption>Julia Hanna and her mother at the Nonna Wall.</figcaption>
-  </figure>
+  <p class="hero-cap">Julia Hanna and her mother at the Nonna Wall.</p>
 </section>
 
 <section class="menu" id="menu" aria-labelledby="menu-h">
@@ -298,58 +319,58 @@ figcaption{margin-top:.8rem;font-size:.88rem;color:var(--ink-2)}
 
     <div class="panel" role="tabpanel" id="p-antipasti" aria-labelledby="t-antipasti" tabindex="0">
       <ul class="dishes">
-        <li class="dish"><div><div class="dh"><h3>Chef Simon's Burrata</h3><span class="price">23</span></div><p>cow's milk cheese | tomato &amp; onion jam | prosciutto | EVOO | garlic toasted focaccia</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Calamari Fritti</h3><span class="price">18</span></div><p>seasoned flour | hot banana peppers | zucchini | lemon garlic aioli | tomato sauce</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Café Galleria Bruschetta</h3><span class="price">15</span></div><p>Roma tomatoes | basil | mozzarella | garlic toasted focaccia | balsamic glaze</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Baked Meatballs</h3><span class="price">19</span></div><p>pork &amp; beef meatballs | tomato sauce | mozzarella</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Warm Marinated Olives</h3><span class="price">8</span></div><p>mixed olives | olive oil | herbs</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>White Bean &amp; Kale Soup</h3><span class="price">15</span></div><p>white beans | kale | bruschetta tomatoes | tomato broth</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Pomodoro Mussels</h3><span class="price">18</span></div><p>1 lb. mussels | tomato sauce | bruschetta tomatoes | garlic toasted focaccia</p><small>Ask for availability</small></div></li>
+        <li class="dish"><img class="th" src="assets/menu/burrata.jpg" width="640" height="640" loading="lazy" alt="Burrata with tomato and onion jam, prosciutto and toasted focaccia"><div><div class="dh"><h3>Chef Simon's Burrata</h3><span class="price">23</span></div><p>cow's milk cheese | tomato &amp; onion jam | prosciutto | EVOO | garlic toasted focaccia</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/calamari.jpg" width="640" height="640" loading="lazy" alt="Fried calamari and zucchini with lemon, aioli and tomato sauce"><div><div class="dh"><h3>Calamari Fritti</h3><span class="price">18</span></div><p>seasoned flour | hot banana peppers | zucchini | lemon garlic aioli | tomato sauce</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/bruschetta.jpg" width="640" height="640" loading="lazy" alt="Bruschetta piled with diced Roma tomatoes and basil"><div><div class="dh"><h3>Café Galleria Bruschetta</h3><span class="price">15</span></div><p>Roma tomatoes | basil | mozzarella | garlic toasted focaccia | balsamic glaze</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/meatballs.jpg" width="640" height="640" loading="lazy" alt="Meatballs baked under melted mozzarella in a cast-iron pan"><div><div class="dh"><h3>Baked Meatballs</h3><span class="price">19</span></div><p>pork &amp; beef meatballs | tomato sauce | mozzarella</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/olives.jpg" width="640" height="640" loading="lazy" alt="Warm green and black olives in a long white dish"><div><div class="dh"><h3>Warm Marinated Olives</h3><span class="price">8</span></div><p>mixed olives | olive oil | herbs</p></div></li>
+        <li class="dish no-ph"><div><div class="dh"><h3>White Bean &amp; Kale Soup</h3><span class="price">15</span></div><p>white beans | kale | bruschetta tomatoes | tomato broth</p></div></li>
+        <li class="dish no-ph"><div><div class="dh"><h3>Pomodoro Mussels</h3><span class="price">18</span></div><p>1 lb. mussels | tomato sauce | bruschetta tomatoes | garlic toasted focaccia</p><small>Ask for availability</small></div></li>
       </ul>
     </div>
 
     <div class="panel" role="tabpanel" id="p-insalata" aria-labelledby="t-insalata" tabindex="0" hidden>
       <ul class="dishes">
-        <li class="dish"><div><div class="dh"><h3>Ritorno</h3><span class="price">19</span></div><p>mixed greens | red &amp; golden beets | butternut squash | pumpkin seeds | bocconcini | cranberries | pickled onions | maple balsamic vinaigrette</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Caprese</h3><span class="price">19</span></div><p>fior di latte | Roma tomato | arugula | basil | red wine vinaigrette | balsamic reduction</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Caesar</h3><span class="price">16</span></div><p>romaine | Ritorno Caesar dressing | prosciutto bits | parmesan | crostini | lemon</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Italiano</h3><span class="price">16</span></div><p>romaine | spinach | arugula | cucumber | tomatoes | white onions | red wine vinaigrette</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/beet-salad.jpg" width="640" height="640" loading="lazy" alt="Mixed greens with red and golden beets, squash, bocconcini and cranberries"><div><div class="dh"><h3>Ritorno</h3><span class="price">19</span></div><p>mixed greens | red &amp; golden beets | butternut squash | pumpkin seeds | bocconcini | cranberries | pickled onions | maple balsamic vinaigrette</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/caprese-salad.jpg" width="640" height="640" loading="lazy" alt="Sliced tomato and fior di latte with basil and arugula"><div><div class="dh"><h3>Caprese</h3><span class="price">19</span></div><p>fior di latte | Roma tomato | arugula | basil | red wine vinaigrette | balsamic reduction</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/caesar.jpg" width="640" height="640" loading="lazy" alt="Caesar salad topped with a crostini"><div><div class="dh"><h3>Caesar</h3><span class="price">16</span></div><p>romaine | Ritorno Caesar dressing | prosciutto bits | parmesan | crostini | lemon</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/italiano-salad.jpg" width="640" height="640" loading="lazy" alt="Green salad with cucumber, tomato and onion"><div><div class="dh"><h3>Italiano</h3><span class="price">16</span></div><p>romaine | spinach | arugula | cucumber | tomatoes | white onions | red wine vinaigrette</p></div></li>
       </ul>
     </div>
 
     <div class="panel" role="tabpanel" id="p-gnocchi" aria-labelledby="t-gnocchi" tabindex="0" hidden>
       <p class="note">Our secret ingredient? Nonna's hands and 40 years of gnocchi wisdom.</p>
       <ul class="dishes">
-        <li class="dish"><div><div class="dh"><h3>Gnocchi Pomodoro</h3><span class="price">22</span></div><p>tomato sauce</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Gnocchi Rosé</h3><span class="price">24</span></div><p>tomato sauce | Ontario cream | grana padano</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Gnocchi Bolognese</h3><span class="price">25</span></div><p>pork &amp; beef | tomato sauce</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Gnocchi Pesto</h3><span class="price">25</span></div><p>basil | garlic | Ontario cream | grana padano</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Gnocchi Gorgonzola</h3><span class="price">26</span></div><p>Gorgonzola | Ontario cream | grana padano</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/gnocchi-pomodoro.jpg" width="640" height="640" loading="lazy" alt="Gnocchi in bright tomato sauce"><div><div class="dh"><h3>Gnocchi Pomodoro</h3><span class="price">22</span></div><p>tomato sauce</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/gnocchi-rose.jpg" width="640" height="640" loading="lazy" alt="Gnocchi in a pink rosé sauce"><div><div class="dh"><h3>Gnocchi Rosé</h3><span class="price">24</span></div><p>tomato sauce | Ontario cream | grana padano</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/gnocchi-bolognese.jpg" width="640" height="640" loading="lazy" alt="A bowl of gnocchi bolognese"><div><div class="dh"><h3>Gnocchi Bolognese</h3><span class="price">25</span></div><p>pork &amp; beef | tomato sauce</p></div></li>
+        <li class="dish no-ph"><div><div class="dh"><h3>Gnocchi Pesto</h3><span class="price">25</span></div><p>basil | garlic | Ontario cream | grana padano</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/gnocchi-gorgonzola.jpg" width="640" height="640" loading="lazy" alt="Gnocchi in a creamy gorgonzola sauce"><div><div class="dh"><h3>Gnocchi Gorgonzola</h3><span class="price">26</span></div><p>Gorgonzola | Ontario cream | grana padano</p></div></li>
       </ul>
     </div>
 
     <div class="panel" role="tabpanel" id="p-pasta" aria-labelledby="t-pasta" tabindex="0" hidden>
       <p class="note">Gluten-free penne, add 2. Add chicken 6 or tiger shrimp (3) 14 to the Alfredo, Formaggio or Primavera.</p>
       <ul class="dishes">
-        <li class="dish"><div><div class="dh"><h3>Fettuccine Alfredo</h3><span class="price">20</span></div><p>Ontario cream | grana padano</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Penne Formaggio</h3><span class="price">23</span></div><p>rosé sauce | asiago | mozzarella | grana padano | spinach</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Penne Limone Primavera</h3><span class="price">25</span></div><p>roasted red peppers | zucchini | cherry tomatoes | lemon ricotta | garlic | EVOO | grana padano</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Spaghetti alle Capesante</h3><span class="price">28</span></div><p>bay scallops | caramelized onions | spinach | garlic | EVOO | grana padano</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Spaghetti Pescatore</h3><span class="price">32</span></div><p>tiger shrimp | salmon | calamari | mussels | spinach | garlic | EVOO | herbed tomatoes</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Orecchiette Salsiccia e Rapini</h3><span class="price">24</span></div><p>rapini | Italian sausage | garlic | EVOO | chili flakes | grana padano</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Bolognese</h3><span class="price">24</span></div><p>pork &amp; beef | tomato sauce. Penne or spaghetti</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Nonna's 8 Layer Lasagna</h3><span class="price">28</span></div><p>bolognese | mozzarella | parmesan | ricotta</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/alfredo.jpg" width="640" height="640" loading="lazy" alt="Fettuccine Alfredo with parsley"><div><div class="dh"><h3>Fettuccine Alfredo</h3><span class="price">20</span></div><p>Ontario cream | grana padano</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/penne-formaggio.jpg" width="640" height="640" loading="lazy" alt="Penne in rosé sauce with melted cheese"><div><div class="dh"><h3>Penne Formaggio</h3><span class="price">23</span></div><p>rosé sauce | asiago | mozzarella | grana padano | spinach</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/penne-limone.jpg" width="640" height="640" loading="lazy" alt="Penne with zucchini, cherry tomatoes and lemon ricotta"><div><div class="dh"><h3>Penne Limone Primavera</h3><span class="price">25</span></div><p>roasted red peppers | zucchini | cherry tomatoes | lemon ricotta | garlic | EVOO | grana padano</p></div></li>
+        <li class="dish no-ph"><div><div class="dh"><h3>Spaghetti alle Capesante</h3><span class="price">28</span></div><p>bay scallops | caramelized onions | spinach | garlic | EVOO | grana padano</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/pescatore.jpg" width="640" height="640" loading="lazy" alt="Spaghetti with shrimp, mussels and calamari"><div><div class="dh"><h3>Spaghetti Pescatore</h3><span class="price">32</span></div><p>tiger shrimp | salmon | calamari | mussels | spinach | garlic | EVOO | herbed tomatoes</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/sausage-rapini.jpg" width="640" height="640" loading="lazy" alt="Orecchiette with Italian sausage and rapini"><div><div class="dh"><h3>Orecchiette Salsiccia e Rapini</h3><span class="price">24</span></div><p>rapini | Italian sausage | garlic | EVOO | chili flakes | grana padano</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/penne-bolognese.jpg" width="640" height="640" loading="lazy" alt="Penne bolognese"><div><div class="dh"><h3>Bolognese</h3><span class="price">24</span></div><p>pork &amp; beef | tomato sauce. Penne or spaghetti</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/lasagna.jpg" width="640" height="640" loading="lazy" alt="A square of lasagna in tomato sauce"><div><div class="dh"><h3>Nonna's 8 Layer Lasagna</h3><span class="price">28</span></div><p>bolognese | mozzarella | parmesan | ricotta</p></div></li>
       </ul>
     </div>
 
     <div class="panel" role="tabpanel" id="p-carne" aria-labelledby="t-carne" tabindex="0" hidden>
       <ul class="dishes">
-        <li class="dish"><div><div class="dh"><h3>Pollo Piccata</h3><span class="price">28</span></div><p>seared chicken breast | lemon cream sauce | caramelized carrots | green beans | roasted potatoes</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Sun-dried Tomato Pesto Salmone</h3><span class="price">30</span></div><p>Atlantic salmon | roasted beets | roasted potatoes | crispy arugula | balsamic glaze</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Veal Parmigiana</h3><span class="price">32</span></div><p>in house breaded veal | mozzarella | tomato sauce. With caramelized carrots, green beans &amp; roasted potatoes, or spaghetti pomodoro</p><small>Alfredo or Bolognese, add 4</small></div></li>
-        <li class="dish"><div><div class="dh"><h3>Lamb Osso Buco</h3><span class="price">35</span></div><p>braised lamb shank | red wine jus | green beans | caramelized carrots | garlic mashed potatoes</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/pollo-piccata.jpg" width="640" height="640" loading="lazy" alt="Chicken piccata in lemon cream sauce with carrots and potatoes"><div><div class="dh"><h3>Pollo Piccata</h3><span class="price">28</span></div><p>seared chicken breast | lemon cream sauce | caramelized carrots | green beans | roasted potatoes</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/salmon-pesto.jpg" width="640" height="640" loading="lazy" alt="Salmon with sun-dried tomato pesto on roasted beets"><div><div class="dh"><h3>Sun-dried Tomato Pesto Salmone</h3><span class="price">30</span></div><p>Atlantic salmon | roasted beets | roasted potatoes | crispy arugula | balsamic glaze</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/veal-parm.jpg" width="640" height="640" loading="lazy" alt="Veal parmigiana over spaghetti pomodoro"><div><div class="dh"><h3>Veal Parmigiana</h3><span class="price">32</span></div><p>in house breaded veal | mozzarella | tomato sauce. With caramelized carrots, green beans &amp; roasted potatoes, or spaghetti pomodoro</p><small>Alfredo or Bolognese, add 4</small></div></li>
+        <li class="dish"><img class="th" src="assets/menu/osso-bucco.jpg" width="640" height="640" loading="lazy" alt="Braised lamb shank on garlic mashed potatoes"><div><div class="dh"><h3>Lamb Osso Buco</h3><span class="price">35</span></div><p>braised lamb shank | red wine jus | green beans | caramelized carrots | garlic mashed potatoes</p></div></li>
       </ul>
-      <p class="group" style="padding-top:2.6rem">Sides &amp; add-ons</p>
+      <p class="group" style="padding-top:2.4rem">Sides &amp; add-ons</p>
       <ul class="sides">
         <li><span>Pork &amp; Beef Meatball</span><b class="num">5</b></li>
         <li><span>Seared Chicken Breast</span><b class="num">10</b></li>
@@ -364,17 +385,17 @@ figcaption{margin-top:.8rem;font-size:.88rem;color:var(--ink-2)}
     <div class="panel" role="tabpanel" id="p-pizza" aria-labelledby="t-pizza" tabindex="0" hidden>
       <p class="note">10" thin crust from imported "00" flour.</p>
       <ul class="dishes">
-        <li class="dish"><div><div class="dh"><h3>Margherita</h3><span class="price">20</span></div><p>fior di latte | mozzarella | tomato sauce | basil</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Pollo e Finocchio</h3><span class="price">25</span></div><p>roasted fennel | kale | marinated chicken | mozzarella | garlic olive oil | ricotta</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Salsiccia</h3><span class="price">26</span></div><p>Italian sausage | crispy prosciutto | mozzarella | tomato sauce | hot honey</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/margherita.jpg" width="640" height="640" loading="lazy" alt="Margherita pizza with basil leaves"><div><div class="dh"><h3>Margherita</h3><span class="price">20</span></div><p>fior di latte | mozzarella | tomato sauce | basil</p></div></li>
+        <li class="dish no-ph"><div><div class="dh"><h3>Pollo e Finocchio</h3><span class="price">25</span></div><p>roasted fennel | kale | marinated chicken | mozzarella | garlic olive oil | ricotta</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/sausage-pizza.jpg" width="640" height="640" loading="lazy" alt="Pizza covered in crumbled Italian sausage"><div><div class="dh"><h3>Salsiccia</h3><span class="price">26</span></div><p>Italian sausage | crispy prosciutto | mozzarella | tomato sauce | hot honey</p></div></li>
       </ul>
     </div>
 
     <div class="panel" role="tabpanel" id="p-dolci" aria-labelledby="t-dolci" tabindex="0" hidden>
       <ul class="dishes">
-        <li class="dish"><div><div class="dh"><h3>Tiramisu</h3><span class="price">14</span></div><p>espresso and marsala soaked ladyfingers | mascarpone cheese mousse</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Flourless Chocolate Cake</h3><span class="price">12</span></div><p>caramel | whipped cream</p></div></li>
-        <li class="dish"><div><div class="dh"><h3>Cannoli (4)</h3><span class="price">8</span></div><p>butterscotch | caramel | ricotta</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/tiramisu.jpg" width="640" height="640" loading="lazy" alt="A slice of tiramisu dusted with cocoa"><div><div class="dh"><h3>Tiramisu</h3><span class="price">14</span></div><p>espresso and marsala soaked ladyfingers | mascarpone cheese mousse</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/choc-cake.jpg" width="640" height="640" loading="lazy" alt="A wedge of flourless chocolate cake with caramel and whipped cream"><div><div class="dh"><h3>Flourless Chocolate Cake</h3><span class="price">12</span></div><p>caramel | whipped cream</p></div></li>
+        <li class="dish"><img class="th" src="assets/menu/cannoli.jpg" width="640" height="640" loading="lazy" alt="Ricotta cannoli drizzled with caramel"><div><div class="dh"><h3>Cannoli (4)</h3><span class="price">8</span></div><p>butterscotch | caramel | ricotta</p></div></li>
       </ul>
     </div>
 
@@ -382,22 +403,22 @@ figcaption{margin-top:.8rem;font-size:.88rem;color:var(--ink-2)}
       <p class="note">Wine by the 6 oz glass, 9 oz glass, or bottle.</p>
       <ul class="dishes">
         <li class="group">Vino rosso</li>
-        <li class="dish"><div class="dh"><h3>Chianti</h3><span class="price">12 / 16 / 47</span></div><p>Badia di Morrona, Tuscany. Fruit and flowers, soft ripe tannins.</p></li>
-        <li class="dish"><div class="dh"><h3>Super Tuscan</h3><span class="price">14 / 19 / 56</span></div><p>Badia di Morrona, Tuscany. Cinnamon, chocolate and black pepper.</p></li>
-        <li class="dish"><div class="dh"><h3>Sangiovese</h3><span class="price">10 / 14 / 42</span></div><p>Badia di Morrona, Tuscany. Aromatic berries and herbs.</p></li>
-        <li class="dish"><div class="dh"><h3>Barolo</h3><span class="price">110</span></div><p>Ellena Giuseppe, Piedmont. Bottle only. Cherry, orange zest and wild herbs.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Chianti</h3><span class="price">12 / 16 / 47</span></div><p>Badia di Morrona, Tuscany. Fruit and flowers, soft ripe tannins.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Super Tuscan</h3><span class="price">14 / 19 / 56</span></div><p>Badia di Morrona, Tuscany. Cinnamon, chocolate and black pepper.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Sangiovese</h3><span class="price">10 / 14 / 42</span></div><p>Badia di Morrona, Tuscany. Aromatic berries and herbs.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Barolo</h3><span class="price">110</span></div><p>Ellena Giuseppe, Piedmont. Bottle only. Cherry, orange zest and wild herbs.</p></li>
         <li class="group">Bianco &amp; bubbles</li>
-        <li class="dish"><div class="dh"><h3>Pinot Grigio</h3><span class="price">11 / 15 / 43</span></div><p>Collevento 921, Friuli. Lemon and green apple.</p></li>
-        <li class="dish"><div class="dh"><h3>Pecorino</h3><span class="price">10 / 15 / 44</span></div><p>Umani Ronchi, Marche. Pink grapefruit and lime.</p></li>
-        <li class="dish"><div class="dh"><h3>Rosato</h3><span class="price">12 / 16 / 45</span></div><p>Bricco Preje, Piemonte. White peach and red currant.</p></li>
-        <li class="dish"><div class="dh"><h3>Prosecco or Rosé Prosecco</h3><span class="price">10 / 50</span></div><p>Principi di Porcia, Friuli. Glass or bottle.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Pinot Grigio</h3><span class="price">11 / 15 / 43</span></div><p>Collevento 921, Friuli. Lemon and green apple.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Pecorino</h3><span class="price">10 / 15 / 44</span></div><p>Umani Ronchi, Marche. Pink grapefruit and lime.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Rosato</h3><span class="price">12 / 16 / 45</span></div><p>Bricco Preje, Piemonte. White peach and red currant.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Prosecco or Rosé Prosecco</h3><span class="price">10 / 50</span></div><p>Principi di Porcia, Friuli. Glass or bottle.</p></li>
         <li class="group">Spritz, cocktails &amp; sangria</li>
-        <li class="dish"><div class="dh"><h3>Ritorno Negroni</h3><span class="price">12</span></div><p>gin | Cinzano | Campari</p></li>
-        <li class="dish"><div class="dh"><h3>JP's Espresso Martini</h3><span class="price">12</span></div><p>vodka | Baileys | Kahlua | espresso</p></li>
-        <li class="dish"><div class="dh"><h3>Aperol, Limoncello or Hugo Spritz</h3><span class="price">12</span></div><p>with Prosecco and soda</p></li>
-        <li class="dish"><div class="dh"><h3>Red or White Sangria</h3><span class="price">12 / 32</span></div><p>Glass or pitcher.</p></li>
-        <li class="dish"><div class="dh"><h3>Peroni or Moretti</h3><span class="price">9</span></div><p>330 ml. Peroni 0.0% also available.</p></li>
-        <li class="dish"><div class="dh"><h3>Spirit-free</h3><span class="price">5 to 7</span></div><p>Lavender Lemonade | Pink Citrus Mist | Raspberry Spritz | Pomegranate Sunrise</p></li>
+        <li class="dish drink"><div class="dh"><h3>Ritorno Negroni</h3><span class="price">12</span></div><p>gin | Cinzano | Campari</p></li>
+        <li class="dish drink"><div class="dh"><h3>JP's Espresso Martini</h3><span class="price">12</span></div><p>vodka | Baileys | Kahlua | espresso</p></li>
+        <li class="dish drink"><div class="dh"><h3>Aperol, Limoncello or Hugo Spritz</h3><span class="price">12</span></div><p>with Prosecco and soda</p></li>
+        <li class="dish drink"><div class="dh"><h3>Red or White Sangria</h3><span class="price">12 / 32</span></div><p>Glass or pitcher.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Peroni or Moretti</h3><span class="price">9</span></div><p>330 ml. Peroni 0.0% also available.</p></li>
+        <li class="dish drink"><div class="dh"><h3>Spirit-free</h3><span class="price">5 to 7</span></div><p>Lavender Lemonade | Pink Citrus Mist | Raspberry Spritz | Pomegranate Sunrise</p></li>
       </ul>
     </div>
 

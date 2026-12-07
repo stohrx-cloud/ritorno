@@ -354,6 +354,8 @@ em{font-style:italic}
 .switch{position:fixed;z-index:70;right:1rem;bottom:1rem;display:flex;padding:.25rem;border-radius:999px;background:rgba(243,234,217,.95);box-shadow:0 0 0 1px rgba(42,26,18,.14),0 .6rem 1.4rem -.6rem rgba(42,26,18,.4);font-size:.82rem;font-weight:600;color:#2a1a12}
 .switch a{padding:.35rem .8rem;border-radius:999px}
 .switch a[aria-current]{background:#2a1a12;color:#f3ead9}
+.switch.in-drawer{position:static;width:fit-content;box-shadow:0 0 0 1px rgba(42,26,18,.14)}
+@media (max-width:860px){.switch:not(.in-drawer){display:none}}
 .js .rv{opacity:0;transform:translateY(1.2rem);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 
@@ -413,6 +415,7 @@ em{font-style:italic}
     <a href="#visit">Visit</a>
   </nav>
   <footer>
+    <nav class="switch in-drawer" aria-label="Site version"><a href="index.html" aria-current="page">Full</a><a href="simple.html">Simple</a></nav>
     <a class="btn" href="tel:+19052575881">Book a table <span class="ic"><i class="ph ph-phone"></i></span></a>
   </footer>
 </div>
