@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ritorno | Italian at Trafalgar and Dundas, Oakville</title>
+<meta name="description" content="Julia Hanna's family Italian restaurant in Oakville since 2008. Nonna's gnocchi, pasta and pizza made from scratch, the Nonna Wall, and a nut-free kitchen. 261 Oak Walk Drive, Unit 8. 905-257-5881.">
+<meta name="theme-color" content="#f7f1e6">
+<meta property="og:title" content="Ritorno, Oakville">
+<meta property="og:description" content="family is whoever sits around the table. Homemade Italian at Trafalgar and Dundas since 2008.">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/light/style.css">
+<link rel="preload" as="image" href="assets/portrait.webp">
+<style>
+/* Ritorno, the simple version. Same content as index.html: one paper ground,
+   light Bodoni, hairlines, photographs left to speak. */
+:root{
+  --paper:#f7f1e6; --paper-2:#efe6d6; --ink:#2a1a12; --ink-2:#6b5242; --red:#a32d1c;
+  --line:rgba(42,26,18,.15);
+  --display:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;
+  --text:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --gut:max(1.25rem,6vw);
+  --nav-h:4.6rem;
+  --sec:clamp(5rem,9vw,12rem);
+}
+@media (min-width:1392px){html{font-size:1.15vw}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + 1rem);overflow-x:clip}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--ink);color:var(--paper)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:1.5px solid var(--red);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-optical-sizing:auto;font-weight:400;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(2.3rem,4.2vw,6rem)}
+em{font-style:italic}
+p{text-wrap:pretty}
+.num,.price,.hours{font-variant-numeric:lining-nums tabular-nums}
+.wrap{width:calc(100% - 2 * var(--gut));margin-inline:auto}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:90;background:var(--ink);color:var(--paper);padding:.6rem 1rem}
+.skip:focus{top:1rem}
+.label{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.ulink{display:inline-flex;align-items:center;gap:.45rem;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:.15rem;transition:color .16s var(--ease)}
+.ulink i{font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:3rem;padding:0 1.5rem;border:1px solid var(--ink);font-weight:500;font-size:.98rem;letter-spacing:.02em;white-space:nowrap;transition:background-color .16s var(--ease),color .16s var(--ease)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){
+  .ulink:hover{color:var(--red)}
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn.solid:hover{background:var(--red);border-color:var(--red)}
+}
+.btn:active{transform:translateY(1px)}
+
+/* ---------- header ---------- */
+.nav{position:sticky;top:0;z-index:50;height:var(--nav-h);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--gut);background:rgba(247,241,230,.96);border-bottom:1px solid var(--line)}
+.nav .links{display:flex;gap:1.8rem;font-size:.95rem}
+.nav .links a{padding:.3rem 0;border-bottom:1px solid transparent;transition:border-color .16s var(--ease)}
+@media (hover:hover) and (pointer:fine){.nav .links a:hover{border-color:currentColor}}
+.brand img{height:2rem;width:auto}
+.tools{justify-self:end;display:flex;align-items:center;gap:.6rem}
+.tools .btn{min-height:2.6rem;padding:0 1.1rem;font-size:.92rem}
+.icon-btn{width:2.8rem;height:2.8rem;display:none;place-items:center;font-size:1.4rem}
+@media (max-width:960px){
+  .nav{grid-template-columns:auto 1fr auto}
+  .nav .links,.tools .btn{display:none}
+  .icon-btn{display:grid}
+  .tools{grid-column:3}
+}
+.drawer{position:fixed;inset:0;z-index:80;background:var(--paper);display:grid;grid-template-rows:auto 1fr auto;visibility:hidden;opacity:0;transition:opacity .25s var(--ease),visibility 0s .25s}
+.drawer.open{visibility:visible;opacity:1;transition:opacity .25s var(--ease)}
+.drawer header{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut);border-bottom:1px solid var(--line)}
+.drawer header .icon-btn{display:grid}
+.drawer nav{display:flex;flex-direction:column;padding:1.5rem var(--gut)}
+.drawer nav a{font-family:var(--display);font-size:2.4rem;line-height:1.25;padding:.3rem 0}
+.drawer footer{padding:1.5rem var(--gut) 2rem}
+.drawer footer .btn{width:100%;justify-content:center}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:3rem 6vw;align-items:end;padding-block:clamp(3rem,6vw,7rem) var(--sec)}
+.hero h1{font-size:clamp(2.7rem,5.6vw,8.5rem);line-height:1}
+.hero h1 em{font-weight:400}
+.hero p{margin-top:2rem;font-size:clamp(1.05rem,1.2vw,1.4rem);color:var(--ink-2);max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:2.4rem}
+.hero figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+figcaption{margin-top:.8rem;font-size:.88rem;color:var(--ink-2)}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:2.2rem}.hero figure{order:-1}}
+
+/* ---------- menu ---------- */
+.menu{border-top:1px solid var(--line);padding-block:var(--sec)}
+.sec-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:1.5rem 6vw;align-items:end}
+.sec-head p{color:var(--ink-2);max-width:40ch}
+.house{display:flex;flex-wrap:wrap;gap:.4rem 2.4rem;margin-top:2.4rem;font-size:.92rem;color:var(--ink-2)}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem 2rem;margin:3rem 0 2.6rem;border-bottom:1px solid var(--line)}
+.tabs button{position:relative;padding:.8rem 0;font-size:.98rem;color:var(--ink-2);transition:color .16s var(--ease)}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transition:transform .25s var(--ease)}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs button[aria-selected=true]::after{transform:none}
+@media (hover:hover) and (pointer:fine){.tabs button:hover{color:var(--ink)}}
+.panel[hidden]{display:none}
+.panel .note{font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,1.5vw,1.8rem);margin-bottom:2rem;max-width:44ch}
+.dishes{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 6vw}
+.dish{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.dish h3{font-size:1.4rem;line-height:1.2}
+.price{font-family:var(--display);font-size:1.25rem;white-space:nowrap}
+.dish p{margin-top:.25rem;font-size:.95rem;color:var(--ink-2)}
+.dish small{display:block;margin-top:.25rem;font-size:.85rem;font-style:italic;color:var(--red)}
+.group{grid-column:1/-1;padding:2rem 0 .4rem;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);border:0}
+.group:first-child{padding-top:0}
+.sides{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 6vw}
+.sides li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.sides b{font-family:var(--display);font-weight:400}
+.menu-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 3rem;margin-top:3rem;font-size:.95rem;color:var(--ink-2)}
+.menu-foot p{font-style:italic;max-width:50ch}
+.menu-foot div{display:flex;flex-wrap:wrap;gap:.8rem 2rem;color:var(--ink)}
+@media (max-width:860px){
+  .sec-head{grid-template-columns:minmax(0,1fr)}
+  .dishes,.sides{grid-template-columns:minmax(0,1fr)}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none}
+}
+
+/* ---------- nonna wall ---------- */
+.wall{border-top:1px solid var(--line);padding-block:var(--sec)}
+.wall-ph img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:50% 35%}
+.wall-txt{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:2rem 6vw;margin-top:clamp(2.5rem,4vw,4.5rem)}
+.wall-txt .ded{margin-top:1.2rem;font-family:var(--display);font-style:italic;font-size:clamp(1.15rem,1.5vw,1.8rem);line-height:1.35;color:var(--ink-2);max-width:32ch}
+.wall-txt blockquote{font-family:var(--display);font-size:clamp(1.3rem,1.7vw,2.1rem);line-height:1.35}
+.wall-txt blockquote + p{margin-top:1.4rem;color:var(--ink-2);max-width:48ch}
+.by{margin-top:1rem;font-size:.92rem;font-weight:600}
+@media (max-width:860px){.wall-txt{grid-template-columns:minmax(0,1fr)}.wall-ph img{aspect-ratio:4/3}}
+
+/* ---------- family ---------- */
+.family{border-top:1px solid var(--line);padding-block:var(--sec)}
+.fam{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem 6vw;align-items:start}
+.fam figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% 50%}
+.fam-txt p{margin-top:1.3rem;max-width:52ch}
+.fam-txt .quote{font-family:var(--display);font-style:italic;font-size:clamp(1.3rem,1.7vw,2rem);color:var(--red)}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2rem;margin-top:2.6rem;padding-top:2rem;border-top:1px solid var(--line)}
+.people dt{font-family:var(--display);font-size:1.4rem}
+.people dd{font-size:.92rem;color:var(--ink-2)}
+.awards{margin-top:2rem;font-size:.92rem;color:var(--ink-2);max-width:56ch}
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem 6vw;margin-top:var(--sec);padding-top:var(--sec);border-top:1px solid var(--line)}
+.voices blockquote{font-family:var(--display);font-style:italic;font-size:clamp(1.3rem,1.8vw,2.2rem);line-height:1.3}
+.voices figcaption{margin-top:.7rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem 2.4vw;margin-top:var(--sec)}
+.grid img{width:100%;aspect-ratio:4/5;object-fit:cover}
+@media (max-width:860px){.fam,.voices{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:1fr 1fr;gap:1.6rem 1rem}}
+
+/* ---------- parties + at home ---------- */
+.gather{border-top:1px solid var(--line);padding-block:var(--sec)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4rem 6vw}
+.two img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.two h2{margin-top:2rem;font-size:clamp(2rem,3vw,4.4rem)}
+.two article > p{margin-top:1rem;color:var(--ink-2);max-width:46ch}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.6rem;margin-top:1.6rem;font-size:.95rem}
+.facts dt{font-family:var(--display);font-size:1.25rem}
+.facts dd{color:var(--ink-2);align-self:center}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:2rem}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- visit ---------- */
+.visit{border-top:1px solid var(--line);padding-block:var(--sec)}
+.v-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3.5rem 6vw;margin-top:clamp(2.5rem,4vw,4.5rem)}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:.5rem 2.4rem;max-width:22rem}
+.hours dd{color:var(--ink-2)}
+.hours .today,.hours .today + dd{color:var(--red)}
+.find{margin-top:2.2rem;max-width:34ch}
+.find p{margin-top:.4rem;color:var(--ink-2);font-size:.98rem}
+.lines{display:grid;gap:.5rem;margin-top:2rem}
+.lines a{width:fit-content;border-bottom:1px solid var(--line);transition:border-color .16s var(--ease)}
+@media (hover:hover) and (pointer:fine){.lines a:hover{border-color:var(--ink)}}
+.book{border:1px solid var(--line);padding:clamp(1.6rem,3vw,3rem)}
+.book h3{font-size:clamp(1.8rem,2.4vw,3rem)}
+.book > p{margin-top:.6rem;color:var(--ink-2)}
+.book-call{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin-top:1.6rem;padding-bottom:1.8rem;border-bottom:1px solid var(--line)}
+.book-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem 1.4rem;margin-top:1.6rem}
+.book-form .wide{grid-column:1/-1}
+.field label{display:block;font-size:.85rem;color:var(--ink-2);margin-bottom:.2rem}
+.field select,.field input{width:100%;min-height:2.8rem;padding:.4rem 0;border:0;border-bottom:1px solid rgba(42,26,18,.4);background:transparent;border-radius:0;caret-color:var(--red)}
+.field input::placeholder{color:rgba(107,82,66,.6)}
+.field select:focus-visible,.field input:focus-visible{outline:none;border-bottom-color:var(--red);box-shadow:0 1px 0 var(--red)}
+.book-msg{grid-column:1/-1;min-height:1.3rem;font-size:.92rem;color:var(--red)}
+.map{margin-top:var(--sec)}
+.map iframe{display:block;width:100%;height:clamp(20rem,34vw,38rem);border:0;filter:grayscale(.5) sepia(.15);background:var(--paper-2)}
+@media (max-width:860px){.v-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.book-form{grid-template-columns:1fr 1fr}.book-form .t{grid-column:1/-1}}
+
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);padding:clamp(3rem,5vw,5rem) 0 2.5rem}
+.f-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);gap:2.4rem 6vw}
+.f-grid .brand img{height:2.4rem}
+.motto{margin-top:1rem;font-family:var(--display);font-style:italic;font-size:1.4rem;max-width:18ch;line-height:1.2}
+.f-grid h3{font-family:var(--text);font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-bottom:.8rem}
+.f-grid nav a,.f-grid .col a{display:block;width:fit-content;padding:.2rem 0}
+.social{display:flex;gap:1.2rem;margin-top:1.4rem;font-size:1.5rem}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem 2rem;margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--ink-2)}
+@media (max-width:860px){.f-grid{grid-template-columns:1fr 1fr}.f-grid > div:first-child{grid-column:1/-1}}
+
+/* ---------- version switch (for the pitch) ---------- */
+.switch{position:fixed;z-index:70;right:1rem;bottom:1rem;display:flex;padding:.25rem;border-radius:999px;background:rgba(243,234,217,.95);box-shadow:0 0 0 1px rgba(42,26,18,.14),0 .6rem 1.4rem -.6rem rgba(42,26,18,.4);font-size:.82rem;font-weight:600;color:#2a1a12}
+.switch a{padding:.35rem .8rem;border-radius:999px}
+.switch a[aria-current]{background:#2a1a12;color:#f3ead9}
+
+/* ---------- one quiet entrance ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(.8rem);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .js .rv.in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="switch" aria-label="Site version"><a href="index.html">Full</a><a href="simple.html" aria-current="page">Simple</a></nav>
+
+<header class="nav">
+  <nav class="links" aria-label="Main">
+    <a href="#menu">Menu</a>
+    <a href="#nonna-wall">Nonna Wall</a>
+    <a href="#family">Family</a>
+    <a href="#events">Events</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <a class="brand" href="#top" aria-label="Ritorno, back to top"><img src="assets/logo-ink.png" alt="Ritorno" width="560" height="210"></a>
+  <div class="tools">
+    <a class="btn" href="tel:+19052575881">Book a table</a>
+    <a class="icon-btn" href="tel:+19052575881" aria-label="Call Ritorno to book a table, 905-257-5881"><i class="ph-light ph-phone"></i></a>
+    <button class="icon-btn" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i class="ph-light ph-list"></i></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true" inert>
+  <header>
+    <img src="assets/logo-ink.png" alt="Ritorno" width="560" height="210" style="height:1.9rem;width:auto">
+    <button class="icon-btn" id="closeDrawer" aria-label="Close menu"><i class="ph-light ph-x"></i></button>
+  </header>
+  <nav aria-label="Mobile">
+    <a href="#menu">Menu</a>
+    <a href="#nonna-wall">Nonna Wall</a>
+    <a href="#family">Family</a>
+    <a href="#events">Events</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <footer><a class="btn solid" href="tel:+19052575881">Book a table, 905-257-5881</a></footer>
+</div>
+
+<main id="main">
+
+<section class="wrap hero" id="top" aria-labelledby="h1">
+  <div>
+    <h1 id="h1">family is whoever sits around <em>the table.</em></h1>
+    <p>Nonna's gnocchi, pasta and pizza, made from scratch at Trafalgar and Dundas since 2008.</p>
+    <div class="cta">
+      <a class="btn solid" href="tel:+19052575881">Book a table</a>
+      <a class="ulink" href="#menu">See the menu <i class="ph-light ph-arrow-right"></i></a>
+    </div>
+  </div>
+  <figure>
+    <img src="assets/portrait.webp" width="1600" height="2000" fetchpriority="high" alt="Julia Hanna, laughing, with her hands on her mother's shoulders in front of the Nonna Wall">
+    <figcaption>Julia Hanna and her mother at the Nonna Wall.</figcaption>
+  </figure>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="menu-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="menu-h">The menu</h2>
+      <p>Traditional Italian, made from scratch. Fresh, quality ingredients presented in their truest forms.</p>
+    </div>
+    <div class="house">
+      <span>Ritorno is a nut-free restaurant</span>
+      <span>Gluten-free penne, add 2</span>
+      <span>Menu modifications are politely declined</span>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Menu sections" id="tabs">
+      <button role="tab" id="t-antipasti" aria-controls="p-antipasti" aria-selected="true">Antipasti</button>
+      <button role="tab" id="t-insalata" aria-controls="p-insalata" aria-selected="false" tabindex="-1">Insalata</button>
+      <button role="tab" id="t-gnocchi" aria-controls="p-gnocchi" aria-selected="false" tabindex="-1">Nonna's Gnocchi</button>
+      <button role="tab" id="t-pasta" aria-controls="p-pasta" aria-selected="false" tabindex="-1">Pasta</button>
+      <button role="tab" id="t-carne" aria-controls="p-carne" aria-selected="false" tabindex="-1">Carne e Pesce</button>
+      <button role="tab" id="t-pizza" aria-controls="p-pizza" aria-selected="false" tabindex="-1">Pizza</button>
+      <button role="tab" id="t-dolci" aria-controls="p-dolci" aria-selected="false" tabindex="-1">Dolci</button>
+      <button role="tab" id="t-drinks" aria-controls="p-drinks" aria-selected="false" tabindex="-1">Drinks</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-antipasti" aria-labelledby="t-antipasti" tabindex="0">
+      <ul class="dishes">
+        <li class="dish"><div><div class="dh"><h3>Chef Simon's Burrata</h3><span class="price">23</span></div><p>cow's milk cheese | tomato &amp; onion jam | prosciutto | EVOO | garlic toasted focaccia</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Calamari Fritti</h3><span class="price">18</span></div><p>seasoned flour | hot banana peppers | zucchini | lemon garlic aioli | tomato sauce</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Café Galleria Bruschetta</h3><span class="price">15</span></div><p>Roma tomatoes | basil | mozzarella | garlic toasted focaccia | balsamic glaze</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Baked Meatballs</h3><span class="price">19</span></div><p>pork &amp; beef meatballs | tomato sauce | mozzarella</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Warm Marinated Olives</h3><span class="price">8</span></div><p>mixed olives | olive oil | herbs</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>White Bean &amp; Kale Soup</h3><span class="price">15</span></div><p>white beans | kale | bruschetta tomatoes | tomato broth</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Pomodoro Mussels</h3><span class="price">18</span></div><p>1 lb. mussels | tomato sauce | bruschetta tomatoes | garlic toasted focaccia</p><small>Ask for availability</small></div></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-insalata" aria-labelledby="t-insalata" tabindex="0" hidden>
+      <ul class="dishes">
+        <li class="dish"><div><div class="dh"><h3>Ritorno</h3><span class="price">19</span></div><p>mixed greens | red &amp; golden beets | butternut squash | pumpkin seeds | bocconcini | cranberries | pickled onions | maple balsamic vinaigrette</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Caprese</h3><span class="price">19</span></div><p>fior di latte | Roma tomato | arugula | basil | red wine vinaigrette | balsamic reduction</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Caesar</h3><span class="price">16</span></div><p>romaine | Ritorno Caesar dressing | prosciutto bits | parmesan | crostini | lemon</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Italiano</h3><span class="price">16</span></div><p>romaine | spinach | arugula | cucumber | tomatoes | white onions | red wine vinaigrette</p></div></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-gnocchi" aria-labelledby="t-gnocchi" tabindex="0" hidden>
+      <p class="note">Our secret ingredient? Nonna's hands and 40 years of gnocchi wisdom.</p>
+      <ul class="dishes">
+        <li class="dish"><div><div class="dh"><h3>Gnocchi Pomodoro</h3><span class="price">22</span></div><p>tomato sauce</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Gnocchi Rosé</h3><span class="price">24</span></div><p>tomato sauce | Ontario cream | grana padano</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Gnocchi Bolognese</h3><span class="price">25</span></div><p>pork &amp; beef | tomato sauce</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Gnocchi Pesto</h3><span class="price">25</span></div><p>basil | garlic | Ontario cream | grana padano</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Gnocchi Gorgonzola</h3><span class="price">26</span></div><p>Gorgonzola | Ontario cream | grana padano</p></div></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-pasta" aria-labelledby="t-pasta" tabindex="0" hidden>
+      <p class="note">Gluten-free penne, add 2. Add chicken 6 or tiger shrimp (3) 14 to the Alfredo, Formaggio or Primavera.</p>
+      <ul class="dishes">
+        <li class="dish"><div><div class="dh"><h3>Fettuccine Alfredo</h3><span class="price">20</span></div><p>Ontario cream | grana padano</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Penne Formaggio</h3><span class="price">23</span></div><p>rosé sauce | asiago | mozzarella | grana padano | spinach</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Penne Limone Primavera</h3><span class="price">25</span></div><p>roasted red peppers | zucchini | cherry tomatoes | lemon ricotta | garlic | EVOO | grana padano</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Spaghetti alle Capesante</h3><span class="price">28</span></div><p>bay scallops | caramelized onions | spinach | garlic | EVOO | grana padano</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Spaghetti Pescatore</h3><span class="price">32</span></div><p>tiger shrimp | salmon | calamari | mussels | spinach | garlic | EVOO | herbed tomatoes</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Orecchiette Salsiccia e Rapini</h3><span class="price">24</span></div><p>rapini | Italian sausage | garlic | EVOO | chili flakes | grana padano</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Bolognese</h3><span class="price">24</span></div><p>pork &amp; beef | tomato sauce. Penne or spaghetti</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Nonna's 8 Layer Lasagna</h3><span class="price">28</span></div><p>bolognese | mozzarella | parmesan | ricotta</p></div></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-carne" aria-labelledby="t-carne" tabindex="0" hidden>
+      <ul class="dishes">
+        <li class="dish"><div><div class="dh"><h3>Pollo Piccata</h3><span class="price">28</span></div><p>seared chicken breast | lemon cream sauce | caramelized carrots | green beans | roasted potatoes</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Sun-dried Tomato Pesto Salmone</h3><span class="price">30</span></div><p>Atlantic salmon | roasted beets | roasted potatoes | crispy arugula | balsamic glaze</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Veal Parmigiana</h3><span class="price">32</span></div><p>in house breaded veal | mozzarella | tomato sauce. With caramelized carrots, green beans &amp; roasted potatoes, or spaghetti pomodoro</p><small>Alfredo or Bolognese, add 4</small></div></li>
+        <li class="dish"><div><div class="dh"><h3>Lamb Osso Buco</h3><span class="price">35</span></div><p>braised lamb shank | red wine jus | green beans | caramelized carrots | garlic mashed potatoes</p></div></li>
+      </ul>
+      <p class="group" style="padding-top:2.6rem">Sides &amp; add-ons</p>
+      <ul class="sides">
+        <li><span>Pork &amp; Beef Meatball</span><b class="num">5</b></li>
+        <li><span>Seared Chicken Breast</span><b class="num">10</b></li>
+        <li><span>Tiger Shrimp (3)</span><b class="num">14</b></li>
+        <li><span>Atlantic Salmon</span><b class="num">14</b></li>
+        <li><span>Rapini</span><b class="num">8</b></li>
+        <li><span>Focaccia</span><b class="num">6</b></li>
+        <li><span>Caramelized Carrots, Green Beans &amp; Roasted Potatoes</span><b class="num">6</b></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-pizza" aria-labelledby="t-pizza" tabindex="0" hidden>
+      <p class="note">10" thin crust from imported "00" flour.</p>
+      <ul class="dishes">
+        <li class="dish"><div><div class="dh"><h3>Margherita</h3><span class="price">20</span></div><p>fior di latte | mozzarella | tomato sauce | basil</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Pollo e Finocchio</h3><span class="price">25</span></div><p>roasted fennel | kale | marinated chicken | mozzarella | garlic olive oil | ricotta</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Salsiccia</h3><span class="price">26</span></div><p>Italian sausage | crispy prosciutto | mozzarella | tomato sauce | hot honey</p></div></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-dolci" aria-labelledby="t-dolci" tabindex="0" hidden>
+      <ul class="dishes">
+        <li class="dish"><div><div class="dh"><h3>Tiramisu</h3><span class="price">14</span></div><p>espresso and marsala soaked ladyfingers | mascarpone cheese mousse</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Flourless Chocolate Cake</h3><span class="price">12</span></div><p>caramel | whipped cream</p></div></li>
+        <li class="dish"><div><div class="dh"><h3>Cannoli (4)</h3><span class="price">8</span></div><p>butterscotch | caramel | ricotta</p></div></li>
+      </ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-drinks" aria-labelledby="t-drinks" tabindex="0" hidden>
+      <p class="note">Wine by the 6 oz glass, 9 oz glass, or bottle.</p>
+      <ul class="dishes">
+        <li class="group">Vino rosso</li>
+        <li class="dish"><div class="dh"><h3>Chianti</h3><span class="price">12 / 16 / 47</span></div><p>Badia di Morrona, Tuscany. Fruit and flowers, soft ripe tannins.</p></li>
+        <li class="dish"><div class="dh"><h3>Super Tuscan</h3><span class="price">14 / 19 / 56</span></div><p>Badia di Morrona, Tuscany. Cinnamon, chocolate and black pepper.</p></li>
+        <li class="dish"><div class="dh"><h3>Sangiovese</h3><span class="price">10 / 14 / 42</span></div><p>Badia di Morrona, Tuscany. Aromatic berries and herbs.</p></li>
+        <li class="dish"><div class="dh"><h3>Barolo</h3><span class="price">110</span></div><p>Ellena Giuseppe, Piedmont. Bottle only. Cherry, orange zest and wild herbs.</p></li>
+        <li class="group">Bianco &amp; bubbles</li>
+        <li class="dish"><div class="dh"><h3>Pinot Grigio</h3><span class="price">11 / 15 / 43</span></div><p>Collevento 921, Friuli. Lemon and green apple.</p></li>
+        <li class="dish"><div class="dh"><h3>Pecorino</h3><span class="price">10 / 15 / 44</span></div><p>Umani Ronchi, Marche. Pink grapefruit and lime.</p></li>
+        <li class="dish"><div class="dh"><h3>Rosato</h3><span class="price">12 / 16 / 45</span></div><p>Bricco Preje, Piemonte. White peach and red currant.</p></li>
+        <li class="dish"><div class="dh"><h3>Prosecco or Rosé Prosecco</h3><span class="price">10 / 50</span></div><p>Principi di Porcia, Friuli. Glass or bottle.</p></li>
+        <li class="group">Spritz, cocktails &amp; sangria</li>
+        <li class="dish"><div class="dh"><h3>Ritorno Negroni</h3><span class="price">12</span></div><p>gin | Cinzano | Campari</p></li>
+        <li class="dish"><div class="dh"><h3>JP's Espresso Martini</h3><span class="price">12</span></div><p>vodka | Baileys | Kahlua | espresso</p></li>
+        <li class="dish"><div class="dh"><h3>Aperol, Limoncello or Hugo Spritz</h3><span class="price">12</span></div><p>with Prosecco and soda</p></li>
+        <li class="dish"><div class="dh"><h3>Red or White Sangria</h3><span class="price">12 / 32</span></div><p>Glass or pitcher.</p></li>
+        <li class="dish"><div class="dh"><h3>Peroni or Moretti</h3><span class="price">9</span></div><p>330 ml. Peroni 0.0% also available.</p></li>
+        <li class="dish"><div class="dh"><h3>Spirit-free</h3><span class="price">5 to 7</span></div><p>Lavender Lemonade | Pink Citrus Mist | Raspberry Spritz | Pomegranate Sunrise</p></li>
+      </ul>
+    </div>
+
+    <div class="menu-foot">
+      <p>To ensure timely &amp; quality service, menu modifications are politely declined. We appreciate your understanding.</p>
+      <div>
+        <a class="ulink" href="https://ritorno.ca/wp-content/uploads/2026/11/ritorno-menu.pdf" target="_blank" rel="noopener">Print the menu <i class="ph-light ph-arrow-up-right"></i></a>
+        <a class="ulink" href="https://ritorno.ca/wp-content/uploads/2026/06/Current-Drink-Menu-March-2025.pdf" target="_blank" rel="noopener">Full wine list <i class="ph-light ph-arrow-up-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wall" id="nonna-wall" aria-labelledby="wall-h">
+  <div class="wrap">
+    <figure class="wall-ph rv"><img src="assets/room.webp" width="1600" height="1065" loading="lazy" alt="The dining room at Ritorno: guests at long tables under the Nonna Wall, hundreds of framed photographs below the painted words Nonna Wall"></figure>
+    <div class="wall-txt">
+      <div>
+        <h2 id="wall-h">The Nonna Wall</h2>
+        <p class="ded">Honouring the years of loving sacrifice these women have made for their family and friends.</p>
+      </div>
+      <div>
+        <blockquote>"My Nonna Maria would be thrilled to know that her picture hangs on the Nonna wall with so many remarkable women."</blockquote>
+        <p>"The Nonna wall is a small way to honour the women in our lives, our mothers and grandmothers, who fed us and nurtured us, putting their own wants and needs aside."</p>
+        <p class="by">Julia Hanna</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="family" id="family" aria-labelledby="fam-h">
+  <div class="wrap">
+    <div class="fam">
+      <figure class="rv">
+        <img src="assets/laugh.webp" width="1500" height="1000" loading="lazy" alt="Julia Hanna laughing with her mother in front of the Nonna Wall">
+        <figcaption>Like Nonna, like daughter.</figcaption>
+      </figure>
+      <div class="fam-txt">
+        <h2 id="fam-h">A return to the table, in the Italian way.</h2>
+        <p>That is how Julia Hanna describes Ritorno. She grew up in an Italian home where everyone was welcome at the table, opened her first restaurant, Café Galleria in Downtown Oakville, at 26, and has spent thirty years in Oakville restaurants since. The Café Galleria Bruschetta is still on the menu.</p>
+        <p>Ritorno opened at Trafalgar and Dundas in 2008. Everything is made from scratch, and the kitchen is nut-free.</p>
+        <p class="quote">"The Italians have a gift for life."</p>
+        <dl class="people">
+          <div><dt>Julia Hanna</dt><dd>Owner</dd></div>
+          <div><dt>Simon Tong</dt><dd>Chef</dd></div>
+          <div><dt>Julee</dt><dd>Manager and private events</dd></div>
+          <div><dt>Dave</dt><dd>Bar</dd></div>
+        </dl>
+        <p class="awards">Oakville Beaver Readers' Choice: Diamond, Platinum and Gold, 2022. Julia was the paper's Restaurateur of the Year in 2010.</p>
+      </div>
+    </div>
+
+    <div class="voices" aria-label="What guests say on Google">
+      <figure><blockquote>"Sometimes, people's welcoming behaviour can make people come back and I'm definitely going back."</blockquote><figcaption>Sadiya, on Google</figcaption></figure>
+      <figure><blockquote>"It's nice to see a neighbourhood family owned business thriving."</blockquote><figcaption>Kim H., on Google</figcaption></figure>
+      <figure><blockquote>"From start to finish, I had a wonderful experience interacting with the Ritorno team, especially Julee."</blockquote><figcaption>Jessica, on Google</figcaption></figure>
+      <figure><blockquote>"Gem of an Italian restaurant near the heart of Trafalgar Dundas in Oakville."</blockquote><figcaption>Ryan, on Google</figcaption></figure>
+    </div>
+
+    <div class="grid" aria-label="The room and the food">
+      <figure class="rv"><img src="assets/dining.webp" width="1400" height="932" loading="lazy" alt="The dining room with ladder-back chairs, wine glasses and jam-jar flowers on every table"><figcaption>The dining room</figcaption></figure>
+      <figure class="rv"><img src="assets/menu/margherita.jpg" width="640" height="640" loading="lazy" alt="Margherita pizza with basil"><figcaption>Margherita, "00" flour, 10 inches</figcaption></figure>
+      <figure class="rv"><img src="assets/julee.jpg" width="800" height="1067" loading="lazy" alt="Julee, Ritorno's manager, smiling in the dining room"><figcaption>Julee, our manager</figcaption></figure>
+      <figure class="rv"><img src="assets/nonna-pizza.jpg" width="900" height="1200" loading="lazy" alt="Nonna cutting a tray of holiday pizza on a wooden board"><figcaption>No holiday goes by without pizza</figcaption></figure>
+      <figure class="rv"><img src="assets/calamari.webp" width="1200" height="799" loading="lazy" alt="Calamari fritti with aioli on a table set for a party"><figcaption>Calamari fritti</figcaption></figure>
+      <figure class="rv"><img src="assets/guests.webp" width="1500" height="1000" loading="lazy" alt="Guests pointing out a photograph on the Nonna Wall"><figcaption>The Nonna Wall</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="gather" id="events" aria-label="Private parties and Ritorno at home">
+  <div class="wrap two">
+    <article>
+      <img class="rv" src="assets/dessert.webp" width="1200" height="798" loading="lazy" alt="A dessert table at a private party by the window: a tiered cake, cookies, flowers and cannoli">
+      <h2>Book the whole room.</h2>
+      <p>Baptisms, showers, birthdays and work dinners. Weekend daytime parties run from 12pm to 4pm, with four set menus to choose from. Julee will help you plan it.</p>
+      <dl class="facts">
+        <dt class="num">70</dt><dd>guests, at most</dd>
+        <dt class="num">$50 to $65</dt><dd>a person, set menus</dd>
+        <dt class="num">25</dt><dd>guests minimum for a weekend daytime buyout</dd>
+        <dt class="num">10 days</dt><dd>ahead, menu choice due</dd>
+      </dl>
+      <div class="row">
+        <a class="btn" href="mailto:reservations@ritorno.ca?subject=Private%20party%20at%20Ritorno">Plan a party</a>
+        <a class="ulink" href="https://ritorno.ca/wp-content/uploads/2026/06/Events-2026.pdf" target="_blank" rel="noopener">Event menus <i class="ph-light ph-arrow-up-right"></i></a>
+      </div>
+    </article>
+    <article>
+      <img class="rv" src="assets/at-home.webp" width="1400" height="934" loading="lazy" alt="Catering trays of veal parmigiana, penne in rosé sauce, Caesar salad and cannoli">
+      <h2>Ritorno at home.</h2>
+      <p>Trays for 4 to 6 or 8 to 10, and our sauces by the jar: Pomodoro, Bolognese, Rosé, Alfredo, Gorgonzola.</p>
+      <div class="row">
+        <a class="btn" href="https://order.ritorno.ca/" target="_blank" rel="noopener">Order pickup</a>
+        <a class="ulink" href="https://ritorno.ca/wp-content/uploads/2026/09/ritorno-at-home-menu.pdf" target="_blank" rel="noopener">At-home menu <i class="ph-light ph-arrow-up-right"></i></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="visit-h">
+  <div class="wrap">
+    <h2 id="visit-h">Visit</h2>
+    <div class="v-grid">
+      <div>
+        <dl class="hours" id="hours">
+          <dt>Monday</dt><dd>Closed</dd>
+          <dt>Tuesday</dt><dd>12pm to 9pm</dd>
+          <dt>Wednesday</dt><dd>12pm to 9pm</dd>
+          <dt>Thursday</dt><dd>12pm to 9pm</dd>
+          <dt>Friday</dt><dd>12pm to 10pm</dd>
+          <dt>Saturday</dt><dd>4pm to 10pm</dd>
+          <dt>Sunday</dt><dd>4pm to 9pm</dd>
+        </dl>
+        <div class="find">
+          <p class="label">Easy to miss from Dundas</p>
+          <p>We're tucked inside the SmartCentres plaza at Trafalgar and Dundas. Set your map to 261 Oak Walk Drive, look for Unit 8, and park right in the plaza lot.</p>
+        </div>
+        <div class="lines">
+          <a href="tel:+19052575881">905-257-5881</a>
+          <a href="mailto:reservations@ritorno.ca">reservations@ritorno.ca</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Ritorno%2C%20261%20Oak%20Walk%20Dr%20Unit%208%2C%20Oakville%2C%20ON%20L6H%206M3" target="_blank" rel="noopener">261 Oak Walk Drive, Unit 8, Oakville</a>
+        </div>
+      </div>
+      <div class="book">
+        <h3>Book a table</h3>
+        <p>Call us, or email the details and we'll confirm.</p>
+        <div class="book-call">
+          <a class="btn solid" href="tel:+19052575881">Call 905-257-5881</a>
+        </div>
+        <form class="book-form" id="bookForm" novalidate hidden>
+          <div class="field"><label for="bParty">Guests</label><select id="bParty"></select></div>
+          <div class="field"><label for="bDate">Day</label><input type="date" id="bDate" required></div>
+          <div class="field t"><label for="bTime">Time</label><select id="bTime"></select></div>
+          <div class="field wide"><label for="bName">Your name</label><input type="text" id="bName" autocomplete="name" maxlength="60" placeholder="First and last name"></div>
+          <p class="book-msg" id="bookMsg" role="status"></p>
+          <div class="wide"><button class="btn" type="submit" id="bSend">Email the request</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="map"><iframe title="Map to Ritorno, 261 Oak Walk Drive, Unit 8, Oakville" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Ritorno%2C%20261%20Oak%20Walk%20Dr%20Unit%208%2C%20Oakville%2C%20ON%20L6H%206M3&amp;z=15&amp;output=embed"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="Ritorno, back to top"><img src="assets/logo-ink.png" alt="Ritorno" width="560" height="210" style="width:auto"></a>
+        <p class="motto">family is whoever sits around the table.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/ritornooakville/" target="_blank" rel="noopener" aria-label="Ritorno on Instagram"><i class="ph-light ph-instagram-logo"></i></a>
+          <a href="https://www.facebook.com/RitornoOakville/" target="_blank" rel="noopener" aria-label="Ritorno on Facebook"><i class="ph-light ph-facebook-logo"></i></a>
+          <a href="https://ca.linkedin.com/company/ritorno-oakville" target="_blank" rel="noopener" aria-label="Ritorno on LinkedIn"><i class="ph-light ph-linkedin-logo"></i></a>
+        </div>
+      </div>
+      <div>
+        <h3>At the table</h3>
+        <nav aria-label="Footer"><a href="#menu">Menu</a><a href="#nonna-wall">Nonna Wall</a><a href="#family">Family</a><a href="#events">Private parties</a></nav>
+      </div>
+      <div class="col">
+        <h3>Find us</h3>
+        <a href="tel:+19052575881">905-257-5881</a>
+        <a href="https://order.ritorno.ca/" target="_blank" rel="noopener">Order pickup</a>
+        <a href="mailto:julia@ritorno.ca">julia@ritorno.ca</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>&copy; <span id="yr">2026</span> Ritorno, Oakville. Ritorno is a nut-free restaurant.</span>
+      <span>Sample concept site. Photos from ritorno.ca and @ritornooakville.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// mobile drawer
+const drawer = $('#drawer'), burger = $('#burger');
+const setDrawer = open => {
+  drawer.classList.toggle('open', open); drawer.setAttribute('aria-hidden', !open); drawer.inert = !open;
+  burger.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : '';
+  if (open) $('#closeDrawer').focus(); else burger.focus({preventScroll: true});
+};
+burger.addEventListener('click', () => setDrawer(true));
+$('#closeDrawer').addEventListener('click', () => setDrawer(false));
+$$('#drawer a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false); });
+
+// today's line in the hours, in Oakville time
+const HOURS = [[16, 21], null, [12, 21], [12, 21], [12, 21], [12, 22], [16, 22]]; // Sun..Sat
+const ampm = h => { const hh = Math.floor(h), m = Math.round((h - hh) * 60); return `${hh % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''}${hh < 12 ? 'am' : 'pm'}`; };
+const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short'}).formatToParts(new Date()).map(x => [x.type, x.value]));
+const today = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday.replace('.', ''));
+$$('#hours dt')[(today + 6) % 7].classList.add('today');
+$('#yr').textContent = new Date().getFullYear();
+
+// menu tabs
+const tabs = $$('#tabs [role=tab]');
+function showTab(t, focus) {
+  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+  if (focus) { t.focus(); t.scrollIntoView({block: 'nearest', inline: 'nearest'}); }
+}
+tabs.forEach(t => t.addEventListener('click', () => showTab(t)));
+$('#tabs').addEventListener('keydown', e => {
+  const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+  const k = {ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i}[e.key]; if (k === undefined) return;
+  e.preventDefault(); showTab(tabs[(i + k + tabs.length) % tabs.length], true);
+});
+
+// booking request: builds an email, knows the hours
+const bForm = $('#bookForm'), bParty = $('#bParty'), bDate = $('#bDate'), bTime = $('#bTime'), bName = $('#bName'), bMsg = $('#bookMsg'), bSend = $('#bSend');
+bForm.hidden = false;
+for (let i = 1; i <= 12; i++) bParty.add(new Option(String(i), i));
+bParty.add(new Option('13+', '13+')); bParty.value = 2;
+bDate.min = `${p.year}-${p.month}-${p.day}`;
+function fillTimes() {
+  bMsg.textContent = ''; bSend.disabled = false; bTime.innerHTML = '';
+  if (!bDate.value) { bTime.add(new Option('Pick a day first', '')); return; }
+  const t = HOURS[new Date(bDate.value + 'T12:00:00').getDay()];
+  if (!t) { bTime.add(new Option('Closed', '')); bMsg.textContent = "We're closed on Mondays. Any other day works."; bSend.disabled = true; return; }
+  for (let h = t[0]; h <= t[1] - .5; h += .5) bTime.add(new Option(ampm(h), ampm(h)));
+  bTime.value = ampm(Math.max(t[0], 18));
+}
+bDate.addEventListener('change', fillTimes); fillTimes();
+bForm.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!bDate.value) { bMsg.textContent = 'Pick a day first.'; bDate.focus(); return; }
+  if (!bTime.value) return;
+  const day = new Date(bDate.value + 'T12:00:00').toLocaleDateString('en-CA', {weekday: 'long', month: 'long', day: 'numeric'});
+  const party = bParty.value === '13+' ? '13 or more' : bParty.value;
+  const lines = ['Hi Ritorno,', '', `I'd like to request a table for ${party} on ${day} at ${bTime.value}.`];
+  if (bName.value.trim()) lines.push(`Name: ${bName.value.trim()}`);
+  lines.push('', 'Thank you!');
+  const a = document.createElement('a');
+  a.href = `mailto:reservations@ritorno.ca?subject=${encodeURIComponent(`Table for ${party}, ${day}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  a.hidden = true; document.body.appendChild(a); a.click(); a.remove();
+  bMsg.textContent = 'Your email app should open with the request ready to send.';
+});
+
+// one quiet fade as photos come into view
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+$$('.rv').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>

@@ -128,3 +128,11 @@ return-visit greeting and the nonna line in the booking email). Copy now sticks 
 their own words and plain facts: roles instead of quips under the staff names, plain
 photo captions, Julia's own Nonna Wall paragraph over the room, "Visit" for the close.
 Page order is now: arrival, menu, the Nonna Wall (still the peak), family, parties, visit.
+
+## Revision, 7 December 2026 (later)
+
+Removed the open-now status from the header, mobile menu and Visit section. Added
+`simple.html`: the same content on one paper ground, light Bodoni, hairlines, no scroll
+scenes. Its menu is copied verbatim from index.html (thumbnails dropped), so a menu
+change needs making in both files. A small Full / Simple switch, bottom-right on both
+pages, moves between them.
